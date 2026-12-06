@@ -21,11 +21,12 @@ define('SITE_OFFICE_FULL', 'Yeshwanthpur, Bengaluru, Karnataka, India');
 define('SITE_COVERAGE', 'All Over India — Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & Nationwide');
 
 /**
- * Set PRODUCTION_URL to your live domain (e.g., 'https://invisiline.in') when live
- * so canonical and sitemap URLs always resolve to your primary HTTPS domain. Leave empty ''
- * during local XAMPP testing so URLs adapt automatically to localhost.
+ * Set PRODUCTION_URL (in code or via Vercel Environment Variables) to your live domain
+ * (e.g., 'https://invisiline.in') so canonical and sitemap URLs always resolve to your
+ * primary HTTPS domain. Leave empty '' during local XAMPP testing so URLs adapt automatically.
  */
-define('PRODUCTION_URL', '');
+$envProductionUrl = getenv('PRODUCTION_URL');
+define('PRODUCTION_URL', is_string($envProductionUrl) ? trim($envProductionUrl) : '');
 
 define('ROOT_DIR', dirname(__DIR__));
 define('STORAGE_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'storage');

@@ -92,11 +92,9 @@ $servicesList = nivas_services();
         </div>
       </div>
 
-      <a href="<?= e(nivas_url('/materials')) ?>"<?= $activeNav === 'materials' ? ' aria-current="page" class="is-active"' : '' ?>>Materials</a>
       <a href="<?= e(nivas_url('/projects')) ?>"<?= $activeNav === 'projects' ? ' aria-current="page" class="is-active"' : '' ?>>Projects</a>
       <a href="<?= e(nivas_url('/service-areas')) ?>"<?= $activeNav === 'areas' ? ' aria-current="page" class="is-active"' : '' ?>>Locations</a>
       <a href="<?= e(nivas_url('/blog')) ?>"<?= $activeNav === 'blog' ? ' aria-current="page" class="is-active"' : '' ?>>Guides</a>
-      <a href="<?= e(nivas_url('/faqs')) ?>"<?= $activeNav === 'faqs' ? ' aria-current="page" class="is-active"' : '' ?>>FAQs</a>
       <a href="<?= e(nivas_url('/contact-us')) ?>"<?= $activeNav === 'contact' ? ' aria-current="page" class="is-active"' : '' ?>>Contact</a>
 
       <div class="mobile-nav-ctas">

@@ -1,5 +1,6 @@
 {
     admin off
+    auto_https off
     frankenphp
 }
 
@@ -8,7 +9,7 @@
     encode zstd gzip
 
     # Block direct web access to private PHP internals, storage, and config files
-    @blocked path /config /config/* /includes /includes/* /pages /pages/* /storage /storage/* /.git /.git/* /.htaccess /.gitignore /.dockerignore /Caddyfile /Dockerfile /README.md /router.php
+    @blocked path /config /config/* /includes /includes/* /pages /pages/* /storage /storage/* /.git /.git/* /.htaccess /.gitignore /.dockerignore /Caddyfile /Dockerfile /README.md /router.php /vercel.json
     respond @blocked 403
 
     header {

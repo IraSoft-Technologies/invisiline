@@ -73,7 +73,7 @@ function nivas_build_schema_graph(array $seo): array
                 [
                     '@type' => 'ContactPoint',
                     'telephone' => '+91-' . SITE_PHONE_RAW,
-                    'email' => SITE_EMAIL,
+                    'email' => SITE_EMAIL_SECONDARY,
                     'contactType' => 'customer service',
                     'areaServed' => 'IN',
                 ],

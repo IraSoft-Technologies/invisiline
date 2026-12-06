@@ -1,7 +1,7 @@
 # Invisiline — Standalone SEO-Optimized PHP Website
 
 ## Overview
-A fast, standalone PHP 8+ multi-page business website for **Invisiline** (`+91 63092 48353` | `nivaspara123@gmail.com`) covering:
+A fast, standalone PHP 8+ multi-page business website for **Invisiline** (`+91 83747 18353` | `enquiry@invisiline.in` | `invisilinegrills@gmail.com`) covering:
 - **8 Core Services:** Pigeon Nets, Safety Nets, Invisible Grills, Cloth Hangers, Sports Nets, Bird Nets, Bird Spikes, and Shade Nets.
 - **3 Engagement Models:** Material Supply Only, Installation Only, and Complete Material + Installation.
 - **Pan-India Coverage (11 Regional & City SEO Pages):** Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala (Kochi, Trivandrum, Calicut), Visakhapatnam, Vijayawada, Guntur, Tirupati, and All Other Indian Cities (Pan-India).
@@ -16,7 +16,7 @@ A fast, standalone PHP 8+ multi-page business website for **Invisiline** (`+91 6
 
 ## Production Deployment
 1. Edit `config/config.php` and set `PRODUCTION_URL` to your live HTTPS domain (e.g., `'https://invisiline.in'`).
-2. Verify `SITE_PHONE_RAW` (`6309248353`), `SITE_EMAIL` (`nivaspara123@gmail.com`), and `SITE_OFFICE_FULL` in `config/config.php`.
+2. Verify `SITE_PHONE_RAW` (`8374718353`), `SITE_EMAIL` (`enquiry@invisiline.in`), `SITE_EMAIL_SECONDARY` (`invisilinegrills@gmail.com`), and `SITE_OFFICE_FULL` in `config/config.php`.
 3. Upload all project files to your `public_html` root directory (ensure `.htaccess` is included and Apache `mod_rewrite` is enabled).
 4. Replace representative service visuals in `assets/images/` with compressed real installation photos as you complete projects.
 5. Verify Google Search Console by submitting `/sitemap.xml`.

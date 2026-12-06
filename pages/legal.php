@@ -26,7 +26,7 @@ $isPrivacy = ($legalType === 'privacy');
       <p>Enquiry records and uploaded site photos are stored securely for project coordination and are never sold, rented or shared with unrelated third-party marketers.</p>
 
       <h2>4. Contact Regarding Your Data</h2>
-      <p>To request updates or deletion of your enquiry records, email <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a> or call <a href="<?= e(nivas_tel_link()) ?>"><?= e(SITE_PHONE_DISPLAY) ?></a>.</p>
+      <p>To request updates or deletion of your enquiry records, email <?= nivas_render_email_links(' or ') ?> or call <a href="<?= e(nivas_tel_link()) ?>"><?= e(SITE_PHONE_DISPLAY) ?></a>.</p>
     <?php else: ?>
       <h2>1. Quotations &amp; Site Measurements</h2>
       <p>Estimates generated online or over initial phone discussions are indicative until exact opening dimensions, structural mounting surface conditions and material grades are confirmed in a final written quotation.</p>

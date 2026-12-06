@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       if (waBtn) {
-        var baseWa = waBtn.getAttribute('data-base-wa') || 'https://wa.me/916309248353';
+        var baseWa = waBtn.getAttribute('data-base-wa') || 'https://wa.me/918374718353';
         var name = (document.getElementById('q_name') || {}).value || '';
         var phone = (document.getElementById('q_phone') || {}).value || '';
         var svc = (serviceSel || {}).value || 'Safety Nets / Invisible Grills';

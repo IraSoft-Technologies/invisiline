@@ -50,7 +50,7 @@ function nivas_faqs(): array
         [
             'category' => 'Pricing & Process',
             'q' => 'How is installation cost calculated, and how do I get a free quote?',
-            'a' => 'Cost depends on square footage (width × height), selected material grade, installation height/accessibility, and whether you need material supply, installation only, or complete material + installation. Use our instant area estimator on the Contact page or message us on WhatsApp (+91 63092 48353) with photos and approximate measurements.',
+            'a' => 'Cost depends on square footage (width × height), selected material grade, installation height/accessibility, and whether you need material supply, installation only, or complete material + installation. Use our instant area estimator on the Contact page or message us on WhatsApp (+91 83747 18353) with photos and approximate measurements.',
         ],
         [
             'category' => 'Pricing & Process',

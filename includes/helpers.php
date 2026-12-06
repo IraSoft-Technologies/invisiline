@@ -24,6 +24,28 @@ function nivas_tel_link(): string
     return 'tel:+91' . SITE_PHONE_RAW;
 }
 
+/**
+ * Return all configured public contact email addresses in priority order.
+ *
+ * @return string[]
+ */
+function nivas_emails(): array
+{
+    return array_values(array_unique(array_filter([SITE_EMAIL, SITE_EMAIL_SECONDARY])));
+}
+
+/**
+ * Render clickable mailto links for all configured business email addresses.
+ */
+function nivas_render_email_links(string $separator = '<br>'): string
+{
+    $links = array_map(
+        static fn(string $email): string => '<a href="mailto:' . e($email) . '">' . e($email) . '</a>',
+        nivas_emails()
+    );
+    return implode($separator, $links);
+}
+
 function nivas_start_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE || headers_sent()) {

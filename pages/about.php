@@ -40,7 +40,7 @@ declare(strict_types=1);
         <p><strong>Office:</strong> <?= e(SITE_OFFICE_FULL) ?></p>
         <p><strong>Service Region:</strong> <?= e(SITE_COVERAGE) ?></p>
         <p><strong>Phone / WhatsApp:</strong> <a href="<?= e(nivas_tel_link()) ?>"><?= e(SITE_PHONE_DISPLAY) ?></a></p>
-        <p><strong>Email:</strong> <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></p>
+        <p><strong>Emails:</strong><br><?= nivas_render_email_links('<br>') ?></p>
         <div class="btn-row">
           <a class="btn btn-green" href="<?= e(nivas_url('/contact-us')) ?>">Request Free Quote</a>
           <a class="btn btn-gold" href="<?= e(nivas_url('/services')) ?>">Browse Services</a>

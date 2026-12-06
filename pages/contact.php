@@ -29,8 +29,8 @@ require_once __DIR__ . '/../includes/quote_widget.php';
         <div class="info-row">
           <span class="info-icon"><?= nivas_icon('mail', 'icon-sm') ?></span>
           <div>
-            <strong>Email Address</strong>
-            <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a>
+            <strong>Email Addresses</strong>
+            <?= nivas_render_email_links('<br>') ?>
           </div>
         </div>
         <div class="info-row">

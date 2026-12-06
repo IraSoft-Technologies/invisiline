@@ -167,7 +167,7 @@ function nivas_process_enquiry(): array
     if ($old['email'] !== '') {
         $headers[] = 'Reply-To: ' . $old['email'];
     }
-    @mail(SITE_EMAIL, $subject, implode("\r\n", $bodyLines), implode("\r\n", $headers));
+    @mail(implode(', ', nivas_emails()), $subject, implode("\r\n", $bodyLines), implode("\r\n", $headers));
 
     $waMsg = "Hello Invisiline (Ref: {$refId}),\n"
         . "Name: {$old['name']}\n"

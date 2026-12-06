@@ -60,7 +60,9 @@ $allLocations = nivas_locations();
         </ul>
         <div class="footer-contact-meta">
           <p><a href="<?= e(nivas_tel_link()) ?>"><?= e(SITE_PHONE_DISPLAY) ?></a></p>
-          <p><a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></p>
+<?php foreach (nivas_emails() as $email): ?>
+          <p><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p>
+<?php endforeach; ?>
           <p>Office: <?= e(SITE_OFFICE_FULL) ?></p>
         </div>
       </div>

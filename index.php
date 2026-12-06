@@ -110,7 +110,7 @@ if ($route === '/') {
     $homeFaqs = array_slice(nivas_faqs(), 0, 6);
     $seo = [
         'title' => 'Invisiline | Safety. Protection. Peace of Mind. — Safety Nets & Invisible Grills India',
-        'description' => 'Complete Protection Solutions Across India. Garware safety nets, pigeon nets, SS 316/304 invisible grills, cloth hangers, sports & shade nets across Bengaluru, Hyderabad, Chennai, Pune, Mumbai & Kerala. Call +91 63092 48353.',
+        'description' => 'Complete Protection Solutions Across India. Garware safety nets, pigeon nets, SS 316/304 invisible grills, cloth hangers, sports & shade nets across Bengaluru, Hyderabad, Chennai, Pune, Mumbai & Kerala. Call +91 83747 18353.',
         'keywords' => 'Invisiline, safety nets India, pigeon nets India, invisible grills India, safety nets Bengaluru, pigeon nets Hyderabad, invisible grills Chennai, safety nets Pune, invisible grills Mumbai, safety nets Kerala, Garware safety nets, balcony safety nets, children safety nets',
         'canonical' => nivas_abs_url('/'),
         'faqs' => $homeFaqs,
@@ -278,8 +278,8 @@ if ($route === '/') {
     $seo = [
         'page_type' => 'ContactPage',
         'title' => 'Get a Free Quote — Safety Nets & Invisible Grills | Invisiline',
-        'description' => 'Estimate square feet & request a free quote for Garware pigeon nets, safety nets or invisible grills all over India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala). Call/WhatsApp +91 63092 48353.',
-        'keywords' => 'free safety net quote, contact Invisiline, +91 63092 48353, safety net area calculator, Bengaluru Hyderabad Chennai Pune Mumbai Kerala safety nets',
+        'description' => 'Estimate square feet & request a free quote for Garware pigeon nets, safety nets or invisible grills all over India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala). Call/WhatsApp +91 83747 18353.',
+        'keywords' => 'free safety net quote, contact Invisiline, +91 83747 18353, safety net area calculator, Bengaluru Hyderabad Chennai Pune Mumbai Kerala safety nets',
         'geo_region' => 'IN',
         'geo_placename' => 'Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & India',
         'canonical' => nivas_abs_url('/contact-us'),

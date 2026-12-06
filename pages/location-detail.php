@@ -67,7 +67,7 @@ $waCityMsg = 'Hello Invisiline, I am looking for safety nets / invisible grills 
         <h3>Office &amp; Coverage</h3>
         <p><strong>Head Office:</strong> <?= e(SITE_OFFICE_FULL) ?></p>
         <p><strong>Phone:</strong> <a href="<?= e(nivas_tel_link()) ?>"><?= e(SITE_PHONE_DISPLAY) ?></a></p>
-        <p><strong>Email:</strong> <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></p>
+        <p><strong>Emails:</strong><br><?= nivas_render_email_links('<br>') ?></p>
         <a class="btn btn-gold btn-full" href="<?= e(nivas_whatsapp_link($waCityMsg)) ?>" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
       </div>
 

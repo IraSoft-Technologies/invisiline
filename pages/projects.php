@@ -15,7 +15,7 @@ $services = nivas_services();
 <section class="section">
   <div class="container">
     <div class="gallery-notice">
-      <strong>Note on Showcase Images:</strong> Images below represent clean architectural installation styles for each solution category. During consultation or site visits, we also share recent on-site installation photos matching your property type and material choice.
+      <strong>Note on Showcase Images:</strong> Images below represent clean architectural installation styles for each solution category. Looking for all photos, diagrams and videos together? Visit our <a href="<?= e(nivas_url('/gallery')) ?>"><strong>Photos &amp; Videos Gallery &rarr;</strong></a>.
     </div>
 
     <div class="filter-tabs" role="tablist" aria-label="Filter gallery by service category">

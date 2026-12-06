@@ -1968,6 +1968,198 @@ p {
   margin: 0;
 }
 
+/* Media Gallery (Photos, Videos & Lightbox) */
+.gallery-toolbar {
+  display: grid;
+  gap: 1.1rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.filter-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.filter-group-label {
+  font-family: var(--font-head);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.gallery-toolbar .filter-tabs {
+  margin-bottom: 0;
+}
+
+.gallery-video-el {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #000000;
+  display: block;
+}
+
+.gallery-yt-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #000000;
+}
+
+.gallery-yt-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gallery-zoom-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #E8EEE9;
+  cursor: zoom-in;
+  overflow: hidden;
+  text-align: left;
+}
+
+.gallery-zoom-trigger img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gallery-zoom-trigger:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-zoom-hint {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  background: rgba(13, 39, 33, 0.84);
+  color: #FFFFFF;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.62rem;
+  border-radius: 6px;
+}
+
+.gallery-empty-state {
+  text-align: center;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.25rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.gallery-empty-state.is-hidden {
+  display: none;
+}
+
+.lightbox-modal[hidden] {
+  display: none;
+}
+
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 20, 17, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(13, 39, 33, 0.9);
+  color: #FFFFFF;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+
+.lightbox-close:hover {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.lightbox-media-wrap {
+  background: #0D2721;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.lightbox-media-wrap img {
+  width: 100%;
+  max-height: 68vh;
+  max-height: 68dvh;
+  object-fit: contain;
+}
+
+.lightbox-caption-bar {
+  padding: 1rem 1.25rem;
+  background: #FFFFFF;
+  overflow-y: auto;
+}
+
+.lightbox-caption-bar h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.lightbox-caption-bar p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+}
+
 /* Blog Knowledge Centre & Bengaluru Zones */
 .inline-hero-link {
   color: var(--gold);

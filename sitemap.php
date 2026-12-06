@@ -14,6 +14,7 @@ $urls = [
     ['loc' => nivas_abs_url('/services'), 'lastmod' => $siteMod, 'priority' => '0.9', 'changefreq' => 'weekly'],
     ['loc' => nivas_abs_url('/about-us'), 'lastmod' => $siteMod, 'priority' => '0.7', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/materials'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'monthly'],
+    ['loc' => nivas_abs_url('/gallery'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly'],
     ['loc' => nivas_abs_url('/projects'), 'lastmod' => $siteMod, 'priority' => '0.7', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/service-areas'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/blog'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly'],

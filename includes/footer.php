@@ -54,10 +54,9 @@ $allLocations = nivas_locations();
         <h3>Quick Links &amp; Contact</h3>
         <ul class="footer-links">
           <li><a href="<?= e(nivas_url('/about-us')) ?>">About Us</a></li>
-          <li><a href="<?= e(nivas_url('/materials')) ?>">Materials &amp; Specifications</a></li>
-          <li><a href="<?= e(nivas_url('/projects')) ?>">Projects &amp; Gallery</a></li>
+          <li><a href="<?= e(nivas_url('/gallery')) ?>">Photos &amp; Videos Gallery</a></li>
+          <li><a href="<?= e(nivas_url('/projects')) ?>">Projects Showcase</a></li>
           <li><a href="<?= e(nivas_url('/blog')) ?>">Knowledge Centre (Guides)</a></li>
-          <li><a href="<?= e(nivas_url('/faqs')) ?>">FAQs</a></li>
           <li><a href="<?= e(nivas_url('/contact-us')) ?>">Contact &amp; Free Quote</a></li>
         </ul>
         <div class="footer-contact-meta">

@@ -308,6 +308,99 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 7B. Media Gallery Dual Filter (Photos/Videos + Service Category) & Lightbox
+  var mediaGallery = document.querySelector('[data-media-gallery-grid]');
+  var galleryToolbar = document.querySelector('[data-gallery-toolbar]');
+  if (mediaGallery && galleryToolbar) {
+    var activeMediaKind = 'all';
+    var activeCategory = 'all';
+    var mediaBtns = galleryToolbar.querySelectorAll('[data-media-filter]');
+    var catBtns = galleryToolbar.querySelectorAll('[data-cat-filter]');
+    var mediaCards = mediaGallery.querySelectorAll('.gallery-card');
+    var emptyNotice = document.getElementById('gallery-empty-state');
+
+    function applyGalleryFilters() {
+      var visibleCount = 0;
+      mediaCards.forEach(function (card) {
+        var mk = card.getAttribute('data-media-kind') || '';
+        var cat = card.getAttribute('data-category') || '';
+        var matchMedia = (activeMediaKind === 'all' || mk === activeMediaKind);
+        var matchCat = (activeCategory === 'all' || cat === activeCategory);
+        if (matchMedia && matchCat) {
+          card.classList.remove('is-hidden');
+          card.classList.add('is-visible');
+          visibleCount += 1;
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+      if (emptyNotice) {
+        emptyNotice.classList.toggle('is-hidden', visibleCount > 0);
+      }
+    }
+
+    mediaBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeMediaKind = btn.getAttribute('data-media-filter') || 'all';
+        mediaBtns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        applyGalleryFilters();
+      });
+    });
+
+    catBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCategory = btn.getAttribute('data-cat-filter') || 'all';
+        catBtns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        applyGalleryFilters();
+      });
+    });
+  }
+
+  var lightbox = document.getElementById('gallery-lightbox');
+  if (lightbox) {
+    var lbImg = document.getElementById('lightbox-img');
+    var lbTitle = document.getElementById('lightbox-title');
+    var lbDesc = document.getElementById('lightbox-desc');
+    var lbClose = document.getElementById('lightbox-close-btn');
+    var lastTrigger = null;
+
+    function closeLightbox() {
+      lightbox.setAttribute('hidden', '');
+      document.body.classList.remove('nav-drawer-open');
+      if (lbImg) lbImg.src = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    document.querySelectorAll('[data-lightbox-src]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        lastTrigger = trigger;
+        if (lbImg) {
+          lbImg.src = trigger.getAttribute('data-lightbox-src') || '';
+          lbImg.alt = trigger.getAttribute('data-lightbox-title') || '';
+        }
+        if (lbTitle) lbTitle.textContent = trigger.getAttribute('data-lightbox-title') || '';
+        if (lbDesc) lbDesc.textContent = trigger.getAttribute('data-lightbox-caption') || '';
+        lightbox.removeAttribute('hidden');
+        document.body.classList.add('nav-drawer-open');
+        if (lbClose) lbClose.focus();
+      });
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach(function (el) {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hasAttribute('hidden')) {
+        closeLightbox();
+      }
+    });
+  }
+
   // 8. Privacy-Safe GA4 Analytics & Conversion Event Tracking (Zero PII)
   function nivasTrack(eventName, params) {
     if (typeof window.gtag === 'function') {

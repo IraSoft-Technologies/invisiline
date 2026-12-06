@@ -8,6 +8,7 @@ require_once __DIR__ . '/config/locations_data.php';
 require_once __DIR__ . '/config/faqs_data.php';
 require_once __DIR__ . '/config/seo_keywords_data.php';
 require_once __DIR__ . '/config/blog_data.php';
+require_once __DIR__ . '/config/gallery_data.php';
 require_once __DIR__ . '/includes/seo.php';
 require_once __DIR__ . '/includes/breadcrumbs.php';
 require_once __DIR__ . '/includes/enquiry_handler.php';
@@ -40,6 +41,7 @@ if ($route === '/index.php') {
 $httpMethod = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if (in_array($httpMethod, ['GET', 'HEAD'], true)) {
     $redirects = nivas_workbook_redirects();
+    $redirects['/galleries'] = '/gallery';
     if (isset($redirects[$route])) {
         header('Location: ' . nivas_abs_url($redirects[$route]), true, 301);
         exit;
@@ -215,6 +217,20 @@ if ($route === '/') {
         'breadcrumbs' => [
             ['label' => 'Home', 'path' => '/'],
             ['label' => 'Materials & Specifications', 'path' => '/materials'],
+        ],
+    ];
+} elseif ($route === '/gallery') {
+    $activeNav = 'gallery';
+    $pageTemplate = __DIR__ . '/pages/gallery.php';
+    $seo = [
+        'page_type' => 'CollectionPage',
+        'title' => 'Service Photos & Installation Videos Gallery | Invisiline',
+        'description' => 'Browse Invisiline photos and installation videos covering balcony safety nets, pigeon nets, SS 316/304 invisible grills, AC & duct netting, cloth hangers, sports nets & shade nets.',
+        'keywords' => 'Invisiline gallery, safety net photos, invisible grill videos, balcony pigeon net images, cloth hanger installation gallery, sports net photos',
+        'canonical' => nivas_abs_url('/gallery'),
+        'breadcrumbs' => [
+            ['label' => 'Home', 'path' => '/'],
+            ['label' => 'Photos & Videos Gallery', 'path' => '/gallery'],
         ],
     ];
 } elseif ($route === '/projects') {

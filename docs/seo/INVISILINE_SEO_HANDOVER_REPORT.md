@@ -7,7 +7,7 @@
 
 ## A. Website Architecture & Analysis
 - **Platform Stack:** Standalone PHP 8.4 multi-page application served via Docker + FrankenPHP/Caddy on Vercel (`Caddyfile`, `Dockerfile`, `vercel.json`) with full local/Apache compatibility (`.htaccess`, `router.php`).
-- **URL Preservation:** All existing indexed routes (`/`, `/about-us`, `/services`, `/services/*`, `/materials`, `/projects`, `/service-areas`, `/locations/*`, `/faqs`, `/contact-us`) were retained without breaking URLs.
+- **URL Preservation & Gallery:** All existing indexed routes (`/`, `/about-us`, `/services`, `/services/*`, `/materials`, `/gallery`, `/projects`, `/service-areas`, `/locations/*`, `/faqs`, `/contact-us`) are active with clean canonical metadata.
 - **Brand Purity:** Confirmed zero occurrences of `Nivas Enterprises` in live HTML, PHP configs, metadata, or schema (`BANNED_OLD_BRAND_HITS=0`). The 3 brand rows in the Excel workbook were mapped cleanly to Invisiline-branded homepage equivalents for internal reference only.
 - **Workbook Privacy & Access Control:** `/docs/` (containing `Nivas_Enterprises_SEO_Keyword_Master.xlsx` and this report) is blocked with HTTP `403` in `.htaccess`, `Caddyfile`, and `router.php`, excluded from deployment image in `.dockerignore`, and disallowed in `robots.php`.
 
@@ -53,6 +53,7 @@
 |---|---|
 | `/about` | `/about-us` |
 | `/contact` | `/contact-us` |
+| `/galleries` | `/gallery` |
 | `/locations, /location` | `/service-areas` |
 | `/invisible-grills-bangalore/` | `/services/invisible-grills` |
 | `/pigeon-safety-nets-bangalore/` | `/services/pigeon-nets` |
@@ -65,7 +66,7 @@
 | `/blog/balcony-bird-problem-solutions/` | `/blog/stop-pigeons-entering-balcony` |
 | `Any non-root trailing slash GET URL (e.g. /services/pigeon-nets/)` | `Canonical non-trailing-slash path` |
 
-## D. Complete Implemented Indexable URLs, Titles & Meta Descriptions (`58` URLs in `/sitemap.xml`)
+## D. Complete Implemented Indexable URLs, Titles & Meta Descriptions (`59` URLs in `/sitemap.xml`)
 
 | Live Canonical URL | Implemented `<title>` | Implemented `<meta name="description">` |
 |---|---|---|
@@ -73,6 +74,7 @@
 | `https://www.invisiline.in/services` | Safety Net &amp; Protection Services Across India \| Invisiline | Discover balcony safety nets, pigeon nets, invisible grills, bird nets, sports nets, shade nets and more from Invisiline. |
 | `https://www.invisiline.in/about-us` | About Invisiline \| Safety &amp; Protection Solutions Across India | Learn about Invisiline, our safety and protection products, material options and supply and installation services across India. |
 | `https://www.invisiline.in/materials` | Safety Net Materials &amp; Specifications \| Invisiline | Compare HDPE, nylon and stainless-steel materials, product specifications and suitable applications for protection solutions. |
+| `https://www.invisiline.in/gallery` | Service Photos &amp; Installation Videos Gallery \| Invisiline | Browse Invisiline photos and installation videos covering balcony safety nets, pigeon nets, SS 316/304 invisible grills, AC &amp; duct netting, cloth hangers, sports nets &amp; shade nets. |
 | `https://www.invisiline.in/projects` | Safety Net &amp; Invisible Grill Installation Projects \| Invisiline | Explore Invisiline&#039;s safety net, pigeon net and invisible grill project portfolio and installation solutions. |
 | `https://www.invisiline.in/service-areas` | Safety Net Installation &amp; Supply Across India \| Invisiline | Find Invisiline&#039;s safety and protection products, supply and installation coverage across India. |
 | `https://www.invisiline.in/blog` | Safety Net &amp; Invisible Grill Guides, Costs &amp; Blog \| Invisiline | Read expert guides on pigeon net pricing, SS 304 vs SS 316 invisible grills, balcony child safety nets, AC duct protection, cloth hangers &amp; shade nets across India. |

@@ -8,6 +8,7 @@ header('Content-Type: text/plain; charset=UTF-8');
 echo "User-agent: *\n";
 echo "Allow: /\n";
 echo "Disallow: /config/\n";
+echo "Disallow: /docs/\n";
 echo "Disallow: /includes/\n";
 echo "Disallow: /pages/\n";
 echo "Disallow: /storage/\n\n";

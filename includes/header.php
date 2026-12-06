@@ -81,6 +81,13 @@ $servicesList = nivas_services();
               </span>
             </a>
           <?php endforeach; ?>
+          <a role="menuitem" href="<?= e(nivas_url('/services/ac-duct-protection')) ?>">
+            <span class="dropdown-icon"><?= nivas_icon('bird', 'icon-sm') ?></span>
+            <span>
+              <strong>AC &amp; Duct Protection</strong>
+              <small>Compressor &amp; Shaft Nets</small>
+            </span>
+          </a>
           <a role="menuitem" class="dropdown-all" href="<?= e(nivas_url('/services')) ?>">View All 8 Solutions &rarr;</a>
         </div>
       </div>
@@ -88,6 +95,7 @@ $servicesList = nivas_services();
       <a href="<?= e(nivas_url('/materials')) ?>"<?= $activeNav === 'materials' ? ' aria-current="page" class="is-active"' : '' ?>>Materials</a>
       <a href="<?= e(nivas_url('/projects')) ?>"<?= $activeNav === 'projects' ? ' aria-current="page" class="is-active"' : '' ?>>Projects</a>
       <a href="<?= e(nivas_url('/service-areas')) ?>"<?= $activeNav === 'areas' ? ' aria-current="page" class="is-active"' : '' ?>>Locations</a>
+      <a href="<?= e(nivas_url('/blog')) ?>"<?= $activeNav === 'blog' ? ' aria-current="page" class="is-active"' : '' ?>>Guides</a>
       <a href="<?= e(nivas_url('/faqs')) ?>"<?= $activeNav === 'faqs' ? ' aria-current="page" class="is-active"' : '' ?>>FAQs</a>
       <a href="<?= e(nivas_url('/contact-us')) ?>"<?= $activeNav === 'contact' ? ' aria-current="page" class="is-active"' : '' ?>>Contact</a>
 

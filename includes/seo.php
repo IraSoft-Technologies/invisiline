@@ -11,9 +11,11 @@ function nivas_build_schema_graph(array $seo): array
     $origin = nivas_origin_url();
     $canonical = $seo['canonical'] ?? nivas_abs_url('/');
     $orgId = $origin . '/#organization';
+    $localBizId = $origin . '/#localbusiness';
     $siteId = $origin . '/#website';
     $pageId = $canonical . '#webpage';
     $pageType = $seo['page_type'] ?? 'WebPage';
+    $logoUrl = nivas_abs_url('/assets/images/invisiline-logo.png');
 
     $serviceNames = array_map(
         static fn(array $s): array => [
@@ -45,15 +47,19 @@ function nivas_build_schema_graph(array $seo): array
 
     $graph = [
         [
-            '@type' => 'HomeAndConstructionBusiness',
+            '@type' => 'Organization',
             '@id' => $orgId,
             'name' => SITE_NAME,
             'url' => $origin . '/',
-            'logo' => nivas_abs_url('/assets/images/invisiline-logo.png'),
+            'logo' => [
+                '@type' => 'ImageObject',
+                'url' => $logoUrl,
+                'width' => 640,
+                'height' => 137,
+            ],
             'slogan' => SITE_TAGLINE,
-            'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
-            'description' => 'Invisiline supplies and installs Garware pigeon nets, balcony safety nets, SS 316/304 invisible grills, ceiling cloth hangers, sports nets, bird nets, bird spikes and terrace shade nets all over India — including Bengaluru, Hyderabad, Chennai, Pune, Mumbai and Kerala.',
-            'telephone' => '+91-' . SITE_PHONE_RAW,
+            'description' => 'Safety nets, pigeon nets, invisible grills, bird protection and shade net solutions across India.',
+            'telephone' => '+91' . SITE_PHONE_RAW,
             'email' => SITE_EMAIL,
             'address' => [
                 '@type' => 'PostalAddress',
@@ -65,18 +71,37 @@ function nivas_build_schema_graph(array $seo): array
             'contactPoint' => [
                 [
                     '@type' => 'ContactPoint',
-                    'telephone' => '+91-' . SITE_PHONE_RAW,
+                    'telephone' => '+91' . SITE_PHONE_RAW,
                     'email' => SITE_EMAIL,
                     'contactType' => 'sales',
                     'areaServed' => 'IN',
                 ],
                 [
                     '@type' => 'ContactPoint',
-                    'telephone' => '+91-' . SITE_PHONE_RAW,
+                    'telephone' => '+91' . SITE_PHONE_RAW,
                     'email' => SITE_EMAIL_SECONDARY,
                     'contactType' => 'customer service',
                     'areaServed' => 'IN',
                 ],
+            ],
+        ],
+        [
+            '@type' => 'HomeAndConstructionBusiness',
+            '@id' => $localBizId,
+            'name' => SITE_NAME,
+            'url' => $origin . '/',
+            'logo' => $logoUrl,
+            'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
+            'description' => 'Invisiline supplies and installs Garware pigeon nets, balcony safety nets, SS 316/304 invisible grills, AC and duct protection nets, ceiling cloth hangers, sports nets, bird nets, bird spikes and terrace shade nets across India.',
+            'telephone' => '+91' . SITE_PHONE_RAW,
+            'email' => SITE_EMAIL,
+            'parentOrganization' => ['@id' => $orgId],
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => SITE_OFFICE_STREET,
+                'addressLocality' => SITE_OFFICE_CITY,
+                'addressRegion' => SITE_OFFICE_STATE,
+                'addressCountry' => 'IN',
             ],
             'areaServed' => $areas,
             'hasOfferCatalog' => [
@@ -97,8 +122,8 @@ function nivas_build_schema_graph(array $seo): array
             '@type' => $pageType,
             '@id' => $pageId,
             'url' => $canonical,
-            'name' => $seo['title'],
-            'description' => $seo['description'],
+            'name' => $seo['title'] ?? SITE_NAME,
+            'description' => $seo['description'] ?? '',
             'isPartOf' => ['@id' => $siteId],
             'about' => ['@id' => $orgId],
             'inLanguage' => 'en-IN',
@@ -227,6 +252,29 @@ function nivas_build_schema_graph(array $seo): array
         }
     }
 
+    if (!empty($seo['article']) && is_array($seo['article'])) {
+        $art = $seo['article'];
+        $articleNode = [
+            '@type' => 'Article',
+            '@id' => $canonical . '#article',
+            'headline' => $art['headline'],
+            'description' => $art['description'],
+            'author' => [
+                '@type' => 'Organization',
+                'name' => SITE_NAME,
+            ],
+            'publisher' => ['@id' => $orgId],
+            'mainEntityOfPage' => $canonical,
+            'datePublished' => $art['published_at'],
+            'dateModified' => $art['modified_at'],
+            'inLanguage' => 'en-IN',
+        ];
+        if (!empty($art['image'])) {
+            $articleNode['image'] = [nivas_abs_url('/' . ltrim($art['image'], '/'))];
+        }
+        $graph[] = $articleNode;
+    }
+
     if (!empty($seo['video']) && is_array($seo['video'])) {
         $vid = $seo['video'];
         $videoObj = [
@@ -260,12 +308,14 @@ function nivas_render_seo_head(array $seo): void
     $robots = $seo['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     $ogType = $seo['og_type'] ?? 'website';
     $ogImage = $seo['og_image'] ?? nivas_abs_url('/assets/images/hero-invisible-grill.jpg');
+    $ogImageType = str_ends_with(strtolower($ogImage), '.png') ? 'image/png' : (str_ends_with(strtolower($ogImage), '.webp') ? 'image/webp' : 'image/jpeg');
     $ogImageWidth = (string) ($seo['og_image_width'] ?? '1280');
     $ogImageHeight = (string) ($seo['og_image_height'] ?? '714');
     $ogImageAlt = $seo['og_image_alt'] ?? 'Invisiline safety net and invisible grill architectural installation';
     $keywords = $seo['keywords'] ?? 'Invisiline, safety nets India, pigeon nets India, invisible grills India, safety nets Bengaluru, invisible grills Hyderabad, safety nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala';
     $geoRegion = $seo['geo_region'] ?? 'IN';
     $geoPlacename = $seo['geo_placename'] ?? 'Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & All Over India';
+    $articleMeta = $seo['article'] ?? null;
     $schema = nivas_build_schema_graph($seo);
     ?>
 <meta charset="UTF-8">
@@ -278,6 +328,9 @@ function nivas_render_seo_head(array $seo): void
 <meta name="author" content="<?= e(SITE_NAME) ?>">
 <meta name="format-detection" content="telephone=yes">
 <meta name="theme-color" content="<?= e(THEME_COLOR) ?>">
+<?php if (GSC_SITE_VERIFICATION !== ''): ?>
+<meta name="google-site-verification" content="<?= e(GSC_SITE_VERIFICATION) ?>">
+<?php endif; ?>
 
 <!-- Geographic & Local Search Signals -->
 <meta name="geo.region" content="<?= e($geoRegion) ?>">
@@ -299,10 +352,14 @@ function nivas_render_seo_head(array $seo): void
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta property="og:image:secure_url" content="<?= e($ogImage) ?>">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:type" content="<?= e($ogImageType) ?>">
 <meta property="og:image:width" content="<?= e($ogImageWidth) ?>">
 <meta property="og:image:height" content="<?= e($ogImageHeight) ?>">
 <meta property="og:image:alt" content="<?= e($ogImageAlt) ?>">
+<?php if (is_array($articleMeta)): ?>
+<meta property="article:published_time" content="<?= e($articleMeta['published_at']) ?>">
+<meta property="article:modified_time" content="<?= e($articleMeta['modified_at']) ?>">
+<?php endif; ?>
 <meta property="business:contact_data:phone_number" content="+91<?= e(SITE_PHONE_RAW) ?>">
 <meta property="business:contact_data:email" content="<?= e(SITE_EMAIL) ?>">
 <meta property="business:contact_data:locality" content="<?= e(SITE_OFFICE_CITY) ?>">
@@ -341,5 +398,15 @@ function nivas_render_seo_head(array $seo): void
 
 <!-- Structured Data JSON-LD -->
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+<?php if (GA4_MEASUREMENT_ID !== ''): ?>
+<!-- Google Analytics 4 (only loaded when GA4_MEASUREMENT_ID is configured) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?= e(GA4_MEASUREMENT_ID) ?>"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', <?= json_encode(GA4_MEASUREMENT_ID, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, { anonymize_ip: true });
+</script>
+<?php endif; ?>
 <?php
 }

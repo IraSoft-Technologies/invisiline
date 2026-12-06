@@ -16,8 +16,8 @@ function nivas_services(): array
             'icon' => 'shield',
             'image' => 'assets/images/service-safety-nets.jpg',
             'image_alt' => 'High-rise residential balcony protected with knotted nylon child safety net and anchored border rope',
-            'seo_title' => 'Balcony & Children Safety Nets — Supply & Fitting | Invisiline',
-            'seo_description' => 'Heavy-duty Garware nylon balcony safety nets, children & pet protection, duct & construction catch nets across India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala). Call +91 83747 18353.',
+            'seo_title' => 'Balcony & Children Safety Nets Installation Across India | Invisiline',
+            'seo_description' => 'Knotted nylon & braided HDPE balcony, children and pet safety nets for residential apartments, staircases and construction shafts. Material supply & installation across India. Request a quote.',
             'keywords' => 'balcony safety nets, children safety nets, pet safety net, monkey safety net, safety nets Bengaluru, safety nets Hyderabad, safety nets Chennai, safety nets Pune, safety nets Mumbai, Garware safety net',
             'headline' => 'Balcony, Children & Building Safety Nets',
             'tagline' => 'Practical perimeter netting solutions designed to add an extra layer of protection for balconies, stairs, ducts and work sites.',
@@ -93,7 +93,19 @@ function nivas_services(): array
                 ['q' => 'Can safety nets also keep pigeons out at the same time?', 'a' => 'Yes, when selected with an appropriate mesh size (typically 35–40 mm or finer depending on bird species), a balcony safety net provides dual child-safety and bird-exclusion functionality.'],
                 ['q' => 'How is warranty handled on safety nets?', 'a' => 'Warranty coverage varies by the chosen Garware or nylon/HDPE product grade, UV exposure and installation conditions. Exact applicable warranty terms are clearly stated on your quotation.'],
             ],
-            'related' => ['invisible-grills', 'pigeon-nets', 'sports-nets', 'bird-nets'],
+            'pricing_factors' => [
+                'Opening height and running length (measured in square feet across each balcony or shaft span)',
+                'Net twine gauge & material (knotted twisted nylon vs UV-treated braided HDPE & border rope thickness)',
+                'Floor elevation, facade overhang access and concrete vs UPVC/metal mounting substrates',
+                'Choice of material supply only, installation-only labour, or full material + installation execution',
+            ],
+            'maintenance_tips' => [
+                'Wash away dust or rain residue periodically using mild soapy water and a soft hose spray — avoid bleach or harsh acidic cleaners.',
+                'Inspect perimeter border ropes, knots and stainless eye-hooks every 6 months after monsoon winds or storms.',
+                'Keep sharp objects, hot exhaust outlets and lit incense away from synthetic nylon or HDPE cords.',
+            ],
+            'related_blogs' => ['balcony-safety-net-guide', 'child-safety-net-guide', 'pet-safety-net-guide', 'hdpe-vs-nylon-safety-nets'],
+            'related' => ['invisible-grills', 'pigeon-nets', 'ac-duct-protection', 'sports-nets'],
         ],
         'pigeon-nets' => [
             'slug' => 'pigeon-nets',
@@ -102,8 +114,8 @@ function nivas_services(): array
             'icon' => 'pigeon',
             'image' => 'assets/images/service-pigeon-nets.jpg',
             'image_alt' => 'Modern apartment balcony fitted with clean UV-stabilized pigeon protection netting',
-            'seo_title' => 'Pigeon Nets for Balcony, AC & Ducts | Free Quote — Invisiline',
-            'seo_description' => 'Garware UV-stabilized pigeon net installation & material supply for balconies, windows, AC units & ducts all over India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai & Kerala). Call +91 83747 18353.',
+            'seo_title' => 'Pigeon Net Installation & Supply Across India | Invisiline',
+            'seo_description' => 'UV-stabilized Garware HDPE & nylon pigeon net installation for balconies, windows, AC outdoor units & utility ducts. Residential & commercial supply across India. Request a quote.',
             'keywords' => 'pigeon nets, balcony pigeon net installation, pigeon nets near me, pigeon nets Bengaluru, pigeon nets Hyderabad, pigeon nets Chennai, pigeon nets Pune, pigeon nets Mumbai, pigeon nets Kerala, Garware pigeon net',
             'headline' => 'Pigeon Net Installation & Material Supply',
             'tagline' => 'Keep pigeons out of balconies, windows, AC units and utility ducts while preserving sunlight and airflow.',
@@ -143,7 +155,19 @@ function nivas_services(): array
                 ['q' => 'Do you supply pigeon net material without installation?', 'a' => 'Yes. Invisiline offers material-only supply, installation-only labour support, and complete material-plus-installation packages across India.'],
                 ['q' => 'How is pigeon net installation priced?', 'a' => 'Pricing depends on total square footage, mesh grade (such as Garware HDPE vs heavier knotted twine), site height and accessibility. Contact us for a tailored quote.'],
             ],
-            'related' => ['bird-nets', 'bird-spikes', 'safety-nets', 'invisible-grills'],
+            'pricing_factors' => [
+                'Balcony or window span area (square footage) and number of sides requiring perimeter closure',
+                'Selected Garware HDPE monofilament or braided nylon thickness and colour option',
+                'Whether detachable access fasteners around split-AC compressors or pipe cutouts are needed',
+                'Scope selection: net rolls/cut panels only, fitting labour, or turnkey installation',
+            ],
+            'maintenance_tips' => [
+                'Hose off bird feathers or urban dust gently once a season; detaching dry leaves keeps airflow unobstructed.',
+                'Open only designated zipper/hook access clips when AC technicians service outdoor units so tension stays even.',
+                'Check perimeter tie cords and corner hooks annually, especially on sun-drenched west-facing balconies.',
+            ],
+            'related_blogs' => ['pigeon-net-price-india', 'best-pigeon-net-for-balcony', 'pigeon-net-vs-bird-spikes', 'pigeon-net-lifespan', 'clean-pigeon-safety-nets'],
+            'related' => ['ac-duct-protection', 'bird-nets', 'bird-spikes', 'safety-nets'],
         ],
         'invisible-grills' => [
             'slug' => 'invisible-grills',
@@ -152,8 +176,8 @@ function nivas_services(): array
             'icon' => 'grill',
             'image' => 'assets/images/service-invisible-grills.jpg',
             'image_alt' => 'Close-up of tensioned stainless steel invisible grill cables in dark architectural aluminium track',
-            'seo_title' => 'Invisible Grills (SS 316 & 304) for Balconies | Invisiline',
-            'seo_description' => 'Sleek SS 316 marine & 304 stainless steel invisible grills for balconies, windows & staircases across India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala). Free quote: +91 83747 18353.',
+            'seo_title' => 'SS 316 & SS 304 Invisible Grills for Balconies | Invisiline',
+            'seo_description' => 'Sleek marine-grade SS 316 & SS 304 stainless steel invisible grills for high-rise apartment balconies, windows & staircases across India. Material supply & precision installation. Get a free quote.',
             'keywords' => 'Invisiline invisible grills, balcony invisible grill, window invisible grill, invisible grill Bengaluru, invisible grill Hyderabad, invisible grill Chennai, invisible grill Pune, invisible grill Mumbai, 316 stainless steel invisible grill',
             'headline' => 'Modern Stainless-Steel Invisible Grills',
             'tagline' => 'Architectural stainless-steel cable barriers that preserve unobstructed views, ventilation and contemporary apartment aesthetics.',
@@ -192,6 +216,18 @@ function nivas_services(): array
                 ['q' => 'Do tall balconies shake or bend when pushed?', 'a' => 'For spans taller than 7–8 feet, we incorporate subtle horizontal cross-stiffener wires to minimize cable deflection and maintain firm tension.'],
                 ['q' => 'Will apartment associations allow invisible grills?', 'a' => 'Most modern gated communities prefer invisible grills over bulky MS grills because they maintain uniform exterior facade appearance from street level.'],
             ],
+            'pricing_factors' => [
+                'Total opening area in square feet and vertical vs horizontal cable orientation',
+                'Cable steel grade (coastal/monsoon SS 316 vs inland SS 304) and outer nylon jacket thickness',
+                'Cable gap spacing (standard 2-inch vs 3-inch) and requirement for intermediate horizontal stiffener cables on tall spans',
+                'Powder-coated aluminium profile colour matching and parapet/ceiling mounting complexity',
+            ],
+            'maintenance_tips' => [
+                'Wipe cables and extruded aluminium tracks periodically with a damp microfiber cloth and plain water — skip abrasive scouring pads.',
+                'Avoid hanging wet rugs, potted planters or laundry hangers directly on tensioned stainless cables.',
+                'In coastal cities, rinse exterior tracks occasionally with fresh water to wash away salt spray deposits.',
+            ],
+            'related_blogs' => ['ss304-vs-ss316-invisible-grills', 'invisible-grill-price-bangalore', 'invisible-grill-vs-traditional-grill', 'invisible-grill-safety', 'invisible-grill-maintenance'],
             'related' => ['safety-nets', 'pigeon-nets', 'cloth-hangers', 'shade-nets'],
         ],
         'cloth-hangers' => [
@@ -201,8 +237,8 @@ function nivas_services(): array
             'icon' => 'hanger',
             'image' => 'assets/images/service-cloth-hangers.jpg',
             'image_alt' => 'Modern apartment utility area with ceiling-mounted stainless steel pulley cloth drying hanger',
-            'seo_title' => 'Ceiling & Balcony Cloth Hangers — Supply & Setup | Invisiline',
-            'seo_description' => 'Space-saving stainless steel ceiling pulley cloth hangers, balcony overhead dryers & wall racks supplied & installed across India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala). Call +91 83747 18353.',
+            'seo_title' => 'Ceiling Pulley & Balcony Cloth Hangers | Invisiline',
+            'seo_description' => 'Space-saving stainless steel ceiling pulley cloth hangers, overhead balcony dryers and folding wall racks for apartments across India. Supply & neat installation. Request a quote.',
             'keywords' => 'ceiling cloth hangers, balcony cloth hanger, pulley cloth dryer, cloth hangers Bengaluru, cloth hangers Hyderabad, cloth hangers Chennai, cloth hangers Pune, cloth hangers Mumbai, stainless steel cloth drying rack',
             'headline' => 'Space-Saving Ceiling & Balcony Cloth Hangers',
             'tagline' => 'Reclaim balcony floor space with smooth-gliding ceiling pulley drying rods, wall-mounted racks and custom utility hangers.',
@@ -240,6 +276,18 @@ function nivas_services(): array
                 ['q' => 'How much weight can each rod carry?', 'a' => 'Standard stainless steel pulley rods are designed for typical daily wet family laundry distributed evenly across the pipe. Exact pipe gauge and capacity specs are provided with your selected model.'],
                 ['q' => 'What sizes are available for small utility balconies?', 'a' => 'We offer compact 4-foot and 5-foot lengths as well as larger 6-foot to 8-foot installations, or staggered layouts around beams and doors.'],
             ],
+            'pricing_factors' => [
+                'Pipe length (4 ft, 5 ft, 6 ft, 7 ft or 8 ft) and rod count (typically 3-pipe or 6-pipe assemblies)',
+                'Rod & bracket metallurgy (SS 202 vs corrosion-resistant SS 304 / anodised alloy channels)',
+                'Concrete slab mounting height and any extension rods needed around false ceilings or beams',
+                'Supply-only kit dispatch vs technician ceiling fitting across balconies or utility corridors',
+            ],
+            'maintenance_tips' => [
+                'Distribute heavy wet garments evenly across the full rod rather than clustering weight at one end.',
+                'Lower and raise pipes smoothly via the cleat cords instead of pulling rods downward abruptly.',
+                'Check nylon pulley ropes annually for fraying near ceiling wheels and lubricate axle pins lightly if noisy.',
+            ],
+            'related_blogs' => ['ceiling-cloth-hanger-guide', 'balcony-safety-net-guide', 'best-pigeon-net-for-balcony'],
             'related' => ['pigeon-nets', 'invisible-grills', 'shade-nets', 'safety-nets'],
         ],
         'sports-nets' => [
@@ -249,8 +297,8 @@ function nivas_services(): array
             'icon' => 'sports',
             'image' => 'assets/images/service-sports-nets.jpg',
             'image_alt' => 'Outdoor box cricket practice net enclosure with green turf and taut high-density netting',
-            'seo_title' => 'Cricket Practice & Box Cricket Sports Nets | Invisiline',
-            'seo_description' => 'Custom Garware cricket practice nets, box cricket turf enclosures, ball-stop & volleyball nets all over India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala). Quote: +91 83747 18353.',
+            'seo_title' => 'Cricket, Football & Sports Net Installation | Invisiline',
+            'seo_description' => 'Garware knotted HDPE & nylon cricket practice nets, box cricket turf enclosures, football boundary & terrace nets for academies, schools & rooftops across India. Request a quote.',
             'keywords' => 'cricket practice nets, box cricket nets, box cricket setup, sports nets Bengaluru, sports nets Hyderabad, sports nets Chennai, sports nets Pune, sports nets Mumbai, Garware cricket net',
             'headline' => 'Cricket Practice, Box Cricket & Sports Netting',
             'tagline' => 'High-impact sports enclosures, practice lanes and perimeter ball-stop netting for academies, schools, turfs and private grounds.',
@@ -288,6 +336,18 @@ function nivas_services(): array
                 ['q' => 'Can you install box cricket nets on a commercial building rooftop?', 'a' => 'Yes. Rooftop box cricket setups use custom steel columns anchored safely without compromising waterproofing, paired with tall overhead roof netting.'],
                 ['q' => 'Do you sell cricket net material directly to schools or contractors?', 'a' => 'Yes, we supply custom-cut and finished sports net panels across India, or provide complete on-site installation.'],
             ],
+            'pricing_factors' => [
+                'Court or cage perimeter & overhead roof surface area (height × running wall + ceiling span)',
+                'Impact twine thickness & material (2.0mm–3.0mm+ Garware HDPE vs knotted nylon for hard-ball academies)',
+                'Requirement for steel support poles, GI tension wires, turnbuckles & bottom weight skirts',
+                'Panel-only supply shipped nationwide vs full rooftop or turf frame installation',
+            ],
+            'maintenance_tips' => [
+                'Inspect lower impact zones behind batsman/keeper stalls and corner turnbuckles before heavy tournament seasons.',
+                'Re-tension overhead GI wire cables annually to minimize roof net sag under wind or bird perching.',
+                'Patch stray torn diamond meshes promptly with nylon mending twine before openings widen.',
+            ],
+            'related_blogs' => ['terrace-cricket-practice-net', 'hdpe-vs-nylon-safety-nets', 'terrace-shade-nets-guide'],
             'related' => ['shade-nets', 'safety-nets', 'bird-nets', 'pigeon-nets'],
         ],
         'bird-nets' => [
@@ -297,8 +357,8 @@ function nivas_services(): array
             'icon' => 'bird',
             'image' => 'assets/images/service-bird-nets.jpg',
             'image_alt' => 'Apartment ventilation shaft cleanly sealed with black UV-treated HDPE bird exclusion netting',
-            'seo_title' => 'Anti-Bird Nets for Ducts, Warehouses & Balconies | Invisiline',
-            'seo_description' => 'Custom-mesh anti-bird netting for sparrows, pigeons & crows across utility ducts, warehouses, solar panels & balconies across India. Call +91 83747 18353.',
+            'seo_title' => 'Bird Protection Nets for Ducts, Roofs & Buildings | Invisiline',
+            'seo_description' => 'Humane UV-stabilized HDPE anti-bird nets for sparrows, pigeons & crows across ducts, warehouses, solar panels & apartments. Supply & installation across India. Get a free quote.',
             'keywords' => 'bird nets, anti bird net, bird netting service, duct bird net, warehouse bird net, sparrow net, solar panel bird netting, bird net installation AP',
             'headline' => 'All-Species Bird Exclusion Netting',
             'tagline' => 'Tailored mesh apertures to block pigeons, sparrows, crows and mynas across residential ducts, roofs, warehouses and commercial spaces.',
@@ -336,7 +396,19 @@ function nivas_services(): array
                 ['q' => 'Will birds get trapped inside the net?', 'a' => 'No. Proper taut installation with zero slack pockets ensures birds bounce away safely and cannot roost or become entangled.'],
                 ['q' => 'Can bird nets be installed in industrial sheds and warehouses?', 'a' => 'Yes. We supply and install overhead under-truss bird exclusion systems for commercial godowns, parking bays and institutional buildings.'],
             ],
-            'related' => ['pigeon-nets', 'bird-spikes', 'safety-nets', 'shade-nets'],
+            'pricing_factors' => [
+                'Target bird species mesh size (tight 20–25 mm sparrow mesh vs 38–50 mm pigeon/crow mesh)',
+                'Span width, multi-floor vertical shaft drop height and commercial steel truss rigging complexity',
+                'Peripheral stainless wire cable framing, zipper access ports and boom/scaffolding requirements',
+                'Custom net fabrication supply vs turnkey industrial & residential fitting',
+            ],
+            'maintenance_tips' => [
+                'Keep warehouse skylight & utility shaft zipper access ports closed after MEP or AC plumbing inspections.',
+                'Check perimeter hog-rings and cable clamps annually for vibration loosening on commercial sheds.',
+                'Rinse exterior balcony or louver bird nets gently with water to remove airborne dust.',
+            ],
+            'related_blogs' => ['duct-pigeon-protection', 'ac-outdoor-unit-pigeon-protection', 'stop-pigeons-entering-balcony', 'pigeon-net-vs-bird-spikes'],
+            'related' => ['ac-duct-protection', 'pigeon-nets', 'bird-spikes', 'safety-nets'],
         ],
         'bird-spikes' => [
             'slug' => 'bird-spikes',
@@ -345,8 +417,8 @@ function nivas_services(): array
             'icon' => 'spike',
             'image' => 'assets/images/service-bird-spikes.jpg',
             'image_alt' => 'Clean stainless steel and polycarbonate bird deterrent spikes neatly installed on building ledge',
-            'seo_title' => 'Bird Spikes for Parapets, AC & Ledges | Invisiline',
-            'seo_description' => 'Humane UV-resistant polycarbonate & SS pin bird spikes for ledges, parapets, AC units & shop boards. Material supply & installation all over India: +91 83747 18353.',
+            'seo_title' => 'Anti-Bird Spikes for Buildings & Balconies | Invisiline',
+            'seo_description' => 'Humane UV-resistant polycarbonate & SS 304 pin anti-bird spikes for ledges, parapets, AC tops and commercial signboards across India. Material supply & fitting. Request a quote.',
             'keywords' => 'bird spikes, pigeon spikes, polycarbonate bird spikes, stainless steel bird spikes, ledge bird deterrent, AC unit bird spikes, bird spikes India',
             'headline' => 'Polycarbonate & Stainless-Steel Bird Spikes',
             'tagline' => 'Prevent pigeons and crows from perching on parapet walls, window sills, signage boards and AC compressors.',
@@ -383,7 +455,18 @@ function nivas_services(): array
                 ['q' => 'Should I choose bird spikes or pigeon netting for my balcony?', 'a' => 'If birds are entering inside your balcony to nest on the floor or AC unit, netting provides full exclusion. Bird spikes work best on narrow outer parapets, roof cornices and shop boards where netting cannot be enclosed.'],
                 ['q' => 'Can spikes be installed on granite or painted ledges without drilling?', 'a' => 'Yes, clean stone, metal and smooth painted surfaces can be fitted using exterior-grade structural silicone/polyurethane adhesive or cable ties on pipes.'],
             ],
-            'related' => ['pigeon-nets', 'bird-nets', 'shade-nets', 'invisible-grills'],
+            'pricing_factors' => [
+                'Total running feet of parapet wall, window sill, beam or signboard edge requiring coverage',
+                'Base and pin grade (all-polycarbonate transparent strips vs stainless steel 304 pins on UV polycarbonate base)',
+                'Ledge width (wide beams/parapets over 6 inches often need dual parallel rows for full coverage)',
+                'DIY carton material supply vs height-access technician mounting with industrial adhesive/screws',
+            ],
+            'maintenance_tips' => [
+                'Brush away dry leaves or twigs caught between pins periodically so birds cannot build nests atop spike strips.',
+                'After cleaning surfaces, inspect exterior adhesive joints on painted walls or metal flashing.',
+            ],
+            'related_blogs' => ['pigeon-net-vs-bird-spikes', 'stop-pigeons-entering-balcony', 'ac-outdoor-unit-pigeon-protection'],
+            'related' => ['pigeon-nets', 'ac-duct-protection', 'bird-nets', 'invisible-grills'],
         ],
         'shade-nets' => [
             'slug' => 'shade-nets',
@@ -392,8 +475,8 @@ function nivas_services(): array
             'icon' => 'shade',
             'image' => 'assets/images/service-shade-nets.jpg',
             'image_alt' => 'Rooftop terrace canopy fitted with taut UV-resistant green HDPE shade netting on steel framing',
-            'seo_title' => 'Terrace, Car Parking & Garden HDPE Shade Nets | Invisiline',
-            'seo_description' => 'UV-stabilized 50%–90% HDPE shade nets for terraces, car parking bays, gardens & outdoor yards across India. Custom supply & rigging quote: +91 83747 18353.',
+            'seo_title' => 'HDPE Terrace, Parking & Garden Shade Nets | Invisiline',
+            'seo_description' => 'Breathable UV-stabilized 50%–90% HDPE shade nets for terraces, car parking bays, gardens & commercial yards. Custom panels shipped & installed across India. Request a quote.',
             'keywords' => 'shade nets, terrace shade net, car parking shade net, green shade net India, UV shade net Hyderabad, Chennai shade nets, Bengaluru shade net, garden shade net',
             'headline' => 'UV-Resistant Terrace, Parking & Garden Shade Nets',
             'tagline' => 'Cool down sunlit terraces, protect parked vehicles and shield rooftop gardens with breathable UV-stabilized HDPE shade netting.',
@@ -430,13 +513,98 @@ function nivas_services(): array
                 ['q' => 'Does rain collect on top of a shade net?', 'a' => 'No. Shade netting is porous, allowing rainwater to pass through rather than pooling dangerously, while still breaking heavy glare and light wind.'],
                 ['q' => 'Can you supply custom-stitched shade net panels only?', 'a' => 'Yes. We provide material-only supply cut to size as well as complete tensioned rigging and installation.'],
             ],
+            'pricing_factors' => [
+                'Total canopy square footage and required shade factor (50%, 75% or 90% HDPE fabric density)',
+                'Reinforced webbing edges with brass/aluminium grommets and GI perimeter cable tensioning',
+                'Need for fabricated mild-steel support poles where existing parapet walls are unavailable',
+                'Ready-stitched panel material dispatch vs complete on-site canopy framing and installation',
+            ],
+            'maintenance_tips' => [
+                'Tighten perimeter turnbuckles or tension cords slightly before monsoon winds to prevent flapping.',
+                'Wash terrace dirt/pollen buildup lightly with a garden hose to keep knitted pores breathable.',
+                'Trim overhanging tree branches that could rub against UV webbing during storms.',
+            ],
+            'related_blogs' => ['terrace-shade-nets-guide', 'terrace-cricket-practice-net', 'hdpe-vs-nylon-safety-nets'],
             'related' => ['sports-nets', 'pigeon-nets', 'cloth-hangers', 'bird-nets'],
         ],
     ];
 }
 
+/**
+ * Specialty SEO solution pages complementing the 8 core service verticals (not duplicated in homepage 8-card grid).
+ */
+function nivas_specialty_services(): array
+{
+    return [
+        'ac-duct-protection' => [
+            'slug' => 'ac-duct-protection',
+            'name' => 'AC & Duct Protection Nets',
+            'short_name' => 'AC & Duct Protection',
+            'icon' => 'bird',
+            'image' => 'assets/images/service-bird-nets.jpg',
+            'image_alt' => 'Apartment utility duct and outdoor AC recess enclosed cleanly with black UV-stabilized anti-bird netting',
+            'seo_title' => 'AC Outdoor Unit & Duct Pigeon Protection Nets | Invisiline',
+            'seo_description' => 'Dedicated pigeon & bird protection nets for split AC outdoor units, apartment utility ducts & ventilation shafts across India. Easy AC service access & turnkey installation. Get a free quote.',
+            'keywords' => 'AC outdoor unit pigeon net, duct area pigeon net, AC compressor bird net, ventilation duct bird net, apartment shaft pigeon protection, AC pigeon net Bangalore',
+            'headline' => 'AC Outdoor Unit & Utility Duct Pigeon Protection Nets',
+            'tagline' => 'Dedicated bird-exclusion barriers for AC compressor alcoves, open service shafts, plumbing ducts and kitchen ventilation cutouts.',
+            'summary' => 'Split AC outdoor ledges and vertical utility ducts are the number-one pigeon nesting zones in Indian apartment buildings — often causing rusted brackets, foul odours entering bathroom/kitchen vents, and blocked drainage. Invisiline engineers dedicated AC & duct protection netting that excludes birds while keeping unit airflow and technician service access intact.',
+            'overview_paragraphs' => [
+                'Unlike flat balcony railings, AC pockets and multi-floor OTS (Open-To-Sky) service ducts combine awkward concrete recesses, piping conduits and periodic plumbing/HVAC maintenance access requirements.',
+                'We install tailored Garware UV-stabilized HDPE and knotted nylon nets fitted cleanly around copper refrigerant lines and utility shafts — using detachable clip corners or zipper access panels so AC servicing remains hassle-free.'
+            ],
+            'highlights' => [
+                'Unobstructed split-AC condenser airflow with zero heat trap',
+                'Detachable hook/zipper access options for routine AC & pipe servicing',
+                'Weatherproof UV-treated black or natural HDPE for dark vertical ducts',
+                'Closes multi-floor nesting gaps across kitchen, bathroom & plumbing shafts',
+            ],
+            'sub_services' => [
+                ['title' => 'AC Outdoor Unit Pigeon Nets', 'desc' => 'Dedicated enclosure around external AC ledges and balconies preventing nesting behind copper pipes and compressor fans without restricting condenser airflow.'],
+                ['title' => 'Utility & Building Service Duct Nets', 'desc' => 'Full vertical or top-roof sealing for deep OTS apartment plumbing and electrical shafts, preventing birds from entering lower floors or dropping waste down the well.'],
+                ['title' => 'Ventilation & Kitchen Exhaust Shaft Nets', 'desc' => 'Fine-aperture netting over exhaust louvres, utility ventilator windows and staircase skylights keeping pigeons, sparrows and crows completely outside.'],
+                ['title' => 'Multi-Floor Society Shaft Coverage', 'desc' => 'Coordinated shaft closure solutions for apartment RWAs and builders seeking consistent drainage hygiene across entire residential towers.'],
+            ],
+            'materials' => [
+                ['name' => 'Black UV-Stabilized HDPE Shaft Net', 'spec' => 'Dark UV-stabilized polyethylene twine (~20mm–40mm aperture options) blending cleanly inside dim service shafts', 'best_for' => 'Vertical utility ducts, bathroom exhaust shafts & shaded AC wells'],
+                ['name' => 'Garware HDPE / Braided Nylon Netting', 'spec' => 'Heat-resilient, low-stretch monofilament or knotted cord around warm condenser exhaust zones', 'best_for' => 'Sunny exterior AC compressor alcoves & open ledge enclosures'],
+                ['name' => 'Stainless Fasteners & Service Clips', 'spec' => 'Rust-proof SS hooks, expansion plugs, zipper tracks & UV cable ties for removable corner maintenance panels', 'best_for' => 'Outdoor AC servicing access & humid shaft piping zones'],
+            ],
+            'process' => [
+                ['step' => '01', 'title' => 'AC & Shaft Mapping', 'desc' => 'Assess compressor clearance, refrigerant line entry points, and vertical shaft depth or louver frames.'],
+                ['step' => '02', 'title' => 'Aperture & Access Selection', 'desc' => 'Pick bird-species mesh size and confirm detachable service clips or zipper openings around AC controls.'],
+                ['step' => '03', 'title' => 'Perimeter Wire & Anchor Fixing', 'desc' => 'Install corrosion-resistant fasteners around concrete duct borders with safe condenser fan standoff.'],
+                ['step' => '04', 'title' => 'Sealing & Airflow Verification', 'desc' => 'Secure pipe cutouts cleanly with UV cable ties and verify smooth AC exhaust clearance and service panel operation.'],
+            ],
+            'pricing_factors' => [
+                'AC pocket recess depth, square footage, or vertical shaft drop height and top-slab access',
+                'Selected Garware HDPE or knotted nylon mesh gauge (20–25 mm for sparrows vs 38–40 mm for pigeons)',
+                'Additional zippered maintenance ports, GI wire shaft framing, and multi-floor harness/scaffolding requirements',
+                'Pre-cut AC/duct kit supply vs complete technician rigging and waste-gap sealing',
+            ],
+            'maintenance_tips' => [
+                'Before seasonal AC gas checks, remind your HVAC technician to unclip the designated access edge rather than cutting the net.',
+                'Inspect copper pipe insulation and UV tie wraps around duct cutouts annually.',
+                'Hose away external condenser dust carefully without snagged high-pressure nozzle tips touching twine knots.',
+            ],
+            'related_blogs' => ['ac-outdoor-unit-pigeon-protection', 'duct-pigeon-protection', 'pigeon-net-vs-bird-spikes', 'pigeon-net-price-india'],
+            'faqs' => [
+                ['q' => 'Can an AC technician still service my outdoor unit after netting is installed?', 'a' => 'Yes. We align net clearance away from access panels or fit removable corner clips / zipper openings so technicians can service compressors cleanly without cutting the net.'],
+                ['q' => 'Does netting around an AC outdoor unit overheat the compressor?', 'a' => 'No, when installed with proper condenser standoff using open 38–40 mm mesh HDPE netting, hot condenser air passes straight through freely without restricting ventilation.'],
+                ['q' => 'Should a multi-floor building duct be closed at the top or every window?', 'a' => 'Closing both the top roof opening and high-entry ledges often protects all floors cleanly, though individual flat window/utility pockets can also be sealed standalone where association-wide shaft roofing isn’t arranged yet.'],
+            ],
+            'related' => ['pigeon-nets', 'bird-nets', 'bird-spikes', 'safety-nets'],
+        ],
+    ];
+}
+
+function nivas_all_services(): array
+{
+    return array_merge(nivas_services(), nivas_specialty_services());
+}
+
 function nivas_get_service(string $slug): ?array
 {
-    $services = nivas_services();
+    $services = nivas_all_services();
     return $services[$slug] ?? null;
 }

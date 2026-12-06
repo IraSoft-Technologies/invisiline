@@ -6,6 +6,8 @@ require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/config/services_data.php';
 require_once __DIR__ . '/config/locations_data.php';
 require_once __DIR__ . '/config/faqs_data.php';
+require_once __DIR__ . '/config/seo_keywords_data.php';
+require_once __DIR__ . '/config/blog_data.php';
 require_once __DIR__ . '/includes/seo.php';
 require_once __DIR__ . '/includes/breadcrumbs.php';
 require_once __DIR__ . '/includes/enquiry_handler.php';
@@ -18,9 +20,10 @@ $basePath = nivas_base_path();
 if ($basePath !== '' && str_starts_with($requestPath, $basePath)) {
     $requestPath = substr($requestPath, strlen($basePath));
 }
-$route = '/' . trim($requestPath, '/');
-if ($route !== '/') {
-    $route = rtrim($route, '/');
+$rawRoute = '/' . ltrim($requestPath, '/');
+$route = ($rawRoute === '/') ? '/' : rtrim($rawRoute, '/');
+if ($route === '') {
+    $route = '/';
 }
 
 // Allow ?route=... fallback if URL rewriting is disabled on a server
@@ -31,6 +34,20 @@ if (isset($_GET['route']) && is_string($_GET['route']) && $_GET['route'] !== '')
 // Normalize legacy /index.php path to /
 if ($route === '/index.php') {
     $route = '/';
+}
+
+// Permanent 301 canonical redirects for short paths, workbook URLs, and trailing slashes (GET/HEAD only)
+$httpMethod = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+if (in_array($httpMethod, ['GET', 'HEAD'], true)) {
+    $redirects = nivas_workbook_redirects();
+    if (isset($redirects[$route])) {
+        header('Location: ' . nivas_abs_url($redirects[$route]), true, 301);
+        exit;
+    }
+    if ($rawRoute !== '/' && str_ends_with($rawRoute, '/') && !isset($_GET['route'])) {
+        header('Location: ' . nivas_abs_url($route), true, 301);
+        exit;
+    }
 }
 
 // Serve dynamic XML sitemap and robots.txt even without Apache mod_rewrite
@@ -109,9 +126,9 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/home.php';
     $homeFaqs = array_slice(nivas_faqs(), 0, 6);
     $seo = [
-        'title' => 'Invisiline | Safety. Protection. Peace of Mind. — Safety Nets & Invisible Grills India',
-        'description' => 'Complete Protection Solutions Across India. Garware safety nets, pigeon nets, SS 316/304 invisible grills, cloth hangers, sports & shade nets across Bengaluru, Hyderabad, Chennai, Pune, Mumbai & Kerala. Call +91 83747 18353.',
-        'keywords' => 'Invisiline, safety nets India, pigeon nets India, invisible grills India, safety nets Bengaluru, pigeon nets Hyderabad, invisible grills Chennai, safety nets Pune, invisible grills Mumbai, safety nets Kerala, Garware safety nets, balcony safety nets, children safety nets',
+        'title' => 'Safety Nets, Pigeon Nets & Invisible Grills Across India | Invisiline',
+        'description' => 'Discover premium balcony safety nets, pigeon protection nets, invisible grills, bird nets and shade nets from Invisiline. Material supply and installation solutions across India. Request a quotation.',
+        'keywords' => 'Safety nets in India, Invisiline, pigeon nets India, balcony safety nets, invisible grills India, bird protection nets, safety net installation services, safety net suppliers India, Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala',
         'canonical' => nivas_abs_url('/'),
         'faqs' => $homeFaqs,
         'video' => [
@@ -127,9 +144,9 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/about.php';
     $seo = [
         'page_type' => 'AboutPage',
-        'title' => 'About Invisiline | Pan-India Safety Nets & Invisible Grills',
-        'description' => 'Trusted safety net, pigeon net and SS 316/304 invisible grill specialists serving all over India — Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & nationwide. Supply, installation & turnkey.',
-        'keywords' => 'about Invisiline, safety net supplier India, invisible grills Bengaluru, safety nets Hyderabad Chennai Pune Mumbai Kerala, Garware netting company India',
+        'title' => 'About Invisiline | Safety & Protection Solutions Across India',
+        'description' => 'Learn about Invisiline, our safety and protection products, material options and supply and installation services across India.',
+        'keywords' => 'about Invisiline, safety and protection products India, safety net supplier Bengaluru, Garware netting company India',
         'geo_region' => 'IN-KA',
         'geo_placename' => 'Yeshwanthpur, Bengaluru, Karnataka',
         'og_image' => nivas_abs_url('/assets/images/service-invisible-grills.jpg'),
@@ -150,13 +167,13 @@ if ($route === '/') {
             'name' => $s['name'],
             'url' => nivas_abs_url('/services/' . $s['slug']),
         ],
-        array_values(nivas_services())
+        array_values(nivas_all_services())
     );
     $seo = [
         'page_type' => 'CollectionPage',
-        'title' => 'Safety Nets, Pigeon Nets, Invisible Grills & 8 Solutions | Invisiline',
-        'description' => 'Compare all 8 Invisiline services across India: Pigeon Nets, Balcony Safety Nets, Invisible Grills, Cloth Hangers, Sports Nets, Bird Nets, Bird Spikes & Shade Nets. Request a free quote today.',
-        'keywords' => 'Invisiline services, pigeon nets, safety nets, invisible grills, ceiling cloth hangers, cricket sports nets, bird nets, bird spikes, terrace shade nets, Pan-India supply and installation',
+        'title' => 'Safety Net & Protection Services Across India | Invisiline',
+        'description' => 'Discover balcony safety nets, pigeon nets, invisible grills, bird nets, sports nets, shade nets and more from Invisiline.',
+        'keywords' => 'Invisiline services, balcony safety nets, pigeon nets, invisible grills, ceiling cloth hangers, sports nets, bird nets, bird spikes, shade nets, AC duct protection',
         'item_list' => $serviceItemList,
         'canonical' => nivas_abs_url('/services'),
         'breadcrumbs' => [
@@ -191,9 +208,9 @@ if ($route === '/') {
     $activeNav = 'materials';
     $pageTemplate = __DIR__ . '/pages/materials.php';
     $seo = [
-        'title' => 'Garware Net Grades, SS 316/304 Cables & Warranty Guide | Invisiline',
-        'description' => 'Compare Garware HDPE monofilament, twisted nylon safety nets, SS 316/304 invisible grill cables, polycarbonate bird spikes & UV shade cloth. Honest specs & quote guide.',
-        'keywords' => 'Garware HDPE net, twisted nylon safety net, SS 316 invisible grill cable, SS 304 grill, polycarbonate bird spikes, 75% HDPE shade net, Invisiline warranty',
+        'title' => 'Safety Net Materials & Specifications | Invisiline',
+        'description' => 'Compare HDPE, nylon and stainless-steel materials, product specifications and suitable applications for protection solutions.',
+        'keywords' => 'safety net materials, HDPE vs nylon safety net, Garware HDPE net, SS 316 invisible grill cable, SS 304 grill, polycarbonate bird spikes, Invisiline warranty',
         'canonical' => nivas_abs_url('/materials'),
         'breadcrumbs' => [
             ['label' => 'Home', 'path' => '/'],
@@ -205,9 +222,9 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/projects.php';
     $seo = [
         'page_type' => 'CollectionPage',
-        'title' => 'Balcony Nets & Invisible Grill Installation Gallery | Invisiline',
-        'description' => 'Browse representative balcony pigeon nets, invisible grills, child safety nets, ceiling cloth hangers, box cricket nets & terrace shade canopy styles by Invisiline.',
-        'keywords' => 'Invisiline gallery, safety net photos, invisible grill gallery, balcony pigeon net examples, box cricket net setup, ceiling cloth hanger design',
+        'title' => 'Safety Net & Invisible Grill Installation Projects | Invisiline',
+        'description' => "Explore Invisiline's safety net, pigeon net and invisible grill project portfolio and installation solutions.",
+        'keywords' => 'safety net installation projects, Invisiline gallery, invisible grill installation photos, balcony pigeon net solutions, box cricket net setup',
         'canonical' => nivas_abs_url('/projects'),
         'breadcrumbs' => [
             ['label' => 'Home', 'path' => '/'],
@@ -226,9 +243,9 @@ if ($route === '/') {
     );
     $seo = [
         'page_type' => 'CollectionPage',
-        'title' => 'Pan-India Service Areas: Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala | Invisiline',
-        'description' => 'Invisiline serves everywhere in India — Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala (Kochi, Trivandrum, Calicut), Andhra Pradesh & nationwide.',
-        'keywords' => 'safety nets all over India, invisible grills Bengaluru, safety nets Hyderabad, pigeon nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala, Invisiline India',
+        'title' => 'Safety Net Installation & Supply Across India | Invisiline',
+        'description' => "Find Invisiline's safety and protection products, supply and installation coverage across India.",
+        'keywords' => 'safety nets across India, invisible grills Bengaluru, safety nets Hyderabad, pigeon nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala, Invisiline India',
         'item_list' => $locItemList,
         'canonical' => nivas_abs_url('/service-areas'),
         'breadcrumbs' => [
@@ -248,11 +265,58 @@ if ($route === '/') {
             'geo_region' => $location['geo_region'] ?? 'IN-AP',
             'geo_placename' => $location['geo_placename'] ?? ($location['name'] . ', ' . $location['state']),
             'location' => $location,
+            'faqs' => $location['local_faqs'] ?? [],
             'canonical' => nivas_abs_url('/locations/' . $location['slug']),
             'breadcrumbs' => [
                 ['label' => 'Home', 'path' => '/'],
                 ['label' => 'Service Areas', 'path' => '/service-areas'],
                 ['label' => $location['name'], 'path' => '/locations/' . $location['slug']],
+            ],
+        ];
+    }
+} elseif ($route === '/blog') {
+    $activeNav = 'blog';
+    $pageTemplate = __DIR__ . '/pages/blog.php';
+    $blogItemList = array_map(
+        static fn(array $p): array => [
+            'name' => $p['headline'],
+            'url' => nivas_abs_url('/blog/' . $p['slug']),
+        ],
+        array_values(nivas_blog_posts())
+    );
+    $seo = [
+        'page_type' => 'CollectionPage',
+        'title' => 'Safety Net & Invisible Grill Guides, Costs & Blog | Invisiline',
+        'description' => 'Read expert guides on pigeon net pricing, SS 304 vs SS 316 invisible grills, balcony child safety nets, AC duct protection, cloth hangers & shade nets across India.',
+        'keywords' => 'pigeon net price India, SS 304 vs SS 316 invisible grill, balcony safety net guide, HDPE vs nylon net, Invisiline blog',
+        'item_list' => $blogItemList,
+        'canonical' => nivas_abs_url('/blog'),
+        'breadcrumbs' => [
+            ['label' => 'Home', 'path' => '/'],
+            ['label' => 'Knowledge Centre', 'path' => '/blog'],
+        ],
+    ];
+} elseif (preg_match('#^/blog/([a-z0-9-]+)$#', $route, $m)) {
+    $post = nivas_get_blog_post($m[1]);
+    if ($post !== null) {
+        $activeNav = 'blog';
+        $pageTemplate = __DIR__ . '/pages/blog-post.php';
+        $seo = [
+            'og_type' => 'article',
+            'title' => $post['title'],
+            'description' => $post['meta_description'],
+            'keywords' => $post['primary_keyword'] . ', ' . $post['category'] . ', Invisiline',
+            'og_image' => nivas_abs_url('/' . $post['image']),
+            'og_image_width' => 800,
+            'og_image_height' => 597,
+            'og_image_alt' => $post['image_alt'],
+            'article' => $post,
+            'faqs' => $post['faqs'] ?? [],
+            'canonical' => nivas_abs_url('/blog/' . $post['slug']),
+            'breadcrumbs' => [
+                ['label' => 'Home', 'path' => '/'],
+                ['label' => 'Knowledge Centre', 'path' => '/blog'],
+                ['label' => $post['headline'], 'path' => '/blog/' . $post['slug']],
             ],
         ];
     }
@@ -262,9 +326,9 @@ if ($route === '/') {
     $allFaqs = nivas_faqs();
     $seo = [
         'page_type' => 'FAQPage',
-        'title' => 'Safety Nets, Pigeon Nets & Invisible Grill FAQs | Invisiline',
-        'description' => 'Clear answers from Invisiline on pigeon net vs safety net strength, SS 316 vs 304 invisible grills, Garware materials, Pan-India supply & warranty terms.',
-        'keywords' => 'Invisiline FAQ, pigeon net vs safety net, invisible grill price India, Garware net warranty, balcony safety net FAQ, Pan-India safety nets',
+        'title' => 'Safety Nets, Pigeon Nets & Invisible Grills FAQs | Invisiline',
+        'description' => 'Get answers about safety net materials, installation, pricing, product selection and warranty terms.',
+        'keywords' => 'safety net FAQs, Invisiline FAQ, pigeon net vs safety net, invisible grill price factors, Garware net warranty, balcony safety net FAQ',
         'canonical' => nivas_abs_url('/faqs'),
         'faqs' => $allFaqs,
         'breadcrumbs' => [
@@ -277,9 +341,9 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/contact.php';
     $seo = [
         'page_type' => 'ContactPage',
-        'title' => 'Get a Free Quote — Safety Nets & Invisible Grills | Invisiline',
-        'description' => 'Estimate square feet & request a free quote for Garware pigeon nets, safety nets or invisible grills all over India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala). Call/WhatsApp +91 83747 18353.',
-        'keywords' => 'free safety net quote, contact Invisiline, +91 83747 18353, safety net area calculator, Bengaluru Hyderabad Chennai Pune Mumbai Kerala safety nets',
+        'title' => 'Contact Invisiline | Request a Safety Net Quotation',
+        'description' => 'Contact Invisiline for pigeon nets, safety nets, invisible grills and customised protection solutions. Request a quotation.',
+        'keywords' => 'contact Invisiline, request safety net quotation, +91 83747 18353, safety net area calculator, Bengaluru Hyderabad Chennai Pune Mumbai Kerala safety nets',
         'geo_region' => 'IN',
         'geo_placename' => 'Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & India',
         'canonical' => nivas_abs_url('/contact-us'),

@@ -181,6 +181,8 @@ function nivas_process_enquiry(): array
 
     $result['success'] = true;
     $result['ref_id'] = $refId;
+    $result['service_type'] = $old['service'];
+    $result['work_mode'] = $old['work_mode'];
     $result['whatsapp_summary'] = $waMsg;
     $result['old'] = [
         'name' => '',

@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/quote_widget.php';
 
 /** @var array $location */
-$allServices = nivas_services();
+$allServices = nivas_all_services();
 $allLocations = nivas_locations();
 $waCityMsg = 'Hello Invisiline, I am looking for safety nets / invisible grills in ' . $location['name'] . '.';
 ?>
@@ -26,7 +26,7 @@ $waCityMsg = 'Hello Invisiline, I am looking for safety nets / invisible grills 
 
 <section class="section">
   <div class="container detail-layout">
-    <div class="detail-main">
+    <div class="detail-main" data-page-event="view_location" data-location-slug="<?= e($location['slug']) ?>">
       <h2>Local Property &amp; Material Guidance for <?= e($location['name']) ?></h2>
       <p><?= e($location['local_context']) ?></p>
       <p><strong>Service Availability:</strong> <?= e($location['service_modes']) ?></p>
@@ -60,6 +60,35 @@ $waCityMsg = 'Hello Invisiline, I am looking for safety nets / invisible grills 
           <li><?= nivas_icon('check', 'icon-xs') ?> <a href="<?= e(nivas_url('/services/' . $svc['slug'])) ?>"><?= e($svc['name']) ?></a></li>
         <?php endforeach; ?>
       </ul>
+
+      <?php if (!empty($location['show_bengaluru_localities'])): ?>
+        <h2>Bengaluru Localities Covered Across All Zones</h2>
+        <p>From our verified Yeshwanthpur office, Invisiline coordinates inspection, Garware net fitting and SS invisible grill installation across these <strong><?= count(nivas_bengaluru_localities_all()) ?> Bengaluru residential and commercial neighborhoods</strong> (subject to booking schedule):</p>
+        <div class="locality-zones">
+          <?php foreach (nivas_bengaluru_locality_zones() as $zoneTitle => $zoneAreas): ?>
+            <div class="zone-block">
+              <h3><?= e($zoneTitle) ?></h3>
+              <div class="area-tags">
+                <?php foreach ($zoneAreas as $areaName): ?>
+                  <span class="area-tag"><?= nivas_icon('map', 'icon-xs') ?> <?= e($areaName) ?></span>
+                <?php endforeach; ?>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+
+      <?php if (!empty($location['local_faqs'])): ?>
+        <h2><?= e($location['name']) ?> Service FAQs</h2>
+        <div class="faq-list" data-faq-accordion>
+          <?php foreach ($location['local_faqs'] as $fIdx => $lFaq): ?>
+            <details class="faq-item"<?= $fIdx === 0 ? ' open' : '' ?>>
+              <summary><?= e($lFaq['q']) ?></summary>
+              <div class="faq-answer"><p><?= e($lFaq['a']) ?></p></div>
+            </details>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
     </div>
 
     <aside class="detail-sidebar">

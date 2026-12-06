@@ -36,6 +36,7 @@ $allLocations = nivas_locations();
           <?php foreach ($servicesList as $svc): ?>
             <li><a href="<?= e(nivas_url('/services/' . $svc['slug'])) ?>"><?= e($svc['name']) ?></a></li>
           <?php endforeach; ?>
+          <li><a href="<?= e(nivas_url('/services/ac-duct-protection')) ?>">AC &amp; Duct Protection</a></li>
         </ul>
       </div>
 
@@ -55,6 +56,7 @@ $allLocations = nivas_locations();
           <li><a href="<?= e(nivas_url('/about-us')) ?>">About Us</a></li>
           <li><a href="<?= e(nivas_url('/materials')) ?>">Materials &amp; Specifications</a></li>
           <li><a href="<?= e(nivas_url('/projects')) ?>">Projects &amp; Gallery</a></li>
+          <li><a href="<?= e(nivas_url('/blog')) ?>">Knowledge Centre (Guides)</a></li>
           <li><a href="<?= e(nivas_url('/faqs')) ?>">FAQs</a></li>
           <li><a href="<?= e(nivas_url('/contact-us')) ?>">Contact &amp; Free Quote</a></li>
         </ul>

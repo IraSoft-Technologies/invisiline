@@ -307,4 +307,72 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // 8. Privacy-Safe GA4 Analytics & Conversion Event Tracking (Zero PII)
+  function nivasTrack(eventName, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params || {});
+    }
+  }
+
+  var pageEventEl = document.querySelector('[data-page-event]');
+  if (pageEventEl) {
+    var evtName = pageEventEl.getAttribute('data-page-event');
+    if (evtName === 'view_service') {
+      nivasTrack('view_service', { service_slug: pageEventEl.getAttribute('data-service-slug') || '' });
+    } else if (evtName === 'view_location') {
+      nivasTrack('view_location', { location_slug: pageEventEl.getAttribute('data-location-slug') || '' });
+    }
+  }
+
+  var leadBanner = document.querySelector('[data-lead-success="1"]');
+  if (leadBanner) {
+    nivasTrack('generate_lead', {
+      currency: 'INR',
+      value: 0,
+      lead_source: 'website',
+      service_type: leadBanner.getAttribute('data-lead-service') || 'general',
+      work_mode: leadBanner.getAttribute('data-lead-mode') || ''
+    });
+  }
+
+  var quoteFormEl = document.querySelector('#quote-estimator form');
+  if (quoteFormEl) {
+    var formStarted = false;
+    quoteFormEl.addEventListener('focusin', function () {
+      if (!formStarted) {
+        formStarted = true;
+        nivasTrack('form_start', { form_id: 'quote_estimator' });
+      }
+    });
+    quoteFormEl.addEventListener('submit', function () {
+      var svcField = document.getElementById('q_service');
+      nivasTrack('form_submit', {
+        form_id: 'quote_estimator',
+        service_type: svcField && svcField.value ? svcField.value : 'unspecified'
+      });
+    });
+  }
+
+  var photoInput = document.getElementById('q_photo');
+  if (photoInput) {
+    photoInput.addEventListener('change', function () {
+      if (photoInput.files && photoInput.files.length > 0) {
+        nivasTrack('upload_project_photo', { page_location: window.location.pathname });
+      }
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!anchor) return;
+    var href = anchor.getAttribute('href') || '';
+    if (href.indexOf('https://wa.me/') === 0) {
+      nivasTrack('click_whatsapp', { page_location: window.location.pathname });
+    } else if (href.indexOf('tel:') === 0) {
+      nivasTrack('click_call', { page_location: window.location.pathname });
+    } else if (href.indexOf('mailto:') === 0) {
+      nivasTrack('click_email', { page_location: window.location.pathname });
+    }
+  });
 });

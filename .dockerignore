@@ -1,5 +1,6 @@
 .git
 .gitignore
+docs
 .env
 .env.*
 *.log

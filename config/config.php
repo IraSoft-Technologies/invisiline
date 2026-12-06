@@ -23,11 +23,20 @@ define('SITE_COVERAGE', 'All Over India — Bengaluru, Hyderabad, Chennai, Pune,
 
 /**
  * Set PRODUCTION_URL (in code or via Vercel Environment Variables) to your live domain
- * (e.g., 'https://invisiline.in') so canonical and sitemap URLs always resolve to your
- * primary HTTPS domain. Leave empty '' during local XAMPP testing so URLs adapt automatically.
+ * (e.g., 'https://www.invisiline.in') so canonical and sitemap URLs always resolve to your
+ * preferred HTTPS www domain. Leave empty '' during local XAMPP testing so URLs adapt automatically.
  */
 $envProductionUrl = getenv('PRODUCTION_URL');
 define('PRODUCTION_URL', is_string($envProductionUrl) ? trim($envProductionUrl) : '');
+
+/**
+ * Optional Google Analytics 4 (e.g. 'G-XXXXXXXXXX') and Google Search Console meta verification token.
+ * Set directly here or via Vercel Environment Variables; never use fabricated placeholder IDs.
+ */
+$envGa4Id = getenv('GA4_MEASUREMENT_ID');
+define('GA4_MEASUREMENT_ID', is_string($envGa4Id) ? trim($envGa4Id) : '');
+$envGscToken = getenv('GSC_SITE_VERIFICATION');
+define('GSC_SITE_VERIFICATION', is_string($envGscToken) ? trim($envGscToken) : '');
 
 define('ROOT_DIR', dirname(__DIR__));
 define('STORAGE_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'storage');

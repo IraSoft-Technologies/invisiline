@@ -3,8 +3,8 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Block direct web access to private PHP internals & storage
-    RewriteRule ^(config|includes|pages|storage)/ - [F,L]
+    # Block direct web access to private PHP internals, docs & storage
+    RewriteRule ^(config|docs|includes|pages|storage)/ - [F,L]
 
     # Dynamic SEO endpoints
     RewriteRule ^sitemap\.xml$ sitemap.php [L]

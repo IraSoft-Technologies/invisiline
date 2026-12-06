@@ -4,7 +4,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/quote_widget.php';
 
 /** @var array $service */
-$allServices = nivas_services();
+$allServices = nivas_all_services();
+$sidebarServices = nivas_services();
+$blogPosts = nivas_blog_posts();
 $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'] . '.';
 ?>
 <section class="page-hero">
@@ -38,7 +40,7 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
 
 <section class="section">
   <div class="container detail-layout">
-    <article class="detail-main">
+    <article class="detail-main" data-page-event="view_service" data-service-slug="<?= e($service['slug']) ?>">
       <h2>Overview &amp; Benefits</h2>
       <p><?= e($service['summary']) ?></p>
       <?php foreach ($service['overview_paragraphs'] as $para): ?>
@@ -118,6 +120,34 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
         <?php endforeach; ?>
       </div>
 
+      <?php if (!empty($service['pricing_factors'])): ?>
+        <h2><?= e($service['name']) ?> Price &amp; Quotation Factors</h2>
+        <p>Every project quotation is calculated transparently from real opening dimensions and hardware specs. Explore the full <a href="<?= e(nivas_url('/materials')) ?>">materials &amp; specification comparison</a> or request a tailored site quote covering <a href="<?= e(nivas_url('/locations/bengaluru')) ?>">Bengaluru</a> and <a href="<?= e(nivas_url('/service-areas')) ?>">Pan-India locations</a>:</p>
+        <ul class="mini-check article-bullets">
+          <?php foreach ($service['pricing_factors'] as $pf): ?>
+            <li><?= e($pf) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
+
+      <?php if (!empty($service['maintenance_tips'])): ?>
+        <h2>Maintenance &amp; Care Guidance</h2>
+        <ul class="mini-check article-bullets">
+          <?php foreach ($service['maintenance_tips'] as $tip): ?>
+            <li><?= e($tip) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
+
+      <?php if (!empty($service['related_blogs'])): ?>
+        <h2>Helpful Guides &amp; Technical Comparisons</h2>
+        <div class="highlight-grid">
+          <?php foreach ($service['related_blogs'] as $bSlug): if (isset($blogPosts[$bSlug])): $bp = $blogPosts[$bSlug]; ?>
+            <li><?= nivas_icon('arrow', 'icon-xs') ?> <a href="<?= e(nivas_url('/blog/' . $bSlug)) ?>"><?= e($bp['headline']) ?></a></li>
+          <?php endif; endforeach; ?>
+        </div>
+      <?php endif; ?>
+
       <h2><?= e($service['name']) ?> FAQs</h2>
       <div class="faq-list" data-faq-accordion>
         <?php foreach ($service['faqs'] as $idx => $faq): ?>
@@ -133,7 +163,7 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
       <div class="sidebar-card">
         <h3>All Protection Services</h3>
         <ul class="sidebar-nav">
-          <?php foreach ($allServices as $item): ?>
+          <?php foreach ($sidebarServices as $item): ?>
             <li>
               <a href="<?= e(nivas_url('/services/' . $item['slug'])) ?>"<?= $item['slug'] === $service['slug'] ? ' class="is-current" aria-current="page"' : '' ?>>
                 <?= nivas_icon($item['icon'], 'icon-xs') ?>
@@ -141,6 +171,12 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
               </a>
             </li>
           <?php endforeach; ?>
+          <li>
+            <a href="<?= e(nivas_url('/services/ac-duct-protection')) ?>"<?= $service['slug'] === 'ac-duct-protection' ? ' class="is-current" aria-current="page"' : '' ?>>
+              <?= nivas_icon('bird', 'icon-xs') ?>
+              <span>AC &amp; Duct Protection</span>
+            </a>
+          </li>
         </ul>
       </div>
 

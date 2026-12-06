@@ -5,6 +5,7 @@ require_once __DIR__ . '/../includes/quote_widget.php';
 
 $services = nivas_services();
 $locations = nivas_locations();
+$featuredBlogs = array_slice(nivas_blog_posts(), 0, 3);
 $homeFaqs = array_slice(nivas_faqs(), 0, 6);
 ?>
 
@@ -42,11 +43,11 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
     <div class="hero-content">
       <div class="hero-badge hero-anim" style="--hero-delay: 0ms;">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Complete Protection Solutions Across India</span>
+        <span>Safety. Protection. Peace of Mind. &bull; Pan-India</span>
       </div>
-      <h1 class="hero-anim" style="--hero-delay: 90ms;">Safety. Protection.<br><span class="text-gold-accent">Peace of Mind.</span></h1>
+      <h1 class="hero-anim" style="--hero-delay: 90ms;">Safety Nets, Pigeon Nets &amp; <span class="text-gold-accent">Invisible Grills Across India</span></h1>
       <p class="hero-lead hero-anim" style="--hero-delay: 180ms;">
-        Quality-vetted <strong>Garware pigeon nets</strong>, <strong>balcony &amp; children safety nets</strong>, <strong>SS 316/304 invisible grills</strong>, cloth hangers, sports nets and UV shade nets for residential, commercial and institutional spaces.
+        Quality-vetted <strong>Garware pigeon nets</strong>, <strong>balcony &amp; children safety nets</strong>, <strong>SS 316/304 invisible grills</strong>, <a class="inline-hero-link" href="<?= e(nivas_url('/services/ac-duct-protection')) ?>">AC &amp; duct protection</a>, cloth hangers, sports nets and UV shade nets for homes and businesses.
       </p>
       <div class="hero-actions hero-anim" style="--hero-delay: 260ms;">
         <a class="btn btn-gold btn-shine" href="#quote-estimator">Get a Free Quote</a>
@@ -68,8 +69,8 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
           <span>Core Solutions</span>
         </div>
         <div class="metric-chip">
-          <strong data-counter="11" data-suffix="+">11+</strong>
-          <span>AP &amp; Bengaluru Hubs</span>
+          <strong data-counter="16" data-suffix="+">16+</strong>
+          <span>Pan-India Service Hubs</span>
         </div>
         <div class="metric-chip">
           <strong data-counter="3">3</strong>
@@ -183,6 +184,36 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
   </div>
 </section>
 
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal="up">
+      <span class="eyebrow">Knowledge Centre &amp; Buying Guides</span>
+      <h2>Compare Materials, Costs &amp; Installation Best Practices</h2>
+      <p>Practical homeowner &amp; buyer guides written by our technical team before you choose netting, invisible grills or bird deterrents.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <?php $bIdx = 0; foreach ($featuredBlogs as $bp): ?>
+        <article class="gallery-card" data-reveal="up" style="--delay: <?= ($bIdx % 3) * 80 ?>ms;">
+          <a class="gallery-media" href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>">
+            <img src="<?= e(nivas_asset($bp['image'])) ?>" alt="<?= e($bp['image_alt']) ?>" width="800" height="597" loading="lazy" decoding="async">
+            <span class="gallery-tag"><?= e($bp['category']) ?></span>
+          </a>
+          <div class="gallery-body">
+            <h3><a href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>"><?= e($bp['headline']) ?></a></h3>
+            <p><?= e($bp['meta_description']) ?></p>
+            <a class="card-link" href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>">Read Guide <?= nivas_icon('arrow', 'icon-xs') ?></a>
+          </div>
+        </article>
+      <?php $bIdx++; endforeach; ?>
+    </div>
+
+    <div class="center-cta" data-reveal="up">
+      <a class="btn btn-green" href="<?= e(nivas_url('/blog')) ?>">Explore All <?= count(nivas_blog_posts()) ?> Knowledge Guides &rarr;</a>
+    </div>
+  </div>
+</section>
+
 <section class="section section-soft">
   <div class="container split-panel">
     <div class="split-copy" data-reveal="left">
@@ -286,6 +317,36 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
           <span><?= e($loc['name']) ?></span>
         </a>
       <?php $lIdx++; endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal="up">
+      <span class="eyebrow">Knowledge Centre &amp; Buying Guides</span>
+      <h2>Compare Materials, Costs &amp; Installation Best Practices</h2>
+      <p>Practical homeowner &amp; buyer guides written by our technical team before you choose netting, invisible grills or bird deterrents.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <?php $bIdx = 0; foreach ($featuredBlogs as $bp): ?>
+        <article class="gallery-card" data-reveal="up" style="--delay: <?= ($bIdx % 3) * 80 ?>ms;">
+          <a class="gallery-media" href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>">
+            <img src="<?= e(nivas_asset($bp['image'])) ?>" alt="<?= e($bp['image_alt']) ?>" width="800" height="597" loading="lazy" decoding="async">
+            <span class="gallery-tag"><?= e($bp['category']) ?></span>
+          </a>
+          <div class="gallery-body">
+            <h3><a href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>"><?= e($bp['headline']) ?></a></h3>
+            <p><?= e($bp['meta_description']) ?></p>
+            <a class="card-link" href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>">Read Guide <?= nivas_icon('arrow', 'icon-xs') ?></a>
+          </div>
+        </article>
+      <?php $bIdx++; endforeach; ?>
+    </div>
+
+    <div class="center-cta" data-reveal="up">
+      <a class="btn btn-green" href="<?= e(nivas_url('/blog')) ?>">Explore All <?= count(nivas_blog_posts()) ?> Knowledge Guides &rarr;</a>
     </div>
   </div>
 </section>

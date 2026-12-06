@@ -27,7 +27,7 @@ function nivas_render_quote_widget(array $enquiryResult, string $defaultService 
       </div>
 
       <?php if (!empty($enquiryResult['success'])): ?>
-        <div class="alert alert-success" role="status">
+        <div class="alert alert-success" role="status" data-lead-success="1" data-lead-service="<?= e($enquiryResult['service_type'] ?? '') ?>" data-lead-mode="<?= e($enquiryResult['work_mode'] ?? '') ?>">
           <strong>Thank you! Your enquiry (Ref: <?= e($enquiryResult['ref_id']) ?>) has been recorded.</strong>
           <p>Our team will review your requirements and reach out shortly. Want an even faster reply?</p>
           <a class="btn btn-whatsapp btn-sm" href="<?= e(nivas_whatsapp_link($enquiryResult['whatsapp_summary'])) ?>" target="_blank" rel="noopener noreferrer">

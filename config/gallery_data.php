@@ -43,17 +43,17 @@ function nivas_gallery_items(): array
     $allServices = nivas_all_services();
 
     $baseMedia = [
-        [
-            'id' => 'video-invisiline-showcase',
-            'media_type' => 'video',
-            'src' => 'assets/videos/video1.mp4',
-            'poster' => 'assets/images/hero-invisible-grill.jpg',
-            'category' => 'invisible-grills',
-            'category_label' => 'Invisible Grills',
-            'alt' => 'Invisiline Invisible Grills video showcase',
-            'width' => 1920,
-            'height' => 1080,
-        ],
+        // [
+        //     'id' => 'video-invisiline-showcase',
+        //     'media_type' => 'video',
+        //     'src' => 'assets/videos/video1.mp4',
+        //     'poster' => 'assets/images/hero-invisible-grill.jpg',
+        //     'category' => 'invisible-grills',
+        //     'category_label' => 'Invisible Grills',
+        //     'alt' => 'Invisiline Invisible Grills video showcase',
+        //     'width' => 8995,
+        //     'height' => 500,
+        // ],
         [
             'id' => 'photo-invisible-grill-1',
             'media_type' => 'image',

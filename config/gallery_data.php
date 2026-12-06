@@ -2,185 +2,170 @@
 declare(strict_types=1);
 
 /**
- * Centralized Photo & Video Gallery Catalog for Invisiline.
+ * Centralized Categorical Photo & Video Gallery Catalog for Invisiline.
  *
- * HOW TO POST NEW PHOTOS OR VIDEOS EASILY:
- * Option 1 (Recommended — No Code Edits):
- *   Drop .jpg / .jpeg / .png / .webp photos or .mp4 / .webm videos into:
- *   assets/gallery/<service-slug>/   (e.g. assets/gallery/invisible-grills/balcony-whitefield.jpg)
- *   Valid <service-slug> folders match any service slug in config/services_data.php:
- *   safety-nets, pigeon-nets, invisible-grills, cloth-hangers, sports-nets,
- *   bird-nets, bird-spikes, shade-nets, ac-duct-protection
+ * HOW TO POST UP TO 10+ PHOTOS OR VIDEOS PER SERVICE:
+ * Option 1 (Recommended — Zero Code Edits):
+ *   Drop .jpg / .jpeg / .png / .webp images or .mp4 / .webm videos into:
+ *     assets/gallery/<service-slug>/
+ *   Folders ready to use:
+ *     assets/gallery/invisible-grills/
+ *     assets/gallery/safety-nets/
+ *     assets/gallery/pigeon-nets/
+ *     assets/gallery/ac-duct-protection/
+ *     assets/gallery/cloth-hangers/
+ *     assets/gallery/sports-nets/
+ *     assets/gallery/bird-nets/
+ *     assets/gallery/bird-spikes/
+ *     assets/gallery/shade-nets/
  *
- * Option 2 (Custom Caption / Location / YouTube Link):
- *   Add an entry directly to the $curated array below with 'media_type' => 'image' | 'video' | 'youtube'.
+ * Option 2 (Custom File Path or YouTube Embed):
+ *   Add an entry below with 'category', 'media_type' ('image' | 'video' | 'youtube'), and 'src'.
  */
+function nivas_gallery_category_order(): array
+{
+    return [
+        'invisible-grills' => 'Invisible Grills',
+        'safety-nets' => 'Safety Nets',
+        'pigeon-nets' => 'Pigeon Nets',
+        'ac-duct-protection' => 'AC & Duct Protection',
+        'cloth-hangers' => 'Cloth Hangers',
+        'sports-nets' => 'Sports Nets',
+        'bird-nets' => 'Bird Nets',
+        'bird-spikes' => 'Bird Spikes',
+        'shade-nets' => 'Shade Nets',
+    ];
+}
+
 function nivas_gallery_items(): array
 {
+    $categories = nivas_gallery_category_order();
     $allServices = nivas_all_services();
 
-    $curated = [
+    $baseMedia = [
         [
             'id' => 'video-invisiline-showcase',
             'media_type' => 'video',
             'src' => 'assets/videos/video1.mp4',
             'poster' => 'assets/images/hero-invisible-grill.jpg',
             'category' => 'invisible-grills',
-            'category_label' => 'Invisible Grills & Nets',
-            'title' => 'Invisiline Installations Overview — Safety Nets, Pigeon Nets & Invisible Grills',
-            'location' => 'Pan-India Showcase',
-            'caption' => 'Visual overview showcasing clean balcony invisible grills, Garware pigeon nets, child safety nets and architectural protection installations across Indian apartments.',
-            'alt' => 'Invisiline installation overview video frame',
+            'category_label' => 'Invisible Grills',
+            'alt' => 'Invisiline Invisible Grills video showcase',
             'width' => 1920,
             'height' => 1080,
-            'featured' => true,
         ],
         [
-            'id' => 'photo-hero-invisible-grill',
+            'id' => 'photo-invisible-grill-1',
             'media_type' => 'image',
             'src' => 'assets/images/hero-invisible-grill.jpg',
             'category' => 'invisible-grills',
             'category_label' => 'Invisible Grills',
-            'title' => 'Modern High-Rise Balcony Vertical Invisible Grill Finish',
-            'location' => 'Bengaluru / Metro High-Rise',
-            'caption' => 'Representative panoramic balcony secured with slender vertical SS 316/304 cables while keeping daylight and skyline views completely unobstructed.',
-            'alt' => 'Sunlit Indian apartment balcony secured with sleek vertical stainless steel invisible grills',
+            'alt' => 'Invisiline vertical stainless steel balcony invisible grills',
             'width' => 1280,
             'height' => 714,
         ],
         [
-            'id' => 'photo-service-invisible-grills',
+            'id' => 'photo-invisible-grill-2',
             'media_type' => 'image',
             'src' => 'assets/images/service-invisible-grills.jpg',
             'category' => 'invisible-grills',
             'category_label' => 'Invisible Grills',
-            'title' => 'Anodized Aluminium Channel & Nylon-Sheathed SS Cables',
-            'location' => 'Bengaluru & Coastal Projects',
-            'caption' => 'Close-up architectural detail of tensioned stainless steel cables anchored inside dark powder-coated aluminium perimeter tracks.',
-            'alt' => 'Close-up of tensioned stainless steel invisible grill cables in dark architectural aluminium track',
+            'alt' => 'Invisiline SS 316 invisible grill cables in aluminium track',
             'width' => 800,
             'height' => 597,
         ],
         [
-            'id' => 'photo-service-safety-nets',
+            'id' => 'photo-safety-nets-1',
             'media_type' => 'image',
             'src' => 'assets/images/service-safety-nets.jpg',
             'category' => 'safety-nets',
             'category_label' => 'Safety Nets',
-            'title' => 'Knotted Nylon Balcony & Children Safety Net',
-            'location' => 'Apartments Across India',
-            'caption' => 'Heavy-duty knotted safety net laced onto perimeter border ropes for added child, family and pet protection on upper-floor balconies.',
-            'alt' => 'High-rise residential balcony protected with knotted nylon child safety net and anchored border rope',
+            'alt' => 'Invisiline balcony and children safety net installation',
             'width' => 800,
             'height' => 597,
         ],
         [
-            'id' => 'photo-service-pigeon-nets',
+            'id' => 'photo-pigeon-nets-1',
             'media_type' => 'image',
             'src' => 'assets/images/service-pigeon-nets.jpg',
             'category' => 'pigeon-nets',
             'category_label' => 'Pigeon Nets',
-            'title' => 'Low-Visibility Garware UV HDPE Balcony Pigeon Net',
-            'location' => 'Residential Apartments',
-            'caption' => 'Taut monofilament UV-stabilized pigeon netting allowing bright natural breeze and daylight while excluding pigeons safely.',
-            'alt' => 'Modern apartment balcony fitted with clean UV-stabilized pigeon protection netting',
+            'alt' => 'Invisiline UV HDPE balcony pigeon net installation',
             'width' => 800,
             'height' => 597,
         ],
         [
-            'id' => 'photo-service-ac-duct-bird-nets',
+            'id' => 'photo-ac-duct-1',
             'media_type' => 'image',
             'src' => 'assets/images/service-bird-nets.jpg',
             'category' => 'ac-duct-protection',
             'category_label' => 'AC & Duct Protection',
-            'title' => 'Apartment Utility Shaft & Duct Pigeon Exclusion Netting',
-            'location' => 'Multi-Storey Service Shafts',
-            'caption' => 'Black UV-stabilized HDPE bird netting fitted cleanly across dim plumbing ducts and split-AC pockets without trapping condenser heat.',
-            'alt' => 'Apartment ventilation shaft cleanly sealed with black UV-treated HDPE bird exclusion netting',
+            'alt' => 'Invisiline AC pocket and apartment shaft bird net installation',
             'width' => 800,
             'height' => 597,
         ],
         [
-            'id' => 'photo-service-bird-nets-general',
-            'media_type' => 'image',
-            'src' => 'assets/images/service-bird-nets.jpg',
-            'category' => 'bird-nets',
-            'category_label' => 'Bird Nets',
-            'title' => 'All-Species Fine-Aperture Duct & Warehouse Bird Net',
-            'location' => 'Commercial & Residential Ducts',
-            'caption' => 'Tailored 20–25 mm sparrow mesh and 38–50 mm pigeon/crow netting engineered for ventilated industrial shafts, sheds and skylights.',
-            'alt' => 'Ventilation shaft sealed with black UV-resistant HDPE bird netting',
-            'width' => 800,
-            'height' => 597,
-        ],
-        [
-            'id' => 'photo-service-cloth-hangers',
+            'id' => 'photo-cloth-hangers-1',
             'media_type' => 'image',
             'src' => 'assets/images/service-cloth-hangers.jpg',
             'category' => 'cloth-hangers',
             'category_label' => 'Cloth Hangers',
-            'title' => 'Ceiling-Mounted SS Pulley Cloth Drying Hanger',
-            'location' => 'Utility Balconies',
-            'caption' => 'Independent pulley-operated stainless steel rods keeping wet laundry neatly elevated overhead to free up balcony floor space.',
-            'alt' => 'Modern apartment utility area with ceiling-mounted stainless steel pulley cloth drying hanger',
+            'alt' => 'Invisiline ceiling-mounted pulley cloth drying hanger',
             'width' => 800,
             'height' => 597,
         ],
         [
-            'id' => 'photo-service-sports-nets',
+            'id' => 'photo-sports-nets-1',
             'media_type' => 'image',
             'src' => 'assets/images/service-sports-nets.jpg',
             'category' => 'sports-nets',
             'category_label' => 'Sports Nets',
-            'title' => 'Box Cricket Turf & Practice Net Enclosure',
-            'location' => 'Rooftops & Academies',
-            'caption' => 'UV-stabilized Garware knotted sports netting rigged along tensioned GI wire ropes for high-impact box cricket and practice bays.',
-            'alt' => 'Outdoor box cricket practice net enclosure with green turf and taut high-density netting',
+            'alt' => 'Invisiline box cricket and turf sports net enclosure',
             'width' => 800,
             'height' => 597,
         ],
         [
-            'id' => 'photo-service-bird-spikes',
+            'id' => 'photo-bird-nets-1',
+            'media_type' => 'image',
+            'src' => 'assets/images/service-bird-nets.jpg',
+            'category' => 'bird-nets',
+            'category_label' => 'Bird Nets',
+            'alt' => 'Invisiline anti-bird duct and skylight netting',
+            'width' => 800,
+            'height' => 597,
+        ],
+        [
+            'id' => 'photo-bird-spikes-1',
             'media_type' => 'image',
             'src' => 'assets/images/service-bird-spikes.jpg',
             'category' => 'bird-spikes',
             'category_label' => 'Bird Spikes',
-            'title' => 'Polycarbonate & SS 304 Pin Anti-Bird Ledge Spikes',
-            'location' => 'Parapets, AC Tops & Sills',
-            'caption' => 'Blunt-tipped humane spikes fitted neatly along exterior concrete ledges, window sills and signboard beams to prevent roosting.',
-            'alt' => 'Clean stainless steel and polycarbonate bird deterrent spikes neatly installed on building ledge',
+            'alt' => 'Invisiline stainless steel and polycarbonate bird spikes',
             'width' => 800,
             'height' => 597,
         ],
         [
-            'id' => 'photo-service-shade-nets',
+            'id' => 'photo-shade-nets-1',
             'media_type' => 'image',
             'src' => 'assets/images/service-shade-nets.jpg',
             'category' => 'shade-nets',
             'category_label' => 'Shade Nets',
-            'title' => 'UV-Stabilized 50%–90% HDPE Terrace & Parking Shade Net',
-            'location' => 'Terraces & Parking Bays',
-            'caption' => 'Breathable UV-resistant green HDPE canopy reducing harsh solar glare while letting hot air escape upward across roofs and gardens.',
-            'alt' => 'Rooftop terrace canopy fitted with taut UV-resistant green HDPE shade netting on steel framing',
+            'alt' => 'Invisiline rooftop terrace and parking HDPE shade net',
             'width' => 800,
             'height' => 597,
         ],
     ];
 
-    // Include dedicated sub-service application illustrations under safety-nets
     if (isset($allServices['safety-nets']['sub_services'])) {
         foreach ($allServices['safety-nets']['sub_services'] as $sIdx => $sub) {
             if (!empty($sub['image'])) {
-                $curated[] = [
+                $baseMedia[] = [
                     'id' => 'sub-safety-' . $sIdx,
                     'media_type' => 'image',
                     'src' => $sub['image'],
                     'category' => 'safety-nets',
                     'category_label' => 'Safety Nets',
-                    'title' => $sub['title'] . ' — Application Illustration',
-                    'location' => 'Application Guide',
-                    'caption' => $sub['desc'],
-                    'alt' => $sub['image_alt'] ?? $sub['title'],
+                    'alt' => $sub['title'] . ' — Invisiline Safety Nets',
                     'width' => 800,
                     'height' => 600,
                 ];
@@ -188,12 +173,13 @@ function nivas_gallery_items(): array
         }
     }
 
-    // Auto-discover any newly uploaded site photos or .mp4 videos in assets/gallery/<service-slug>/
+    // Auto-discover uploaded files from assets/gallery/<service-slug>/
+    $uploaded = [];
     $galleryDir = ROOT_DIR . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'gallery';
     if (is_dir($galleryDir)) {
         $imgExt = ['jpg', 'jpeg', 'png', 'webp'];
         $vidExt = ['mp4', 'webm'];
-        foreach ($allServices as $slug => $svc) {
+        foreach ($categories as $slug => $label) {
             $subDir = $galleryDir . DIRECTORY_SEPARATOR . $slug;
             if (!is_dir($subDir)) {
                 continue;
@@ -214,18 +200,15 @@ function nivas_gallery_items(): array
                 if (!$isVid && !$isImg) {
                     continue;
                 }
-                $humanTitle = ucwords(str_replace(['-', '_'], ' ', pathinfo($file, PATHINFO_FILENAME)));
-                $curated[] = [
+                $svcPoster = $allServices[$slug]['image'] ?? 'assets/images/hero-invisible-grill.jpg';
+                $uploaded[] = [
                     'id' => 'upload-' . $slug . '-' . substr(md5($file), 0, 8),
                     'media_type' => $isVid ? 'video' : 'image',
                     'src' => 'assets/gallery/' . $slug . '/' . $file,
-                    'poster' => $isVid ? $svc['image'] : '',
+                    'poster' => $isVid ? $svcPoster : '',
                     'category' => $slug,
-                    'category_label' => $svc['short_name'],
-                    'title' => $humanTitle . ' — ' . $svc['short_name'],
-                    'location' => 'Uploaded Site Media',
-                    'caption' => 'Invisiline ' . $svc['name'] . ' installation & product media.',
-                    'alt' => $humanTitle . ' — ' . $svc['name'] . ' by Invisiline',
+                    'category_label' => $label,
+                    'alt' => $label . ' installation media — Invisiline',
                     'width' => $isVid ? 1280 : 800,
                     'height' => $isVid ? 720 : 600,
                 ];
@@ -233,5 +216,60 @@ function nivas_gallery_items(): array
         }
     }
 
-    return $curated;
+    // Group in canonical category order; show newly uploaded folder media first within each category
+    $byCategory = [];
+    foreach ($categories as $slug => $label) {
+        $byCategory[$slug] = [];
+    }
+    foreach ($uploaded as $item) {
+        $byCategory[$item['category']][] = $item;
+    }
+    foreach ($baseMedia as $item) {
+        $slug = $item['category'];
+        if (!isset($byCategory[$slug])) {
+            $byCategory[$slug] = [];
+        }
+        $byCategory[$slug][] = $item;
+    }
+
+    $ordered = [];
+    foreach ($byCategory as $slug => $list) {
+        foreach ($list as $item) {
+            $ordered[] = $item;
+        }
+    }
+
+    return $ordered;
+}
+
+function nivas_gallery_sections(): array
+{
+    $categories = nivas_gallery_category_order();
+    $allServices = nivas_all_services();
+    $items = nivas_gallery_items();
+
+    $sections = [];
+    foreach ($categories as $slug => $label) {
+        $sections[$slug] = [
+            'slug' => $slug,
+            'label' => $label,
+            'service_url' => isset($allServices[$slug]) ? nivas_url('/services/' . $slug) : nivas_url('/services'),
+            'items' => [],
+        ];
+    }
+
+    foreach ($items as $item) {
+        $slug = $item['category'];
+        if (!isset($sections[$slug])) {
+            $sections[$slug] = [
+                'slug' => $slug,
+                'label' => $item['category_label'],
+                'service_url' => nivas_url('/services'),
+                'items' => [],
+            ];
+        }
+        $sections[$slug]['items'][] = $item;
+    }
+
+    return array_filter($sections, static fn(array $sec): bool => !empty($sec['items']));
 }

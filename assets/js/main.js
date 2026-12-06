@@ -308,32 +308,61 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 7B. Media Gallery Dual Filter (Photos/Videos + Service Category) & Lightbox
-  var mediaGallery = document.querySelector('[data-media-gallery-grid]');
+  // 7B. Media Gallery Dual Filter (Service Category + Photos/Videos) & Lightbox
+  var galleryRoot = document.querySelector('[data-gallery-categories]') || document.querySelector('[data-media-gallery-grid]');
   var galleryToolbar = document.querySelector('[data-gallery-toolbar]');
-  if (mediaGallery && galleryToolbar) {
+  if (galleryRoot && galleryToolbar) {
     var activeMediaKind = 'all';
     var activeCategory = 'all';
     var mediaBtns = galleryToolbar.querySelectorAll('[data-media-filter]');
     var catBtns = galleryToolbar.querySelectorAll('[data-cat-filter]');
-    var mediaCards = mediaGallery.querySelectorAll('.gallery-card');
+    var catSections = document.querySelectorAll('[data-category-section]');
+    var mediaCards = galleryRoot.querySelectorAll('.gallery-card');
     var emptyNotice = document.getElementById('gallery-empty-state');
 
     function applyGalleryFilters() {
       var visibleCount = 0;
-      mediaCards.forEach(function (card) {
-        var mk = card.getAttribute('data-media-kind') || '';
-        var cat = card.getAttribute('data-category') || '';
-        var matchMedia = (activeMediaKind === 'all' || mk === activeMediaKind);
-        var matchCat = (activeCategory === 'all' || cat === activeCategory);
-        if (matchMedia && matchCat) {
-          card.classList.remove('is-hidden');
-          card.classList.add('is-visible');
-          visibleCount += 1;
-        } else {
-          card.classList.add('is-hidden');
-        }
-      });
+      if (catSections.length > 0) {
+        catSections.forEach(function (section) {
+          var secSlug = section.getAttribute('data-category-section') || '';
+          var matchSecCat = (activeCategory === 'all' || secSlug === activeCategory);
+          var secCards = section.querySelectorAll('.gallery-card');
+          var secVisible = 0;
+
+          secCards.forEach(function (card) {
+            var mk = card.getAttribute('data-media-kind') || '';
+            var matchMedia = (activeMediaKind === 'all' || mk === activeMediaKind);
+            if (matchSecCat && matchMedia) {
+              card.classList.remove('is-hidden');
+              card.classList.add('is-visible');
+              secVisible += 1;
+              visibleCount += 1;
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+
+          var countBadge = section.querySelector('[data-cat-count]');
+          if (countBadge) {
+            countBadge.textContent = String(secVisible);
+          }
+          section.classList.toggle('is-hidden', secVisible === 0);
+        });
+      } else {
+        mediaCards.forEach(function (card) {
+          var mk = card.getAttribute('data-media-kind') || '';
+          var cat = card.getAttribute('data-category') || '';
+          var matchMedia = (activeMediaKind === 'all' || mk === activeMediaKind);
+          var matchCat = (activeCategory === 'all' || cat === activeCategory);
+          if (matchMedia && matchCat) {
+            card.classList.remove('is-hidden');
+            card.classList.add('is-visible');
+            visibleCount += 1;
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+      }
       if (emptyNotice) {
         emptyNotice.classList.toggle('is-hidden', visibleCount > 0);
       }
@@ -363,6 +392,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var lbImg = document.getElementById('lightbox-img');
     var lbTitle = document.getElementById('lightbox-title');
     var lbDesc = document.getElementById('lightbox-desc');
+    var lbWa = document.getElementById('lightbox-wa-btn');
     var lbClose = document.getElementById('lightbox-close-btn');
     var lastTrigger = null;
 
@@ -384,6 +414,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (lbTitle) lbTitle.textContent = trigger.getAttribute('data-lightbox-title') || '';
         if (lbDesc) lbDesc.textContent = trigger.getAttribute('data-lightbox-caption') || '';
+        if (lbWa) {
+          var waUrl = trigger.getAttribute('data-lightbox-wa');
+          if (waUrl) lbWa.href = waUrl;
+        }
         lightbox.removeAttribute('hidden');
         document.body.classList.add('nav-drawer-open');
         if (lbClose) lbClose.focus();

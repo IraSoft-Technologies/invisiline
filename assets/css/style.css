@@ -1329,6 +1329,38 @@ p {
   background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.subservice-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: #C7D6CE;
+}
+
+.subservice-media {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.subservice-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.subservice-card:hover .subservice-media img {
+  transform: scale(1.03);
+}
+
+.subservice-body {
   padding: 1.15rem;
 }
 

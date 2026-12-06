@@ -65,8 +65,22 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
       <div class="subservice-grid">
         <?php foreach ($service['sub_services'] as $sIdx => $sub): ?>
           <div class="subservice-card" data-reveal="up" style="--delay: <?= ($sIdx % 2) * 80 ?>ms;">
-            <h3><?= e($sub['title']) ?></h3>
-            <p><?= e($sub['desc']) ?></p>
+            <?php if (!empty($sub['image'])): ?>
+              <div class="subservice-media">
+                <img
+                  src="<?= e(nivas_asset($sub['image'])) ?>"
+                  alt="<?= e($sub['image_alt'] ?? $sub['title']) ?>"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            <?php endif; ?>
+            <div class="subservice-body">
+              <h3><?= e($sub['title']) ?></h3>
+              <p><?= e($sub['desc']) ?></p>
+            </div>
           </div>
         <?php endforeach; ?>
       </div>

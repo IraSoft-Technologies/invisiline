@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Duct and Shaft Safety Nets in an apartment utility well">
+  <defs>
+    <linearGradient id="shaftSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9DCF2"/>
+      <stop offset="100%" stop-color="#E7F2FA"/>
+    </linearGradient>
+    <pattern id="ductNet" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 11 L11 0 L22 11 L11 22 Z" fill="none" stroke="#153B32" stroke-width="1.8"/>
+      <circle cx="11" cy="0" r="1.5" fill="#0D2721"/>
+      <circle cx="0" cy="11" r="1.5" fill="#0D2721"/>
+    </pattern>
+  </defs>
+
+  <!-- Surrounding multi-floor concrete building shaft walls -->
+  <rect width="800" height="600" fill="#D5D2CA"/>
+  <!-- Deep shaft interior -->
+  <rect x="135" y="55" width="530" height="490" fill="#46524E"/>
+  <!-- Skylight sky glow at top of open shaft -->
+  <polygon points="135,55 665,55 585,155 215,155" fill="url(#shaftSky)"/>
+  <!-- Left & right shaft perspective walls -->
+  <polygon points="135,55 215,155 215,445 135,545" fill="#A6A39B"/>
+  <polygon points="665,55 585,155 585,445 665,545" fill="#8C8980"/>
+  <polygon points="215,445 585,445 665,545 135,545" fill="#5D6460"/>
+
+  <!-- Utility pipes & vertical duct risers inside shaft -->
+  <rect x="242" y="155" width="28" height="290" fill="#7D8884" stroke="#36403D" stroke-width="1.5"/>
+  <rect x="285" y="155" width="16" height="290" fill="#95A09B" stroke="#36403D" stroke-width="1.5"/>
+  <rect x="520" y="155" width="34" height="290" fill="#8D9894" stroke="#36403D" stroke-width="1.5"/>
+  <!-- Horizontal floor ledges inside shaft -->
+  <line x1="215" y1="255" x2="585" y2="255" stroke="#303835" stroke-width="4"/>
+  <line x1="215" y1="360" x2="585" y2="360" stroke="#303835" stroke-width="4"/>
+
+  <!-- Horizontal & Vertical Heavy-Duty Shaft Safety Net stretched cleanly across opening -->
+  <rect x="135" y="55" width="530" height="490" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="135" y="55" width="530" height="490" fill="url(#ductNet)"/>
+  <!-- Thick braided perimeter rope border -->
+  <rect x="135" y="55" width="530" height="490" fill="none" stroke="#0D2721" stroke-width="5"/>
+
+  <!-- Anchor eye-bolts around concrete shaft perimeter -->
+  <g fill="#E7A93B" stroke="#0D2721" stroke-width="1.8">
+    <circle cx="135" cy="55" r="6"/>
+    <circle cx="241" cy="55" r="5"/>
+    <circle cx="347" cy="55" r="5"/>
+    <circle cx="453" cy="55" r="5"/>
+    <circle cx="559" cy="55" r="5"/>
+    <circle cx="665" cy="55" r="6"/>
+    <circle cx="135" cy="177" r="5"/>
+    <circle cx="135" cy="300" r="5"/>
+    <circle cx="135" cy="422" r="5"/>
+    <circle cx="665" cy="177" r="5"/>
+    <circle cx="665" cy="300" r="5"/>
+    <circle cx="665" cy="422" r="5"/>
+    <circle cx="135" cy="545" r="6"/>
+    <circle cx="267" cy="545" r="5"/>
+    <circle cx="400" cy="545" r="5"/>
+    <circle cx="532" cy="545" r="5"/>
+    <circle cx="665" cy="545" r="6"/>
+  </g>
+</svg>

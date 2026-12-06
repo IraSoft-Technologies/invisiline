@@ -35,6 +35,18 @@ document.addEventListener('DOMContentLoaded', function () {
     if (prefersReduced) {
       heroVideo.pause();
       syncBtn(true);
+    } else {
+      heroVideo.defaultMuted = true;
+      heroVideo.muted = true;
+      if (heroVideo.paused) {
+        var autoPlayPromise = heroVideo.play();
+        if (autoPlayPromise && typeof autoPlayPromise.catch === 'function') {
+          autoPlayPromise.catch(function () {
+            syncBtn(true);
+          });
+        }
+      }
+      syncBtn(heroVideo.paused);
     }
 
     videoToggle.addEventListener('click', function () {

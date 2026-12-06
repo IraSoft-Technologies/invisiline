@@ -18,10 +18,12 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
       muted
       loop
       playsinline
-      preload="metadata"
+      webkit-playsinline
+      disablepictureinpicture
+      preload="auto"
       poster="<?= e(nivas_asset('assets/images/hero-invisible-grill.jpg')) ?>"
-      width="1280"
-      height="720"
+      width="1920"
+      height="1080"
     >
       <source src="<?= e(nivas_asset('assets/videos/video1.mp4')) ?>" type="video/mp4">
       Your browser does not support the video tag.

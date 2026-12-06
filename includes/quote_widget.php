@@ -58,11 +58,11 @@ function nivas_render_quote_widget(array $enquiryResult, string $defaultService 
         <div class="form-grid-2">
           <div class="form-field">
             <label for="q_name">Your Name <span class="req">*</span></label>
-            <input id="q_name" name="name" type="text" required placeholder="e.g., Srinivas Rao" value="<?= e($old['name'] ?? '') ?>">
+            <input id="q_name" name="name" type="text" autocomplete="name" required placeholder="e.g., Srinivas Rao" value="<?= e($old['name'] ?? '') ?>">
           </div>
           <div class="form-field">
             <label for="q_phone">Phone / WhatsApp Number <span class="req">*</span></label>
-            <input id="q_phone" name="phone" type="tel" required placeholder="10-digit mobile number" value="<?= e($old['phone'] ?? '') ?>">
+            <input id="q_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number" value="<?= e($old['phone'] ?? '') ?>">
           </div>
         </div>
 
@@ -104,7 +104,7 @@ function nivas_render_quote_widget(array $enquiryResult, string $defaultService 
           </div>
           <div class="form-field">
             <label for="q_city">City / State</label>
-            <input id="q_city" name="city" list="nivas-city-list" placeholder="e.g., Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kochi" value="<?= e($selectedCity) ?>">
+            <input id="q_city" name="city" autocomplete="address-level2" list="nivas-city-list" placeholder="e.g., Bengaluru, Hyderabad, Chennai, Pune, Mumbai" value="<?= e($selectedCity) ?>">
             <datalist id="nivas-city-list">
               <?php foreach ($locations as $loc): ?>
                 <option value="<?= e($loc['name']) ?>"></option>
@@ -117,11 +117,11 @@ function nivas_render_quote_widget(array $enquiryResult, string $defaultService 
           <div class="form-grid-3 align-end">
             <div class="form-field">
               <label for="q_width">Approx. Width (ft)</label>
-              <input id="q_width" name="width_ft" type="number" min="0" step="0.5" placeholder="e.g., 12" value="<?= e($old['width_ft'] ?? '') ?>">
+              <input id="q_width" name="width_ft" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g., 12" value="<?= e($old['width_ft'] ?? '') ?>">
             </div>
             <div class="form-field">
               <label for="q_height">Approx. Height (ft)</label>
-              <input id="q_height" name="height_ft" type="number" min="0" step="0.5" placeholder="e.g., 8" value="<?= e($old['height_ft'] ?? '') ?>">
+              <input id="q_height" name="height_ft" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g., 8" value="<?= e($old['height_ft'] ?? '') ?>">
             </div>
             <div class="area-output" aria-live="polite">
               <span class="area-label">Estimated Area</span>
@@ -133,7 +133,7 @@ function nivas_render_quote_widget(array $enquiryResult, string $defaultService 
         <div class="form-grid-2">
           <div class="form-field">
             <label for="q_email">Email (Optional)</label>
-            <input id="q_email" name="email" type="email" placeholder="you@example.com" value="<?= e($old['email'] ?? '') ?>">
+            <input id="q_email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="<?= e($old['email'] ?? '') ?>">
           </div>
           <div class="form-field">
             <label for="q_photo">Site Photo (Optional, JPG/PNG/WebP &le; 5MB)</label>

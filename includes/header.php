@@ -52,20 +52,26 @@ $servicesList = nivas_services();
       >
     </a>
 
-    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
-      <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
-    </button>
-
     <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
       <a href="<?= e(nivas_url('/')) ?>"<?= $activeNav === 'home' ? ' aria-current="page" class="is-active"' : '' ?>>Home</a>
       <a href="<?= e(nivas_url('/about-us')) ?>"<?= $activeNav === 'about' ? ' aria-current="page" class="is-active"' : '' ?>>About Us</a>
 
       <div class="nav-dropdown">
-        <a href="<?= e(nivas_url('/services')) ?>" class="nav-dropdown-trigger<?= $activeNav === 'services' ? ' is-active' : '' ?>"<?= $activeNav === 'services' ? ' aria-current="page"' : '' ?>>
-          Services
-          <svg class="chevron-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </a>
-        <div class="dropdown-menu" role="menu">
+        <div class="nav-dropdown-head">
+          <a href="<?= e(nivas_url('/services')) ?>" class="nav-dropdown-trigger<?= $activeNav === 'services' ? ' is-active' : '' ?>"<?= $activeNav === 'services' ? ' aria-current="page"' : '' ?>>
+            Services
+          </a>
+          <button
+            type="button"
+            class="nav-submenu-toggle"
+            aria-label="Toggle services submenu"
+            aria-expanded="false"
+            aria-controls="services-dropdown-menu"
+          >
+            <svg class="chevron-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="dropdown-menu" id="services-dropdown-menu" role="menu">
           <?php foreach ($servicesList as $svc): ?>
             <a role="menuitem" href="<?= e(nivas_url('/services/' . $svc['slug'])) ?>">
               <span class="dropdown-icon"><?= nivas_icon($svc['icon'], 'icon-sm') ?></span>
@@ -91,8 +97,13 @@ $servicesList = nivas_services();
       </div>
     </nav>
 
-    <div class="header-actions">
-      <a class="btn btn-gold btn-sm" href="<?= e(nivas_url('/contact-us#quote-estimator')) ?>">Get a Free Quote</a>
+    <div class="header-controls">
+      <div class="header-actions">
+        <a class="btn btn-gold btn-sm" href="<?= e(nivas_url('/contact-us#quote-estimator')) ?>">Get a Free Quote</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
     </div>
   </div>
 </header>

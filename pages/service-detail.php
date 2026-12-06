@@ -98,9 +98,9 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
           <tbody>
             <?php foreach ($service['materials'] as $mat): ?>
               <tr>
-                <td><strong><?= e($mat['name']) ?></strong></td>
-                <td><?= e($mat['spec']) ?></td>
-                <td><?= e($mat['best_for']) ?></td>
+                <td data-label="Material / Option"><strong><?= e($mat['name']) ?></strong></td>
+                <td data-label="Key Characteristics"><?= e($mat['spec']) ?></td>
+                <td data-label="Best Application"><?= e($mat['best_for']) ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>

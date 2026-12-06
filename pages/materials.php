@@ -34,11 +34,11 @@ $specs = nivas_material_specs();
         <tbody>
           <?php foreach ($specs as $row): ?>
             <tr>
-              <td><strong><?= e($row['material']) ?></strong></td>
-              <td><?= e($row['category']) ?></td>
-              <td><?= e($row['attributes']) ?></td>
-              <td><?= e($row['applications']) ?></td>
-              <td><?= e($row['warranty_note']) ?></td>
+              <td data-label="Material / Component"><strong><?= e($row['material']) ?></strong></td>
+              <td data-label="Category"><?= e($row['category']) ?></td>
+              <td data-label="Key Properties"><?= e($row['attributes']) ?></td>
+              <td data-label="Primary Applications"><?= e($row['applications']) ?></td>
+              <td data-label="Warranty Basis"><?= e($row['warranty_note']) ?></td>
             </tr>
           <?php endforeach; ?>
         </tbody>

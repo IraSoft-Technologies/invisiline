@@ -57,7 +57,7 @@ $waCityMsg = 'Hello Invisiline, I am looking for safety nets / invisible grills 
       <h3>All Available Services in <?= e($location['name']) ?></h3>
       <ul class="highlight-grid">
         <?php foreach ($allServices as $svc): ?>
-          <li><?= nivas_icon('check', 'icon-xs') ?> <a href="<?= e(nivas_url('/services/' . $svc['slug'])) ?>"><?= e($svc['name']) ?></a></li>
+          <li><?= nivas_icon('check', 'icon-xs') ?> <a href="<?= e(nivas_url('/services/' . $svc['slug'])) ?>"><?= e($svc['name']) ?> in <?= e($location['name']) ?></a></li>
         <?php endforeach; ?>
       </ul>
 
@@ -91,7 +91,7 @@ $waCityMsg = 'Hello Invisiline, I am looking for safety nets / invisible grills 
       <?php endif; ?>
     </div>
 
-    <aside class="detail-sidebar">
+    <aside class="detail-sidebar" data-nosnippet>
       <div class="sidebar-card sidebar-highlight">
         <h3>Office &amp; Coverage</h3>
         <p><strong>Head Office:</strong> <?= e(SITE_OFFICE_FULL) ?></p>

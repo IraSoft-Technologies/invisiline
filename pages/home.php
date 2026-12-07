@@ -184,36 +184,6 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head" data-reveal="up">
-      <span class="eyebrow">Knowledge Centre &amp; Buying Guides</span>
-      <h2>Compare Materials, Costs &amp; Installation Best Practices</h2>
-      <p>Practical homeowner &amp; buyer guides written by our technical team before you choose netting, invisible grills or bird deterrents.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <?php $bIdx = 0; foreach ($featuredBlogs as $bp): ?>
-        <article class="gallery-card" data-reveal="up" style="--delay: <?= ($bIdx % 3) * 80 ?>ms;">
-          <a class="gallery-media" href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>">
-            <img src="<?= e(nivas_asset($bp['image'])) ?>" alt="<?= e($bp['image_alt']) ?>" width="800" height="597" loading="lazy" decoding="async">
-            <span class="gallery-tag"><?= e($bp['category']) ?></span>
-          </a>
-          <div class="gallery-body">
-            <h3><a href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>"><?= e($bp['headline']) ?></a></h3>
-            <p><?= e($bp['meta_description']) ?></p>
-            <a class="card-link" href="<?= e(nivas_url('/blog/' . $bp['slug'])) ?>">Read Guide <?= nivas_icon('arrow', 'icon-xs') ?></a>
-          </div>
-        </article>
-      <?php $bIdx++; endforeach; ?>
-    </div>
-
-    <div class="center-cta" data-reveal="up">
-      <a class="btn btn-green" href="<?= e(nivas_url('/blog')) ?>">Explore All <?= count(nivas_blog_posts()) ?> Knowledge Guides &rarr;</a>
-    </div>
-  </div>
-</section>
-
 <section class="section section-soft">
   <div class="container split-panel">
     <div class="split-copy" data-reveal="left">
@@ -257,7 +227,7 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
           <span>Already purchased netting or hangers? Book experienced technicians for neat, tensioned site fitting.</span>
         </li>
       </ul>
-      <div class="safety-callout">
+      <div class="safety-callout" data-nosnippet>
         <strong>Important Safety Note:</strong> Standard residential balcony nets offer practical perimeter caution and should not be treated as certified industrial fall-arrest equipment unless specifically tested and contracted as such.
       </div>
     </div>

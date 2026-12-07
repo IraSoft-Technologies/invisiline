@@ -130,7 +130,7 @@ if ($route === '/') {
     $seo = [
         'title' => 'Safety Nets, Pigeon Nets & Invisible Grills Across India | Invisiline',
         'description' => 'Discover premium balcony safety nets, pigeon protection nets, invisible grills, bird nets and shade nets from Invisiline. Material supply and installation solutions across India. Request a quotation.',
-        'keywords' => 'Safety nets in India, Invisiline, pigeon nets India, balcony safety nets, invisible grills India, bird protection nets, safety net installation services, safety net suppliers India, Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala',
+        'keywords' => nivas_keywords_for_route('/', 'Safety nets India, pigeon nets India, invisible grills India, balcony safety nets, SS 316 invisible grill, bird protection nets, safety net installation India, Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Guntur, Vijayawada'),
         'canonical' => nivas_abs_url('/'),
         'faqs' => $homeFaqs,
         'video' => [
@@ -191,7 +191,7 @@ if ($route === '/') {
         $seo = [
             'title' => $service['seo_title'],
             'description' => $service['seo_description'],
-            'keywords' => $service['keywords'],
+            'keywords' => nivas_keywords_for_route('/services/' . $service['slug'], $service['keywords']),
             'canonical' => nivas_abs_url('/services/' . $service['slug']),
             'og_image' => nivas_abs_url('/' . $service['image']),
             'og_image_width' => 800,
@@ -321,7 +321,7 @@ if ($route === '/') {
             'og_type' => 'article',
             'title' => $post['title'],
             'description' => $post['meta_description'],
-            'keywords' => $post['primary_keyword'] . ', ' . $post['category'] . ', Invisiline',
+            'keywords' => nivas_keywords_for_route('/blog/' . $post['slug'], $post['primary_keyword'] . ', ' . $post['category'] . ', Invisiline'),
             'og_image' => nivas_abs_url('/' . $post['image']),
             'og_image_width' => 800,
             'og_image_height' => 597,

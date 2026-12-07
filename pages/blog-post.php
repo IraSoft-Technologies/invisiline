@@ -14,7 +14,7 @@ $relatedSvc = $allServices[$post['related_service']] ?? null;
     <span class="eyebrow"><?= e($post['category']) ?> &bull; <?= e($post['reading_time']) ?></span>
     <h1><?= e($post['headline']) ?></h1>
     <p class="hero-lead"><?= e($post['intro']) ?></p>
-    <p class="article-byline">
+    <p class="article-byline" data-nosnippet>
       <span>By <strong>Invisiline Technical Team</strong></span>
       <span aria-hidden="true">&bull;</span>
       <span>Reviewed by Invisiline Operations (Yeshwanthpur, Bengaluru)</span>
@@ -55,7 +55,7 @@ $relatedSvc = $allServices[$post['related_service']] ?? null;
         <?php endif; ?>
       <?php endforeach; ?>
 
-      <div class="safety-callout">
+      <div class="safety-callout" data-nosnippet>
         <strong>Specification &amp; Coverage Note:</strong> Invisiline supplies Garware HDPE, nylon safety nets, stainless steel SS 316/304 invisible grills, and custom shade panels across India from our office in Yeshwanthpur, Bengaluru. Always share site measurements for a tailored written quote and applicable product-specific warranty terms.
       </div>
 
@@ -80,7 +80,7 @@ $relatedSvc = $allServices[$post['related_service']] ?? null;
       </div>
     </article>
 
-    <aside class="detail-sidebar">
+    <aside class="detail-sidebar" data-nosnippet>
       <?php if ($relatedSvc !== null): ?>
         <div class="sidebar-card sidebar-highlight">
           <h3>Related Service</h3>

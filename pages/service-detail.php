@@ -54,11 +54,11 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
       </ul>
 
       <?php if ($service['slug'] === 'safety-nets'): ?>
-        <div class="safety-callout">
+        <div class="safety-callout" data-nosnippet>
           <strong>Important Technical Disclaimer:</strong> Standard residential balcony and children safety nets are protective enclosures designed to reduce accidental fall risk and restrict openings. They should not be assumed equivalent to certified industrial OSHA/IS fall-arrest systems unless explicitly engineered and certified for that purpose.
         </div>
       <?php elseif ($service['slug'] === 'bird-spikes'): ?>
-        <div class="safety-callout">
+        <div class="safety-callout" data-nosnippet>
           <strong>Product Guidance:</strong> Bird spikes are perimeter landing deterrents for ledges and parapets. For fully enclosed spaces like open balconies or AC alcoves where complete exclusion is required, <a href="<?= e(nivas_url('/services/pigeon-nets')) ?>">Pigeon Nets</a> or <a href="<?= e(nivas_url('/services/bird-nets')) ?>">Bird Nets</a> remain the primary solution.
         </div>
       <?php endif; ?>
@@ -159,7 +159,7 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
       </div>
     </article>
 
-    <aside class="detail-sidebar">
+    <aside class="detail-sidebar" data-nosnippet>
       <div class="sidebar-card">
         <h3>All Protection Services</h3>
         <ul class="sidebar-nav">

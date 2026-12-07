@@ -288,3 +288,33 @@ function nivas_workbook_redirects(): array
         '/location' => '/service-areas',
     ];
 }
+
+function nivas_keywords_for_route(string $route, string $baseKeywords = ''): string
+{
+    $clusters = nivas_keyword_clusters();
+    $merged = [];
+    $seen = [];
+
+    $appendList = static function (array $items) use (&$merged, &$seen): void {
+        foreach ($items as $kw) {
+            $clean = trim((string) $kw);
+            if ($clean === '') {
+                continue;
+            }
+            $lower = strtolower($clean);
+            if (!isset($seen[$lower])) {
+                $seen[$lower] = true;
+                $merged[] = $clean;
+            }
+        }
+    };
+
+    if ($baseKeywords !== '') {
+        $appendList(explode(',', $baseKeywords));
+    }
+    if (isset($clusters[$route]['curated_keywords']) && is_array($clusters[$route]['curated_keywords'])) {
+        $appendList($clusters[$route]['curated_keywords']);
+    }
+
+    return implode(', ', array_slice($merged, 0, 28));
+}

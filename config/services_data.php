@@ -177,11 +177,11 @@ function nivas_services(): array
             'image' => 'assets/images/service-invisible-grills.jpg',
             'image_alt' => 'Close-up of tensioned stainless steel invisible grill cables in dark architectural aluminium track',
             'seo_title' => 'SS 316 & SS 304 Invisible Grills for Balconies | Invisiline',
-            'seo_description' => 'Sleek marine-grade SS 316 & SS 304 stainless steel invisible grills for high-rise apartment balconies, windows & staircases across India. Material supply & precision installation. Get a free quote.',
-            'keywords' => 'Invisiline invisible grills, balcony invisible grill, window invisible grill, invisible grill Bengaluru, invisible grill Hyderabad, invisible grill Chennai, invisible grill Pune, invisible grill Mumbai, 316 stainless steel invisible grill',
-            'headline' => 'Modern Stainless-Steel Invisible Grills',
-            'tagline' => 'Architectural stainless-steel cable barriers that preserve unobstructed views, ventilation and contemporary apartment aesthetics.',
-            'summary' => 'Traditional iron box grills can make modern balconies feel caged and spoil apartment elevations. Invisiline installs slim, tensioned stainless-steel cable invisible grills housed in precision aluminium mounting tracks.',
+            'seo_description' => 'Buy & install SS 316 & SS 304 invisible grills for apartment balconies, windows & staircases across India. Slim tensioned stainless cables with aluminium tracks & clear per-sqft quote.',
+            'keywords' => 'invisible grills, invisible grill for balcony, SS 316 invisible grill, SS 304 invisible grill, window invisible grill, invisible grill price per sqft, balcony invisible grill installation India',
+            'headline' => 'SS 316 & SS 304 Invisible Grills for Balconies & Windows',
+            'tagline' => 'High-tensile stainless-steel cable invisible grills that secure high-rise balconies and windows without blocking skyline views or natural ventilation.',
+            'summary' => 'Traditional iron box grills make modern apartments feel caged and trap dust. Invisible grills use tensioned SS 316 or SS 304 stainless-steel cables locked inside heavy-duty powder-coated aluminium tracks to give unobstructed views with strong balcony and child protection.',
             'overview_paragraphs' => [
                 'Invisible grills use thin yet high-tensile multi-strand stainless-steel cables (commonly nylon-coated for smooth touch and corrosion resistance) spaced cleanly at 2-inch or 3-inch intervals inside heavy-duty aluminium profiles.',
                 'Ideal for upscale apartments, villas and commercial facades where HOA/society elevation rules restrict bulky MS grills, invisible grills offer open sightlines, easy cleaning and quick emergency release options where required.'

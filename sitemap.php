@@ -8,13 +8,13 @@ require_once __DIR__ . '/config/blog_data.php';
 
 header('Content-Type: application/xml; charset=UTF-8');
 
-$siteMod = '2026-12-06';
+$siteMod = '2026-12-07';
 $urls = [
-    ['loc' => nivas_abs_url('/'), 'lastmod' => $siteMod, 'priority' => '1.0', 'changefreq' => 'weekly'],
-    ['loc' => nivas_abs_url('/services'), 'lastmod' => $siteMod, 'priority' => '0.9', 'changefreq' => 'weekly'],
+    ['loc' => nivas_abs_url('/'), 'lastmod' => $siteMod, 'priority' => '1.0', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'), 'image_title' => 'Safety Nets, Pigeon Nets & Invisible Grills Across India — Invisiline'],
+    ['loc' => nivas_abs_url('/services'), 'lastmod' => $siteMod, 'priority' => '0.9', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/service-invisible-grills.jpg'), 'image_title' => 'Safety Net & Invisible Grill Services Across India'],
     ['loc' => nivas_abs_url('/about-us'), 'lastmod' => $siteMod, 'priority' => '0.7', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/materials'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'monthly'],
-    ['loc' => nivas_abs_url('/gallery'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly'],
+    ['loc' => nivas_abs_url('/gallery'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'), 'image_title' => 'Invisiline Installation Photo & Video Gallery'],
     ['loc' => nivas_abs_url('/projects'), 'lastmod' => $siteMod, 'priority' => '0.7', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/service-areas'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/blog'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly'],
@@ -30,6 +30,8 @@ foreach (nivas_all_services() as $svc) {
         'lastmod' => $siteMod,
         'priority' => '0.9',
         'changefreq' => 'weekly',
+        'image' => !empty($svc['image']) ? nivas_abs_url('/' . ltrim($svc['image'], '/')) : '',
+        'image_title' => $svc['headline'] ?? $svc['name'],
     ];
 }
 
@@ -48,18 +50,29 @@ foreach (nivas_blog_posts() as $post) {
         'lastmod' => $post['modified_at'],
         'priority' => '0.7',
         'changefreq' => 'monthly',
+        'image' => !empty($post['image']) ? nivas_abs_url('/' . ltrim($post['image'], '/')) : '',
+        'image_title' => $post['headline'],
     ];
 }
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <?php foreach ($urls as $item): ?>
   <url>
     <loc><?= htmlspecialchars($item['loc'], ENT_XML1, 'UTF-8') ?></loc>
     <lastmod><?= htmlspecialchars($item['lastmod'], ENT_XML1, 'UTF-8') ?></lastmod>
     <changefreq><?= $item['changefreq'] ?></changefreq>
     <priority><?= $item['priority'] ?></priority>
+<?php if (!empty($item['image'])): ?>
+    <image:image>
+      <image:loc><?= htmlspecialchars($item['image'], ENT_XML1, 'UTF-8') ?></image:loc>
+<?php if (!empty($item['image_title'])): ?>
+      <image:title><?= htmlspecialchars($item['image_title'], ENT_XML1, 'UTF-8') ?></image:title>
+<?php endif; ?>
+    </image:image>
+<?php endif; ?>
   </url>
 <?php endforeach; ?>
 </urlset>

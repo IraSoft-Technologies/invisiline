@@ -31,18 +31,44 @@ function nivas_build_schema_graph(array $seo): array
 
     $areas = [
         ['@type' => 'Country', 'name' => 'India'],
+        ['@type' => 'State', 'name' => 'Karnataka'],
         ['@type' => 'City', 'name' => 'Bengaluru'],
+        ['@type' => 'State', 'name' => 'Telangana'],
         ['@type' => 'City', 'name' => 'Hyderabad'],
+        ['@type' => 'State', 'name' => 'Tamil Nadu'],
         ['@type' => 'City', 'name' => 'Chennai'],
+        ['@type' => 'City', 'name' => 'Coimbatore'],
+        ['@type' => 'State', 'name' => 'Maharashtra'],
         ['@type' => 'City', 'name' => 'Pune'],
         ['@type' => 'City', 'name' => 'Mumbai'],
         ['@type' => 'State', 'name' => 'Kerala'],
         ['@type' => 'City', 'name' => 'Kochi'],
+        ['@type' => 'City', 'name' => 'Thiruvananthapuram'],
+        ['@type' => 'City', 'name' => 'Kozhikode'],
         ['@type' => 'State', 'name' => 'Andhra Pradesh'],
         ['@type' => 'City', 'name' => 'Vijayawada'],
         ['@type' => 'City', 'name' => 'Visakhapatnam'],
         ['@type' => 'City', 'name' => 'Guntur'],
         ['@type' => 'City', 'name' => 'Tirupati'],
+        ['@type' => 'City', 'name' => 'Nellore'],
+        ['@type' => 'City', 'name' => 'Delhi NCR'],
+        ['@type' => 'City', 'name' => 'Ahmedabad'],
+        ['@type' => 'City', 'name' => 'Kolkata'],
+    ];
+
+    $knowsAbout = [
+        'Invisible Grills',
+        'SS 316 Marine-Grade Invisible Grills',
+        'SS 304 Stainless Steel Invisible Grills',
+        'Balcony Safety Nets',
+        'Children Safety Nets',
+        'Pigeon Nets',
+        'Bird Protection Nets',
+        'AC & Duct Protection Nets',
+        'Ceiling Pulley Cloth Hangers',
+        'Box Cricket & Sports Nets',
+        'Anti-Bird Spikes',
+        'HDPE Shade Nets',
     ];
 
     $graph = [
@@ -50,6 +76,7 @@ function nivas_build_schema_graph(array $seo): array
             '@type' => 'Organization',
             '@id' => $orgId,
             'name' => SITE_NAME,
+            'alternateName' => ['Invisiline Safety Nets', 'Invisiline Invisible Grills'],
             'url' => $origin . '/',
             'logo' => [
                 '@type' => 'ImageObject',
@@ -59,6 +86,7 @@ function nivas_build_schema_graph(array $seo): array
             ],
             'slogan' => SITE_TAGLINE,
             'description' => 'Safety nets, pigeon nets, invisible grills, bird protection and shade net solutions across India.',
+            'knowsAbout' => $knowsAbout,
             'telephone' => '+91' . SITE_PHONE_RAW,
             'email' => SITE_EMAIL,
             'address' => [
@@ -92,6 +120,8 @@ function nivas_build_schema_graph(array $seo): array
             'url' => $origin . '/',
             'logo' => $logoUrl,
             'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
+            'priceRange' => '₹₹',
+            'knowsAbout' => $knowsAbout,
             'description' => 'Invisiline supplies and installs Garware pigeon nets, balcony safety nets, SS 316/304 invisible grills, AC and duct protection nets, ceiling cloth hangers, sports nets, bird nets, bird spikes and terrace shade nets across India.',
             'telephone' => '+91' . SITE_PHONE_RAW,
             'email' => SITE_EMAIL,
@@ -124,6 +154,10 @@ function nivas_build_schema_graph(array $seo): array
             'url' => $canonical,
             'name' => $seo['title'] ?? SITE_NAME,
             'description' => $seo['description'] ?? '',
+            'primaryImageOfPage' => [
+                '@type' => 'ImageObject',
+                'url' => $seo['og_image'] ?? nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
+            ],
             'isPartOf' => ['@id' => $siteId],
             'about' => ['@id' => $orgId],
             'inLanguage' => 'en-IN',
@@ -166,12 +200,17 @@ function nivas_build_schema_graph(array $seo): array
             $svc['sub_services'] ?? []
         );
 
-        $graph[] = [
+        $serviceNode = [
             '@type' => 'Service',
             '@id' => $canonical . '#service',
             'serviceType' => $svc['name'],
+            'category' => $svc['name'],
             'name' => $svc['headline'],
             'description' => $svc['seo_description'],
+            'brand' => [
+                '@type' => 'Brand',
+                'name' => SITE_NAME,
+            ],
             'provider' => ['@id' => $orgId],
             'areaServed' => $areas,
             'url' => $canonical,
@@ -186,6 +225,13 @@ function nivas_build_schema_graph(array $seo): array
                 'target' => $canonical . '#service-quote',
             ],
         ];
+        if (!empty($svc['image'])) {
+            $serviceNode['image'] = nivas_abs_url('/' . ltrim($svc['image'], '/'));
+        }
+        if (!empty($seo['keywords'])) {
+            $serviceNode['keywords'] = $seo['keywords'];
+        }
+        $graph[] = $serviceNode;
     }
 
     if (!empty($seo['location']) && is_array($seo['location'])) {
@@ -272,6 +318,9 @@ function nivas_build_schema_graph(array $seo): array
         if (!empty($art['image'])) {
             $articleNode['image'] = [nivas_abs_url('/' . ltrim($art['image'], '/'))];
         }
+        if (!empty($seo['keywords'])) {
+            $articleNode['keywords'] = $seo['keywords'];
+        }
         $graph[] = $articleNode;
     }
 
@@ -316,6 +365,7 @@ function nivas_render_seo_head(array $seo): void
     $geoRegion = $seo['geo_region'] ?? 'IN';
     $geoPlacename = $seo['geo_placename'] ?? 'Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & All Over India';
     $articleMeta = $seo['article'] ?? null;
+    $seo['og_image'] = $ogImage;
     $schema = nivas_build_schema_graph($seo);
     ?>
 <meta charset="UTF-8">
@@ -374,11 +424,10 @@ function nivas_render_seo_head(array $seo): void
 <meta name="twitter:image:alt" content="<?= e($ogImageAlt) ?>">
 
 <!-- Icons & Manifest -->
-<link rel="icon" href="<?= e(nivas_asset('favicon.ico')) ?>" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="16x16" href="<?= e(nivas_asset('assets/images/favicon-16x16.png')) ?>">
-<link rel="icon" type="image/png" sizes="32x32" href="<?= e(nivas_asset('assets/images/favicon-32x32.png')) ?>">
-<link rel="icon" type="image/png" sizes="48x48" href="<?= e(nivas_asset('assets/images/favicon-48x48.png')) ?>">
+<link rel="icon" href="<?= e(nivas_url('/favicon.ico')) ?>" sizes="any">
+<link rel="shortcut icon" href="<?= e(nivas_url('/favicon.ico')) ?>">
 <link rel="icon" type="image/png" sizes="96x96" href="<?= e(nivas_asset('assets/images/favicon-96x96.png')) ?>">
+<link rel="icon" type="image/png" sizes="48x48" href="<?= e(nivas_asset('assets/images/favicon-48x48.png')) ?>">
 <link rel="icon" type="image/png" sizes="192x192" href="<?= e(nivas_asset('assets/images/icon-192x192.png')) ?>">
 <link rel="apple-touch-icon" sizes="180x180" href="<?= e(nivas_asset('assets/images/apple-touch-icon.png')) ?>">
 <link rel="manifest" href="<?= e(nivas_url('/site.webmanifest')) ?>">

@@ -23,7 +23,7 @@ $allLocations = nivas_locations();
         </a>
         <p class="footer-motto"><?= e(SITE_MOTTO) ?></p>
         <p class="footer-desc">
-          Pan-India residential, commercial and institutional protection solutions using Garware and quality-vetted netting, SS 316/304 invisible grills, cloth hangers and shade nets.
+          Primary local operations in Bengaluru (Yeshwanthpur), plus custom material supply and availability-confirmed residential, commercial and institutional protection solutions across India.
         </p>
         <p class="footer-work-modes">
           <strong>Work Options:</strong> Material Supply &bull; Installation Only &bull; Complete Turnkey
@@ -44,9 +44,9 @@ $allLocations = nivas_locations();
         <h3>Service Locations</h3>
         <ul class="footer-links">
           <?php foreach ($topCities as $citySlug): if (isset($allLocations[$citySlug])): ?>
-            <li><a href="<?= e(nivas_url('/locations/' . $citySlug)) ?>"><?= e($allLocations[$citySlug]['name']) ?></a></li>
+            <li><a href="<?= e(nivas_url('/locations/' . $citySlug)) ?>"><?= e($allLocations[$citySlug]['name']) ?><?= $citySlug === 'bengaluru' ? ' (Primary Hub)' : '' ?></a></li>
           <?php endif; endforeach; ?>
-          <li><a href="<?= e(nivas_url('/service-areas')) ?>">All India Service Locations &rarr;</a></li>
+          <li><a href="<?= e(nivas_url('/service-areas')) ?>">All Service Areas &amp; Availability &rarr;</a></li>
         </ul>
       </div>
 

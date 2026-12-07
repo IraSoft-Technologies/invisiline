@@ -19,13 +19,14 @@ define('SITE_OFFICE_STREET', 'Yeshwanthpur');
 define('SITE_OFFICE_CITY', 'Bengaluru');
 define('SITE_OFFICE_STATE', 'Karnataka');
 define('SITE_OFFICE_FULL', 'Yeshwanthpur, Bengaluru, Karnataka, India');
-define('SITE_COVERAGE', 'All Over India — Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & Nationwide');
+define('SITE_COVERAGE', 'Primary Hub: Bengaluru (Yeshwanthpur) — Material Supply & Availability-Checked Project Enquiries Across India');
 
 /**
- * Set PRODUCTION_URL (in code or via Vercel Environment Variables) to your live domain
- * (e.g., 'https://www.invisiline.in') so canonical and sitemap URLs always resolve to your
- * preferred HTTPS www domain. Leave empty '' during local XAMPP testing so URLs adapt automatically.
+ * Set PRODUCTION_URL (in code or via Vercel Environment Variables) to override the live domain.
+ * Otherwise production hosts (and CLI) automatically resolve to DEFAULT_PRODUCTION_URL
+ * ('https://www.invisiline.in'), while localhost / 127.0.0.1 adapt for local XAMPP testing.
  */
+define('DEFAULT_PRODUCTION_URL', 'https://www.invisiline.in');
 $envProductionUrl = getenv('PRODUCTION_URL');
 define('PRODUCTION_URL', is_string($envProductionUrl) ? trim($envProductionUrl) : '');
 
@@ -78,13 +79,20 @@ function nivas_origin_url(): string
         return rtrim(PRODUCTION_URL, '/');
     }
 
+    $host = trim((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    $hostOnly = strtolower((string) preg_replace('/:\d+$/', '', $host));
+    $isLocalHost = in_array($hostOnly, ['localhost', '127.0.0.1', '[::1]'], true);
+
+    if ($host === '' || !$isLocalHost) {
+        return DEFAULT_PRODUCTION_URL;
+    }
+
     $isHttps = (
         (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (($_SERVER['SERVER_PORT'] ?? '') === '443')
         || (strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
     );
     $scheme = $isHttps ? 'https' : 'http';
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 
     return $scheme . '://' . $host . nivas_base_path();
 }

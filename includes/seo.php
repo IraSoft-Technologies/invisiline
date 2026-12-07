@@ -9,11 +9,12 @@ declare(strict_types=1);
 function nivas_build_schema_graph(array $seo): array
 {
     $origin = nivas_origin_url();
-    $canonical = $seo['canonical'] ?? nivas_abs_url('/');
+    $canonical = array_key_exists('canonical', $seo) ? (string) $seo['canonical'] : nivas_abs_url('/');
+    $pageUrl = $canonical !== '' ? $canonical : ($origin . '/404');
     $orgId = $origin . '/#organization';
     $localBizId = $origin . '/#localbusiness';
     $siteId = $origin . '/#website';
-    $pageId = $canonical . '#webpage';
+    $pageId = $pageUrl . '#webpage';
     $pageType = $seo['page_type'] ?? 'WebPage';
     $logoUrl = nivas_abs_url('/assets/images/invisiline-logo.png');
 
@@ -58,6 +59,14 @@ function nivas_build_schema_graph(array $seo): array
         ['@type' => 'City', 'name' => 'Bhubaneswar'],
     ];
 
+    $localBizAreas = [
+        ['@type' => 'City', 'name' => 'Bengaluru'],
+        ['@type' => 'State', 'name' => 'Karnataka'],
+        ['@type' => 'Country', 'name' => 'India'],
+    ];
+
+    $isNonBengaluruLocation = !empty($seo['location']) && (($seo['location']['slug'] ?? '') !== 'bengaluru');
+
     $knowsAbout = [
         'Invisible Grills',
         'SS 316 Marine-Grade Invisible Grills',
@@ -87,7 +96,7 @@ function nivas_build_schema_graph(array $seo): array
                 'height' => 137,
             ],
             'slogan' => SITE_TAGLINE,
-            'description' => 'Safety nets, pigeon nets, invisible grills, bird protection and shade net solutions across India.',
+            'description' => 'Safety nets, pigeon nets, invisible grills, bird protection and shade net solutions — headquartered in Yeshwanthpur, Bengaluru, with material supply and availability-confirmed enquiries across India.',
             'knowsAbout' => $knowsAbout,
             'telephone' => '+91' . SITE_PHONE_RAW,
             'email' => SITE_EMAIL,
@@ -115,7 +124,10 @@ function nivas_build_schema_graph(array $seo): array
                 ],
             ],
         ],
-        [
+    ];
+
+    if (!$isNonBengaluruLocation) {
+        $graph[] = [
             '@type' => 'HomeAndConstructionBusiness',
             '@id' => $localBizId,
             'name' => SITE_NAME,
@@ -124,7 +136,7 @@ function nivas_build_schema_graph(array $seo): array
             'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
             'priceRange' => '₹₹',
             'knowsAbout' => $knowsAbout,
-            'description' => 'Invisiline supplies and installs Garware pigeon nets, balcony safety nets, SS 316/304 invisible grills, AC and duct protection nets, ceiling cloth hangers, sports nets, bird nets, bird spikes and terrace shade nets across India.',
+            'description' => 'Invisiline supplies and installs Garware pigeon nets, balcony safety nets, SS 316/304 invisible grills, AC and duct protection nets, ceiling cloth hangers, sports nets, bird nets, bird spikes and terrace shade nets from Yeshwanthpur, Bengaluru, with Material Supply Only enquiries confirmed individually.',
             'telephone' => '+91' . SITE_PHONE_RAW,
             'email' => SITE_EMAIL,
             'parentOrganization' => ['@id' => $orgId],
@@ -135,39 +147,40 @@ function nivas_build_schema_graph(array $seo): array
                 'addressRegion' => SITE_OFFICE_STATE,
                 'addressCountry' => 'IN',
             ],
-            'areaServed' => $areas,
+            'areaServed' => $localBizAreas,
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
                 'name' => 'Safety Netting & Invisible Grill Solutions',
                 'itemListElement' => $serviceNames,
             ],
+        ];
+    }
+
+    $graph[] = [
+        '@type' => 'WebSite',
+        '@id' => $siteId,
+        'url' => $origin . '/',
+        'name' => SITE_NAME,
+        'publisher' => ['@id' => $orgId],
+        'inLanguage' => 'en-IN',
+    ];
+    $graph[] = [
+        '@type' => $pageType,
+        '@id' => $pageId,
+        'url' => $pageUrl,
+        'name' => $seo['title'] ?? SITE_NAME,
+        'description' => $seo['description'] ?? '',
+        'primaryImageOfPage' => [
+            '@type' => 'ImageObject',
+            'url' => $seo['og_image'] ?? nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
         ],
-        [
-            '@type' => 'WebSite',
-            '@id' => $siteId,
-            'url' => $origin . '/',
-            'name' => SITE_NAME,
-            'publisher' => ['@id' => $orgId],
-            'inLanguage' => 'en-IN',
-        ],
-        [
-            '@type' => $pageType,
-            '@id' => $pageId,
-            'url' => $canonical,
-            'name' => $seo['title'] ?? SITE_NAME,
-            'description' => $seo['description'] ?? '',
-            'primaryImageOfPage' => [
-                '@type' => 'ImageObject',
-                'url' => $seo['og_image'] ?? nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
-            ],
-            'isPartOf' => ['@id' => $siteId],
-            'about' => ['@id' => $orgId],
-            'inLanguage' => 'en-IN',
-            'potentialAction' => [
-                '@type' => 'CommunicateAction',
-                'name' => 'Request a Free Quotation',
-                'target' => nivas_abs_url('/contact-us#quote-estimator'),
-            ],
+        'isPartOf' => ['@id' => $siteId],
+        'about' => ['@id' => $orgId],
+        'inLanguage' => 'en-IN',
+        'potentialAction' => [
+            '@type' => 'CommunicateAction',
+            'name' => 'Request a Free Quotation',
+            'target' => nivas_abs_url('/contact-us#quote-estimator'),
         ],
     ];
 
@@ -238,10 +251,28 @@ function nivas_build_schema_graph(array $seo): array
 
     if (!empty($seo['location']) && is_array($seo['location'])) {
         $loc = $seo['location'];
-        $graph[] = [
+        $allSvcMap = nivas_all_services();
+        $locOffers = [];
+        foreach ($loc['priority_services'] ?? [] as $pSlug) {
+            if (isset($allSvcMap[$pSlug])) {
+                $pSvc = $allSvcMap[$pSlug];
+                $locOffers[] = [
+                    '@type' => 'Offer',
+                    'itemOffered' => [
+                        '@type' => 'Service',
+                        'name' => $pSvc['name'] . ' in ' . $loc['name'],
+                        'url' => nivas_abs_url('/services/' . $pSvc['slug']),
+                    ],
+                ];
+            }
+        }
+        $defaultSvcType = ($loc['coverage_tier'] ?? '') === 'enquiry'
+            ? 'Safety Nets, Pigeon Nets & Invisible Grills (Enquiry-Based Coverage)'
+            : 'Safety Nets, Pigeon Nets & Invisible Grills';
+        $locServiceNode = [
             '@type' => 'Service',
             '@id' => $canonical . '#local-service',
-            'serviceType' => 'Safety Nets, Pigeon Nets & Invisible Grills',
+            'serviceType' => $loc['schema_service_type'] ?? $defaultSvcType,
             'name' => $loc['headline'],
             'description' => $loc['seo_description'],
             'provider' => ['@id' => $orgId],
@@ -256,10 +287,21 @@ function nivas_build_schema_graph(array $seo): array
             'url' => $canonical,
             'potentialAction' => [
                 '@type' => 'CommunicateAction',
-                'name' => 'Get Free Quote in ' . $loc['name'],
+                'name' => $loc['cta_primary_label'] ?? ('Check Service Availability in ' . $loc['name']),
                 'target' => $canonical . '#city-quote',
             ],
         ];
+        if (!empty($seo['og_image'])) {
+            $locServiceNode['image'] = $seo['og_image'];
+        }
+        if ($locOffers !== []) {
+            $locServiceNode['hasOfferCatalog'] = [
+                '@type' => 'OfferCatalog',
+                'name' => 'Protection Services in ' . $loc['name'],
+                'itemListElement' => $locOffers,
+            ];
+        }
+        $graph[] = $locServiceNode;
     }
 
     if (!empty($seo['item_list']) && is_array($seo['item_list'])) {
@@ -355,7 +397,7 @@ function nivas_render_seo_head(array $seo): void
 {
     $title = $seo['title'] ?? (SITE_NAME . ' | ' . SITE_TAGLINE);
     $description = $seo['description'] ?? 'Safety. Protection. Peace of Mind. Complete protection solutions across India — Garware safety nets, pigeon nets, invisible grills, cloth hangers, sports nets & shade nets.';
-    $canonical = $seo['canonical'] ?? nivas_abs_url('/');
+    $canonical = array_key_exists('canonical', $seo) ? (string) $seo['canonical'] : nivas_abs_url('/');
     $robots = $seo['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     $ogType = $seo['og_type'] ?? 'website';
     $ogImage = $seo['og_image'] ?? nivas_abs_url('/assets/images/hero-invisible-grill.jpg');
@@ -365,7 +407,7 @@ function nivas_render_seo_head(array $seo): void
     $ogImageAlt = $seo['og_image_alt'] ?? 'Invisiline safety net and invisible grill architectural installation';
     $keywords = $seo['keywords'] ?? 'Invisiline, safety nets India, pigeon nets India, invisible grills India, safety nets Bengaluru, invisible grills Hyderabad, safety nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala';
     $geoRegion = $seo['geo_region'] ?? 'IN';
-    $geoPlacename = $seo['geo_placename'] ?? 'Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & All Over India';
+    $geoPlacename = $seo['geo_placename'] ?? 'Yeshwanthpur, Bengaluru, Karnataka & Pan-India Enquiries';
     $articleMeta = $seo['article'] ?? null;
     $seo['og_image'] = $ogImage;
     $schema = nivas_build_schema_graph($seo);
@@ -391,9 +433,11 @@ function nivas_render_seo_head(array $seo): void
 <meta name="distribution" content="global">
 <meta name="rating" content="general">
 
+<?php if ($canonical !== ''): ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <link rel="alternate" hreflang="en-in" href="<?= e($canonical) ?>">
 <link rel="alternate" hreflang="x-default" href="<?= e($canonical) ?>">
+<?php endif; ?>
 
 <!-- Open Graph & WhatsApp / Facebook Rich Preview -->
 <meta property="og:locale" content="en_IN">
@@ -401,7 +445,9 @@ function nivas_render_seo_head(array $seo): void
 <meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($description) ?>">
+<?php if ($canonical !== ''): ?>
 <meta property="og:url" content="<?= e($canonical) ?>">
+<?php endif; ?>
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta property="og:image:secure_url" content="<?= e($ogImage) ?>">
 <meta property="og:image:type" content="<?= e($ogImageType) ?>">

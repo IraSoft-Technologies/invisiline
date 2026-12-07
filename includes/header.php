@@ -22,7 +22,7 @@ $servicesList = nivas_services();
     <div class="utility-left">
       <span class="utility-item">
         <?= nivas_icon('map', 'icon-xs') ?>
-        <span><strong><?= e(SITE_MOTTO) ?></strong> &bull; Bengaluru, Hyderabad, Chennai, Pune, Mumbai &amp; Kerala</span>
+        <span><strong>Primary Hub: Bengaluru (Yeshwanthpur)</strong> &bull; Material Supply &amp; Project Enquiries Across India</span>
       </span>
       <span class="utility-sep" aria-hidden="true">|</span>
       <span class="utility-item">Material Supply &bull; Installation &bull; Complete Turnkey</span>
@@ -100,7 +100,8 @@ $servicesList = nivas_services();
 
       <div class="mobile-nav-ctas">
         <a class="btn btn-gold" href="<?= e(nivas_url('/contact-us#quote-estimator')) ?>">Get a Free Quote</a>
-        <a class="btn btn-green" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <a class="btn btn-outline-green" href="<?= e(nivas_tel_link()) ?>"><?= nivas_icon('phone', 'icon-sm') ?> Call Now</a>
+        <a class="btn btn-whatsapp" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer"><?= nivas_icon('whatsapp', 'icon-sm') ?> WhatsApp Us</a>
       </div>
     </nav>
 

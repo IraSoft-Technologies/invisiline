@@ -5,14 +5,17 @@ declare(strict_types=1);
  * Reusable Smart Quotation & Area Estimator Form Widget.
  * Allows preselecting a service or city when embedded on service/location pages.
  */
-function nivas_render_quote_widget(array $enquiryResult, string $defaultService = '', string $defaultCity = ''): void
+function nivas_render_quote_widget(array $enquiryResult, string $defaultService = '', string $defaultCity = '', array $widgetOptions = []): void
 {
-    $services = nivas_services();
+    $services = nivas_all_services();
     $locations = nivas_locations();
     $old = $enquiryResult['old'] ?? [];
     $selectedService = $old['service'] !== '' ? $old['service'] : $defaultService;
     $selectedCity = $old['city'] !== '' ? $old['city'] : $defaultCity;
     $csrf = nivas_csrf_token();
+    $widgetHeading = $widgetOptions['heading'] ?? 'Request a Free Quotation';
+    $widgetIntro = $widgetOptions['intro'] ?? 'Select your service, property type and approximate opening size. Submit directly or send the pre-filled details to WhatsApp.';
+    $widgetSubmitLabel = $widgetOptions['submit_label'] ?? 'Submit Quotation Request';
 
     $subServiceMap = [];
     foreach ($services as $svc) {
@@ -22,14 +25,14 @@ function nivas_render_quote_widget(array $enquiryResult, string $defaultService 
     <div class="quote-card" id="quote-estimator" data-subservices='<?= e(json_encode($subServiceMap, JSON_UNESCAPED_UNICODE)) ?>'>
       <div class="quote-card-head">
         <span class="eyebrow">Instant Quote &amp; Area Estimator</span>
-        <h2>Request a Free Quotation</h2>
-        <p>Select your service, property type and approximate opening size. Submit directly or send the pre-filled details to WhatsApp.</p>
+        <h2><?= e($widgetHeading) ?></h2>
+        <p><?= e($widgetIntro) ?></p>
       </div>
 
       <?php if (!empty($enquiryResult['success'])): ?>
         <div class="alert alert-success" role="status" data-lead-success="1" data-lead-service="<?= e($enquiryResult['service_type'] ?? '') ?>" data-lead-mode="<?= e($enquiryResult['work_mode'] ?? '') ?>">
           <strong>Thank you! Your enquiry (Ref: <?= e($enquiryResult['ref_id']) ?>) has been recorded.</strong>
-          <p>Our team will review your requirements and reach out shortly. Want an even faster reply?</p>
+          <p>Our Bengaluru team will review your requirements and confirm service availability, next steps and quotation details shortly. Want an even faster reply?</p>
           <a class="btn btn-whatsapp btn-sm" href="<?= e(nivas_whatsapp_link($enquiryResult['whatsapp_summary'])) ?>" target="_blank" rel="noopener noreferrer">
             <?= nivas_icon('whatsapp', 'icon-sm') ?>
             Send This Summary on WhatsApp
@@ -148,11 +151,15 @@ function nivas_render_quote_widget(array $enquiryResult, string $defaultService 
 
         <div class="quote-actions">
           <button type="submit" name="nivas_enquiry_submit" value="1" class="btn btn-green">
-            Submit Quotation Request
+            <?= e($widgetSubmitLabel) ?>
           </button>
           <a id="q_whatsapp_btn" class="btn btn-gold" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer" data-base-wa="https://wa.me/<?= e(SITE_WHATSAPP_NUMBER) ?>">
             <?= nivas_icon('whatsapp', 'icon-sm') ?>
             Send Details on WhatsApp
+          </a>
+          <a class="btn btn-outline-green" href="<?= e(nivas_tel_link()) ?>">
+            <?= nivas_icon('phone', 'icon-sm') ?>
+            Call <?= e(SITE_PHONE_DISPLAY) ?>
           </a>
         </div>
       </form>

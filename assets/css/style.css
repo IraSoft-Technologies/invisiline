@@ -216,12 +216,12 @@ p {
 }
 
 .btn-whatsapp {
-  background: #1B9E4B;
+  background: #147A3C;
   color: #FFFFFF;
 }
 
 .btn-whatsapp:hover {
-  background: #16853E;
+  background: #0F6330;
   color: #FFFFFF;
 }
 
@@ -2368,6 +2368,69 @@ p {
   margin: 0;
 }
 
+.city-visual-figure {
+  margin: 1.25rem 0 1.75rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  box-shadow: var(--shadow-sm);
+}
+
+.city-visual-figure img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.city-visual-figure figcaption {
+  padding: 0.85rem 1.1rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.city-visual-figure figcaption a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.city-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.city-link-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.city-link-card p {
+  font-size: 0.89rem;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+.city-cta-banner {
+  margin-top: 2.5rem;
+}
+
+.city-cta-banner .btn-row {
+  margin-top: 0;
+}
+
+.sidebar-cta-stack {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
 /* Legal & Rounded Images */
 .legal-content {
   max-width: 820px;
@@ -2593,12 +2656,12 @@ p {
 }
 
 .fab-wa {
-  background: #1B9E4B;
+  background: #147A3C;
   color: #FFFFFF;
 }
 
 .fab-wa:hover {
-  background: #16853E;
+  background: #0F6330;
   color: #FFFFFF;
 }
 
@@ -2728,6 +2791,10 @@ p {
     border-top: 1px solid var(--line);
   }
 
+  .mobile-nav-ctas > :first-child {
+    grid-column: 1 / -1;
+  }
+
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2805,6 +2872,7 @@ p {
   .steps-grid.steps-4,
   .trust-grid,
   .location-cards-grid,
+  .city-links-grid,
   .gallery-grid,
   .highlight-grid,
   .subservice-grid,
@@ -2906,10 +2974,13 @@ p {
   .floating-actions {
     right: max(12px, env(safe-area-inset-right, 12px));
     bottom: max(12px, env(safe-area-inset-bottom, 12px));
+    gap: 0.45rem;
   }
 
-  .fab-call span {
-    display: none;
+  .fab-call,
+  .fab-wa {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.82rem;
   }
 
   .brand-logo-img {
@@ -3141,6 +3212,10 @@ p {
 @media (max-width: 340px) {
   .hero-metrics {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fab-call span {
+    display: none;
   }
 }
 

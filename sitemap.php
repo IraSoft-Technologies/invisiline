@@ -24,7 +24,8 @@ $urls = [
     ['loc' => nivas_abs_url('/terms-and-conditions'), 'lastmod' => $siteMod, 'priority' => '0.3', 'changefreq' => 'yearly'],
 ];
 
-foreach (nivas_all_services() as $svc) {
+$allServicesForMap = nivas_all_services();
+foreach ($allServicesForMap as $svc) {
     $urls[] = [
         'loc' => nivas_abs_url('/services/' . $svc['slug']),
         'lastmod' => $siteMod,
@@ -36,11 +37,15 @@ foreach (nivas_all_services() as $svc) {
 }
 
 foreach (nivas_locations() as $loc) {
+    $firstPrioritySlug = $loc['priority_services'][0] ?? '';
+    $locImagePath = $loc['og_image'] ?? ($allServicesForMap[$firstPrioritySlug]['image'] ?? 'assets/images/hero-invisible-grill.jpg');
     $urls[] = [
         'loc' => nivas_abs_url('/locations/' . $loc['slug']),
         'lastmod' => $siteMod,
         'priority' => '0.8',
         'changefreq' => 'monthly',
+        'image' => nivas_abs_url('/' . ltrim($locImagePath, '/')),
+        'image_title' => $loc['headline'] ?? $loc['name'],
     ];
 }
 

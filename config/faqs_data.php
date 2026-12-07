@@ -15,7 +15,7 @@ function nivas_faqs(): array
         [
             'category' => 'Services & Work Models',
             'q' => 'Which locations across India do you cover?',
-            'a' => 'Invisiline operates pan-India from our Yeshwanthpur, Bengaluru office — serving residential, commercial and institutional projects across Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala (Kochi, Thiruvananthpuram, Kozhikode), Andhra Pradesh (Vijayawada, Visakhapatnam, Guntur, Tirupati) and other cities across India.',
+            'a' => 'Invisiline’s primary operating office and service location is Yeshwanthpur, Bengaluru. Hyderabad and Guntur have limited service coverage confirmed individually, while other regional pages represent enquiry-based coverage where site visits, measurements, installations and outstation Material Supply Only logistics depend on location, scheduling and operational feasibility.',
         ],
         [
             'category' => 'Pigeon & Bird Control',
@@ -55,7 +55,7 @@ function nivas_faqs(): array
         [
             'category' => 'Pricing & Process',
             'q' => 'How long does a typical balcony installation take?',
-            'a' => 'Most standard residential balcony pigeon nets, cloth hangers or bird spike jobs are completed within a few hours once measurements and site access are confirmed. Larger invisible grill projects, multi-floor shafts or commercial sports enclosures depend on total span and framing complexity.',
+            'a' => 'Installation duration depends on site access, balcony size, anchoring surface and work scope. Smaller standard residential balcony pigeon net, cloth hanger or bird spike jobs generally take less time once measurements and site access are confirmed, whereas larger invisible grill projects, multi-floor shafts or commercial sports enclosures depend on total span and framing complexity.',
         ],
     ];
 }

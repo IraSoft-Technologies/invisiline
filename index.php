@@ -128,8 +128,8 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/home.php';
     $homeFaqs = array_slice(nivas_faqs(), 0, 6);
     $seo = [
-        'title' => 'Safety Nets, Pigeon Nets & Invisible Grills Across India | Invisiline',
-        'description' => 'Discover premium balcony safety nets, pigeon protection nets, invisible grills, bird nets and shade nets from Invisiline. Material supply and installation solutions across India. Request a quotation.',
+        'title' => 'Safety Nets, Pigeon Nets & Invisible Grills | Invisiline',
+        'description' => 'Balcony safety nets, Garware pigeon nets, SS 316/304 invisible grills, bird nets & shade nets across India from Invisiline. Request a quote.',
         'keywords' => nivas_keywords_for_route('/', 'Safety nets India, pigeon nets India, invisible grills India, balcony safety nets, SS 316 invisible grill, bird protection nets, safety net installation India, Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Guntur, Vijayawada'),
         'canonical' => nivas_abs_url('/'),
         'faqs' => $homeFaqs,
@@ -147,7 +147,7 @@ if ($route === '/') {
     $seo = [
         'page_type' => 'AboutPage',
         'title' => 'About Invisiline | Safety & Protection Solutions Across India',
-        'description' => 'Learn about Invisiline, our safety and protection products, material options and supply and installation services across India.',
+        'description' => 'Learn about Invisiline in Yeshwanthpur, Bengaluru — safety nets, invisible grills, Bengaluru installations and Material Supply Only enquiries.',
         'keywords' => 'about Invisiline, safety and protection products India, safety net supplier Bengaluru, Garware netting company India',
         'geo_region' => 'IN-KA',
         'geo_placename' => 'Yeshwanthpur, Bengaluru, Karnataka',
@@ -260,7 +260,7 @@ if ($route === '/') {
     $seo = [
         'page_type' => 'CollectionPage',
         'title' => 'Safety Net Installation & Supply Across India | Invisiline',
-        'description' => "Find Invisiline's safety and protection products, supply and installation coverage across India.",
+        'description' => 'Bengaluru is Invisiline’s primary hub. Check limited coverage in Hyderabad & Guntur or enquiry-based availability & Material Supply Only across India.',
         'keywords' => 'safety nets across India, invisible grills Bengaluru, safety nets Hyderabad, pigeon nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala, Invisiline India',
         'item_list' => $locItemList,
         'canonical' => nivas_abs_url('/service-areas'),
@@ -274,12 +274,19 @@ if ($route === '/') {
     if ($location !== null) {
         $activeNav = 'areas';
         $pageTemplate = __DIR__ . '/pages/location-detail.php';
+        $locOgImage = !empty($location['og_image'])
+            ? nivas_abs_url('/' . ltrim($location['og_image'], '/'))
+            : nivas_abs_url('/assets/images/hero-invisible-grill.jpg');
         $seo = [
             'title' => $location['seo_title'],
             'description' => $location['seo_description'],
             'keywords' => $location['keywords'] ?? ('safety nets ' . $location['name'] . ', pigeon nets ' . $location['name'] . ', invisible grills ' . $location['name']),
             'geo_region' => $location['geo_region'] ?? 'IN-AP',
             'geo_placename' => $location['geo_placename'] ?? ($location['name'] . ', ' . $location['state']),
+            'og_image' => $locOgImage,
+            'og_image_width' => $location['og_image_width'] ?? 1280,
+            'og_image_height' => $location['og_image_height'] ?? 714,
+            'og_image_alt' => $location['og_image_alt'] ?? ($location['headline'] . ' — Invisiline'),
             'location' => $location,
             'faqs' => $location['local_faqs'] ?? [],
             'canonical' => nivas_abs_url('/locations/' . $location['slug']),
@@ -358,10 +365,10 @@ if ($route === '/') {
     $seo = [
         'page_type' => 'ContactPage',
         'title' => 'Contact Invisiline | Request a Safety Net Quotation',
-        'description' => 'Contact Invisiline for pigeon nets, safety nets, invisible grills and customised protection solutions. Request a quotation.',
-        'keywords' => 'contact Invisiline, request safety net quotation, +91 83747 18353, safety net area calculator, Bengaluru Hyderabad Chennai Pune Mumbai Kerala safety nets',
-        'geo_region' => 'IN',
-        'geo_placename' => 'Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala & India',
+        'description' => 'Contact Invisiline in Yeshwanthpur, Bengaluru to request a site visit & quote, or check service availability and material supply in Hyderabad, Guntur & India.',
+        'keywords' => 'contact Invisiline, request safety net quotation, +91 83747 18353, safety net area calculator, Bengaluru Yeshwanthpur, Hyderabad, Guntur safety nets',
+        'geo_region' => 'IN-KA',
+        'geo_placename' => 'Yeshwanthpur, Bengaluru, Karnataka & India Enquiries',
         'canonical' => nivas_abs_url('/contact-us'),
         'breadcrumbs' => [
             ['label' => 'Home', 'path' => '/'],
@@ -400,7 +407,7 @@ if ($pageTemplate === __DIR__ . '/pages/404.php') {
         'title' => 'Page Not Found (404) | Invisiline',
         'description' => 'The requested page could not be found. Browse Invisiline safety nets, invisible grills and protection services.',
         'robots' => 'noindex, follow',
-        'canonical' => nivas_abs_url('/'),
+        'canonical' => '',
     ];
 }
 

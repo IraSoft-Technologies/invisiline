@@ -6,7 +6,7 @@ declare(strict_types=1);
     <?php nivas_render_breadcrumbs($seo['breadcrumbs'] ?? []); ?>
     <span class="eyebrow">About Invisiline &bull; <?= e(SITE_TAGLINE) ?></span>
     <h1><?= e(SITE_MOTTO) ?></h1>
-    <p class="hero-lead">Serving residential apartments, independent homes, institutions and commercial spaces all over India — Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala &amp; nationwide.</p>
+    <p class="hero-lead">Primary operations and local installations in Bengaluru (Yeshwanthpur office), with custom material supply and availability-confirmed project enquiries across India.</p>
   </div>
 </section>
 
@@ -15,7 +15,7 @@ declare(strict_types=1);
     <div class="split-copy" data-reveal="left">
       <h2>Who We Are</h2>
       <p><strong>Invisiline</strong> specializes in residential, commercial and institutional protection installations — covering pigeon nets, children &amp; balcony safety nets, stainless-steel invisible grills, ceiling cloth hangers, sports practice nets, bird exclusion nets, bird spikes and terrace shade nets.</p>
-      <p>Operating from our office in <strong>Yeshwanthpur, Bengaluru</strong> with pan-India coordination across <strong>Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala, Andhra Pradesh</strong> and other cities nationwide, we help homeowners, apartment associations, schools and contractors select the exact grade of Garware or stainless material for each opening.</p>
+      <p>Operating primarily from our office in <strong>Yeshwanthpur, Bengaluru</strong>, we serve Bengaluru neighborhoods with scheduled site visits and installation, provide limited coverage in <strong>Hyderabad and Guntur</strong> confirmed individually, and accept enquiry-based requests for Material Supply Only or project installation across other Indian cities subject to location, scheduling, transport feasibility and operational availability.</p>
       <h3>What Sets Our Approach Apart</h3>
       <ul class="check-list">
         <li><strong>Zero Guesswork Grades</strong><span>We explain the real difference between pigeon nets, tighter bird nets and heavy balcony safety nets before quoting.</span></li>

@@ -19,7 +19,11 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
         <p class="hero-lead"><?= e($service['tagline']) ?></p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#service-quote">Get <?= e($service['short_name']) ?> Quote</a>
-          <a class="btn btn-outline-light" href="<?= e(nivas_whatsapp_link($waSvcMsg)) ?>" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-outline-light" href="<?= e(nivas_tel_link()) ?>">
+            <?= nivas_icon('phone', 'icon-sm') ?>
+            Call Now
+          </a>
+          <a class="btn btn-whatsapp" href="<?= e(nivas_whatsapp_link($waSvcMsg)) ?>" target="_blank" rel="noopener noreferrer">
             <?= nivas_icon('whatsapp', 'icon-sm') ?>
             WhatsApp Enquiry
           </a>
@@ -122,7 +126,7 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
 
       <?php if (!empty($service['pricing_factors'])): ?>
         <h2><?= e($service['name']) ?> Price &amp; Quotation Factors</h2>
-        <p>Every project quotation is calculated transparently from real opening dimensions and hardware specs. Explore the full <a href="<?= e(nivas_url('/materials')) ?>">materials &amp; specification comparison</a> or request a tailored site quote covering <a href="<?= e(nivas_url('/locations/bengaluru')) ?>">Bengaluru</a> and <a href="<?= e(nivas_url('/service-areas')) ?>">Pan-India locations</a>:</p>
+        <p>Every project quotation is calculated transparently from real opening dimensions and hardware specs. Explore the full <a href="<?= e(nivas_url('/materials')) ?>">materials &amp; specification comparison</a> or request a quote from our <a href="<?= e(nivas_url('/locations/bengaluru')) ?>">Bengaluru primary hub</a> or check <a href="<?= e(nivas_url('/service-areas')) ?>">regional service availability</a>:</p>
         <ul class="mini-check article-bullets">
           <?php foreach ($service['pricing_factors'] as $pf): ?>
             <li><?= e($pf) ?></li>
@@ -139,13 +143,35 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
         </ul>
       <?php endif; ?>
 
+      <?php if ($service['slug'] === 'invisible-grills'): ?>
+        <h2>Invisible Grill Coverage &amp; Enquiry Guides by City</h2>
+        <p>Bengaluru is our primary operating and installation hub, while selected regional pages handle availability checks and material supply enquiries. Explore city details below or view <a href="<?= e(nivas_url('/service-areas')) ?>">all service areas</a>:</p>
+        <div class="city-links-grid">
+          <article class="zone-block city-link-card">
+            <h3><a href="<?= e(nivas_url('/locations/bengaluru')) ?>">Invisible Grills in Bengaluru</a></h3>
+            <p>Primary operating hub from our Yeshwanthpur office — request a site visit and installation quote across Bengaluru neighborhoods.</p>
+            <a class="card-link" href="<?= e(nivas_url('/locations/bengaluru')) ?>">Explore Bengaluru Services <?= nivas_icon('arrow', 'icon-xs') ?></a>
+          </article>
+          <article class="zone-block city-link-card">
+            <h3><a href="<?= e(nivas_url('/locations/hyderabad')) ?>">Invisible Grills in Hyderabad</a></h3>
+            <p>Limited service coverage in selected Hyderabad areas — compare SS 304/316 options and check availability subject to location and team scheduling.</p>
+            <a class="card-link" href="<?= e(nivas_url('/locations/hyderabad')) ?>">Check Hyderabad Availability <?= nivas_icon('arrow', 'icon-xs') ?></a>
+          </article>
+          <article class="zone-block city-link-card">
+            <h3><a href="<?= e(nivas_url('/locations/guntur')) ?>">Invisible Grills in Guntur</a></h3>
+            <p>Limited service coverage for Guntur enquiries — review SS 304/316 options and check operational feasibility and scheduling.</p>
+            <a class="card-link" href="<?= e(nivas_url('/locations/guntur')) ?>">Check Guntur Availability <?= nivas_icon('arrow', 'icon-xs') ?></a>
+          </article>
+        </div>
+      <?php endif; ?>
+
       <?php if (!empty($service['related_blogs'])): ?>
         <h2>Helpful Guides &amp; Technical Comparisons</h2>
-        <div class="highlight-grid">
+        <ul class="highlight-grid">
           <?php foreach ($service['related_blogs'] as $bSlug): if (isset($blogPosts[$bSlug])): $bp = $blogPosts[$bSlug]; ?>
             <li><?= nivas_icon('arrow', 'icon-xs') ?> <a href="<?= e(nivas_url('/blog/' . $bSlug)) ?>"><?= e($bp['headline']) ?></a></li>
           <?php endif; endforeach; ?>
-        </div>
+        </ul>
       <?php endif; ?>
 
       <h2><?= e($service['name']) ?> FAQs</h2>
@@ -187,7 +213,7 @@ $waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'
           <li>Installation Only</li>
           <li>Material + Installation</li>
         </ul>
-        <p class="small-muted">Pan-India service across Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala &amp; nationwide. Product warranty details provided per written quote.</p>
+        <p class="small-muted">Primary operations in Bengaluru (Yeshwanthpur); limited regional installation enquiries and Material Supply Only requests confirmed individually per scheduling, logistics and availability.</p>
         <a class="btn btn-gold btn-full" href="<?= e(nivas_whatsapp_link($waSvcMsg)) ?>" target="_blank" rel="noopener noreferrer">
           <?= nivas_icon('whatsapp', 'icon-sm') ?>
           Chat on WhatsApp

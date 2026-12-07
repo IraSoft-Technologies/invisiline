@@ -8,7 +8,7 @@ require_once __DIR__ . '/../includes/quote_widget.php';
     <?php nivas_render_breadcrumbs($seo['breadcrumbs'] ?? []); ?>
     <span class="eyebrow">Contact &amp; Free Estimates</span>
     <h1>Contact Invisiline</h1>
-    <p class="hero-lead">Request material supply, installation-only support, or complete turnkey project quotations all over India (Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala &amp; nationwide).</p>
+    <p class="hero-lead">Request a site visit and installation quote in Bengaluru (primary operating hub), or check availability for limited coverage in Hyderabad &amp; Guntur and enquiry-based coverage or Material Supply Only across other Indian cities (subject to feasibility).</p>
   </div>
 </section>
 

@@ -43,15 +43,19 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
     <div class="hero-content">
       <div class="hero-badge hero-anim" style="--hero-delay: 0ms;">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Safety. Protection. Peace of Mind. &bull; Pan-India</span>
+        <span>Safety. Protection. Peace of Mind. &bull; Primary Hub: Bengaluru</span>
       </div>
       <h1 class="hero-anim" style="--hero-delay: 90ms;">Safety Nets, Pigeon Nets &amp; <span class="text-gold-accent">Invisible Grills Across India</span></h1>
       <p class="hero-lead hero-anim" style="--hero-delay: 180ms;">
-        Quality-vetted <strong>Garware pigeon nets</strong>, <strong>balcony &amp; children safety nets</strong>, <strong>SS 316/304 invisible grills</strong>, <a class="inline-hero-link" href="<?= e(nivas_url('/services/ac-duct-protection')) ?>">AC &amp; duct protection</a>, cloth hangers, sports nets and UV shade nets for homes and businesses.
+        Quality-vetted <a class="inline-hero-link" href="<?= e(nivas_url('/services/pigeon-nets')) ?>">Garware pigeon nets</a>, <a class="inline-hero-link" href="<?= e(nivas_url('/services/safety-nets')) ?>">balcony &amp; children safety nets</a>, <a class="inline-hero-link" href="<?= e(nivas_url('/services/invisible-grills')) ?>">SS 316/304 invisible grills</a>, <a class="inline-hero-link" href="<?= e(nivas_url('/services/ac-duct-protection')) ?>">AC &amp; duct protection</a>, cloth hangers, sports nets and UV shade nets for homes and businesses.
       </p>
       <div class="hero-actions hero-anim" style="--hero-delay: 260ms;">
         <a class="btn btn-gold btn-shine" href="#quote-estimator">Get a Free Quote</a>
-        <a class="btn btn-outline-light" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-outline-light" href="<?= e(nivas_tel_link()) ?>">
+          <?= nivas_icon('phone', 'icon-sm') ?>
+          Call Now
+        </a>
+        <a class="btn btn-whatsapp" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer">
           <?= nivas_icon('whatsapp', 'icon-sm') ?>
           Chat on WhatsApp
         </a>
@@ -69,8 +73,8 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
           <span>Core Solutions</span>
         </div>
         <div class="metric-chip">
-          <strong data-counter="16" data-suffix="+">16+</strong>
-          <span>Pan-India Service Hubs</span>
+          <strong>Bengaluru</strong>
+          <span>Primary Operating Hub</span>
         </div>
         <div class="metric-chip">
           <strong data-counter="3">3</strong>
@@ -119,8 +123,8 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
     <div class="trust-item" data-reveal="up" style="--delay: 160ms;">
       <span class="trust-icon"><?= nivas_icon('map', 'icon-md') ?></span>
       <div>
-        <strong>Pan-India Service &amp; Supply</strong>
-        <span>Active service in Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala &amp; across India.</span>
+        <strong>Bengaluru Hub &amp; India Supply</strong>
+        <span>Primary local installations in Bengaluru; material supply &amp; availability-checked project enquiries across India.</span>
       </div>
     </div>
     <div class="trust-item" data-reveal="up" style="--delay: 240ms;">
@@ -275,16 +279,16 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
 <section class="section section-emerald">
   <div class="container">
     <div class="section-head section-head-light" data-reveal="up">
-      <span class="eyebrow">Pan-India Regional Coverage</span>
-      <h2>Serving All Over India — Major Metros &amp; Nationwide</h2>
-      <p>Select your city or region to explore local climate-matched materials, property solutions and quick quotation options.</p>
+      <span class="eyebrow">Bengaluru Hub &amp; Regional Enquiries</span>
+      <h2>Primary Service in Bengaluru &mdash; Enquiries Across India</h2>
+      <p>Bengaluru is Invisiline&rsquo;s primary operating and installation hub. Hyderabad and Guntur have limited coverage confirmed individually, and other regional pages support enquiry-based feasibility checks and Material Supply Only.</p>
     </div>
 
     <div class="location-pills">
       <?php $lIdx = 0; foreach ($locations as $loc): ?>
         <a class="location-pill" data-reveal="scale" style="--delay: <?= ($lIdx % 6) * 55 ?>ms;" href="<?= e(nivas_url('/locations/' . $loc['slug'])) ?>">
           <?= nivas_icon('map', 'icon-xs') ?>
-          <span><?= e($loc['name']) ?></span>
+          <span><?= e($loc['name']) ?><?= $loc['slug'] === 'bengaluru' ? ' (Primary Hub)' : '' ?></span>
         </a>
       <?php $lIdx++; endforeach; ?>
     </div>
@@ -376,7 +380,12 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
       </div>
 
       <div class="note-box">
-        <strong>Pan-India Service Availability:</strong> Serving all over India — primarily Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Kerala (Kochi, Trivandrum, Calicut) &amp; Andhra Pradesh, plus custom material dispatch nationwide.
+        <strong>Service &amp; Supply Coverage:</strong> Primary operating hub and local site visits in Bengaluru (Yeshwanthpur office). Hyderabad and Guntur offer limited coverage confirmed individually; all other regional pages accept enquiry-based requests for Material Supply Only or installation subject to location, scheduling, transport feasibility and operational availability.
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-green" href="<?= e(nivas_tel_link()) ?>"><?= nivas_icon('phone', 'icon-sm') ?> Call <?= e(SITE_PHONE_DISPLAY) ?></a>
+        <a class="btn btn-whatsapp" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer"><?= nivas_icon('whatsapp', 'icon-sm') ?> WhatsApp Us</a>
+        <a class="btn btn-outline-green" href="<?= e(nivas_url('/contact-us')) ?>">Contact Us</a>
       </div>
     </div>
 

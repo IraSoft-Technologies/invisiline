@@ -49,7 +49,7 @@ function nivas_blog_posts(): array
             ],
             'faqs' => [
                 ['q' => 'Can I measure my balcony roughly before requesting a quote?', 'a' => 'Yes. Share approximate width and height in feet alongside balcony photos in our quote estimator or WhatsApp (+91 83747 18353) for an indicative estimate before exact measurement.'],
-                ['q' => 'Are material-only pigeon net bundles available across India?', 'a' => 'Yes. Invisiline supplies custom-cut net panels and mounting hardware nationwide alongside full installation packages.'],
+                ['q' => 'Are material-only pigeon net bundles available for outstation orders?', 'a' => 'Yes — Invisiline accepts Material Supply Only enquiries for custom-cut net panels and mounting hardware. Supply feasibility, packing and transport arrangements are confirmed individually based on order scope and destination.'],
             ],
         ],
         'ss304-vs-ss316-invisible-grills' => [
@@ -372,7 +372,7 @@ function nivas_blog_posts(): array
             'image_alt' => 'Clean perimeter hook and rope installation on a residential balcony',
             'related_service' => 'pigeon-nets',
             'related_blogs' => ['pigeon-net-price-india', 'best-pigeon-net-for-balcony', 'pigeon-net-lifespan'],
-            'intro' => 'Installation charges for pigeon netting in Bengaluru, Hyderabad and other metro apartment hubs depend primarily on balcony size, hardware specification and fitting complexity.',
+            'intro' => 'Installation charges for pigeon netting in Bengaluru, Hyderabad and other Indian cities depend primarily on balcony size, hardware specification and fitting complexity.',
             'sections' => [
                 [
                     'heading' => 'Site Variables Evaluated Before Quoting',
@@ -742,7 +742,7 @@ function nivas_blog_posts(): array
                 ],
             ],
             'faqs' => [
-                ['q' => 'Can custom-stitched shade net edges with eyelets be shipped outstation?', 'a' => 'Yes — Invisiline stitches reinforced border webbing with grommet eyelets to your exact roof span and dispatches nationwide.'],
+                ['q' => 'Are custom-stitched shade net panels available as Material Supply Only for outstation orders?', 'a' => 'Yes — Invisiline accepts Material Supply Only enquiries for shade net panels with reinforced border webbing and grommet eyelets cut to your shared dimensions. Order feasibility, packing and transport arrangements are confirmed individually.'],
             ],
         ],
     ];

@@ -8,7 +8,7 @@ $locations = nivas_locations();
     <?php nivas_render_breadcrumbs($seo['breadcrumbs'] ?? []); ?>
     <span class="eyebrow">Bengaluru Primary Hub &amp; Regional Enquiries</span>
     <h1>Service Areas &amp; Availability Across India</h1>
-    <p class="hero-lead"><strong>Bengaluru</strong> is Invisiline&rsquo;s primary operating and installation hub. <a class="inline-hero-link" href="<?= e(nivas_url('/locations/hyderabad')) ?>">Hyderabad</a> and <a class="inline-hero-link" href="<?= e(nivas_url('/locations/guntur')) ?>">Guntur</a> offer limited coverage confirmed individually, while other regional pages provide enquiry-based coverage for <a class="inline-hero-link" href="<?= e(nivas_url('/services/invisible-grills')) ?>">SS 316 &amp; SS 304 invisible grills</a>, <a class="inline-hero-link" href="<?= e(nivas_url('/services/safety-nets')) ?>">balcony safety nets</a> and pigeon nets subject to location, scheduling and operational feasibility.</p>
+    <p class="hero-lead"><strong>Bengaluru</strong> is the primary operating and installation hub of <?= e(SITE_NAME) ?>. <a class="inline-hero-link" href="<?= e(nivas_url('/locations/hyderabad')) ?>">Hyderabad</a> and <a class="inline-hero-link" href="<?= e(nivas_url('/locations/guntur')) ?>">Guntur</a> offer limited coverage confirmed individually, while other regional pages provide enquiry-based coverage for <a class="inline-hero-link" href="<?= e(nivas_url('/services/invisible-grills')) ?>">SS 316 &amp; SS 304 invisible grills</a>, <a class="inline-hero-link" href="<?= e(nivas_url('/services/safety-nets')) ?>">balcony safety nets</a> and pigeon nets subject to location, scheduling and operational feasibility.</p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="<?= e(nivas_url('/contact-us#quote-estimator')) ?>">Check Service Availability</a>
       <a class="btn btn-outline-light" href="<?= e(nivas_tel_link()) ?>"><?= nivas_icon('phone', 'icon-sm') ?> Call <?= e(SITE_PHONE_DISPLAY) ?></a>
@@ -20,7 +20,7 @@ $locations = nivas_locations();
 <section class="section">
   <div class="container">
     <div class="gallery-notice">
-      <strong>Operating Model Note:</strong> Invisiline&rsquo;s primary operating office and local service hub is in <strong>Yeshwanthpur, Bengaluru</strong>. <strong>Hyderabad</strong> and <strong>Guntur</strong> have limited service coverage confirmed individually, while all other regional pages represent enquiry-based coverage where site visits, measurements, installations and outstation <strong>Material Supply Only</strong> arrangements depend on location, scheduling and operational feasibility.
+      <strong>Operating Model Note:</strong> Our primary operating office and local service hub at <?= e(SITE_NAME) ?> is in <strong>Yeshwanthpur, Bengaluru</strong>. <strong>Hyderabad</strong> and <strong>Guntur</strong> have limited service coverage confirmed individually, while all other regional pages represent enquiry-based coverage where site visits, measurements, installations and outstation <strong>Material Supply Only</strong> arrangements depend on location, scheduling and operational feasibility.
     </div>
 
     <div class="location-cards-grid">

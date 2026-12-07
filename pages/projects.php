@@ -46,7 +46,7 @@ $services = nivas_services();
             </div>
             <div class="btn-row">
               <a class="card-link" href="<?= e(nivas_url('/services/' . $svc['slug'])) ?>">View Specs <?= nivas_icon('arrow', 'icon-xs') ?></a>
-              <a class="card-link" href="<?= e(nivas_whatsapp_link('Hello Invisiline, I saw the ' . $svc['name'] . ' showcase and want a similar quote.')) ?>" target="_blank" rel="noopener noreferrer">Enquire</a>
+              <a class="card-link" href="<?= e(nivas_whatsapp_link('Hello ' . SITE_NAME . ', I saw the ' . $svc['name'] . ' showcase and want a similar quote.')) ?>" target="_blank" rel="noopener noreferrer">Enquire</a>
             </div>
           </div>
         </article>

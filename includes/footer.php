@@ -11,13 +11,13 @@ $allLocations = nivas_locations();
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="footer-brand-badge" href="<?= e(nivas_url('/')) ?>" aria-label="Invisiline Homepage">
+        <a class="footer-brand-badge" href="<?= e(nivas_url('/')) ?>" aria-label="<?= e(SITE_NAME) ?> Homepage">
           <img
             class="footer-logo-img"
-            src="<?= e(nivas_asset('assets/images/invisiline-logo.png')) ?>"
-            alt="Invisiline — Safety. Protection. Peace of Mind."
-            width="640"
-            height="137"
+            src="<?= e(nivas_asset('assets/images/brand-logo.png')) ?>"
+            alt="<?= e(SITE_NAME) ?> — <?= e(SITE_TAGLINE) ?>"
+            width="577"
+            height="160"
             loading="lazy"
           >
         </a>
@@ -96,7 +96,7 @@ $allLocations = nivas_locations();
 </footer>
 
 <div class="floating-actions" aria-label="Quick Contact Buttons">
-  <a class="fab-call" href="<?= e(nivas_tel_link()) ?>" aria-label="Call Invisiline">
+  <a class="fab-call" href="<?= e(nivas_tel_link()) ?>" aria-label="Call <?= e(SITE_NAME) ?>">
     <?= nivas_icon('phone', 'icon-sm') ?>
     <span>Call</span>
   </a>

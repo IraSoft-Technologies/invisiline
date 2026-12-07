@@ -1,7 +1,7 @@
-# Invisiline — Standalone SEO-Optimized PHP Website
+# Invisible Grills & Safety Nets — Standalone SEO-Optimized PHP Website
 
 ## Overview
-A fast, standalone PHP 8+ multi-page business website for **Invisiline** (`+91 83747 18353` | `enquiry@invisiline.in` | `invisilinegrills@gmail.com`) covering:
+A fast, standalone PHP 8+ multi-page business website for **Invisible Grills & Safety Nets** (`https://www.invisiline.in` | `+91 83747 18353` | `enquiry@invisiline.in` | `invisilinegrills@gmail.com`) covering:
 - **8 Core Services + Dedicated AC & Duct Solution:** Safety Nets, Pigeon Nets, Invisible Grills, Cloth Hangers, Sports Nets, Bird Nets, Bird Spikes, Shade Nets, plus `/services/ac-duct-protection`.
 - **3 Engagement Models:** Material Supply Only, Installation Only, and Complete Material + Installation.
 - **Pan-India Coverage (16 Regional & City SEO Pages + 52 Bengaluru Localities):** Bengaluru (Yeshwanthpur office + 52 locality zones), Hyderabad, Chennai, Pune, Mumbai, Kerala, Visakhapatnam, Vijayawada, Guntur, Tirupati, Nellore, Delhi NCR, Ahmedabad, Kolkata, Coimbatore, and All Other Indian Cities (Pan-India).

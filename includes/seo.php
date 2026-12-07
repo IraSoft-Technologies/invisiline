@@ -16,7 +16,7 @@ function nivas_build_schema_graph(array $seo): array
     $siteId = $origin . '/#website';
     $pageId = $pageUrl . '#webpage';
     $pageType = $seo['page_type'] ?? 'WebPage';
-    $logoUrl = nivas_abs_url('/assets/images/invisiline-logo.png');
+    $logoUrl = nivas_abs_url('/assets/images/brand-logo.png');
 
     $serviceNames = array_map(
         static fn(array $s): array => [
@@ -87,13 +87,13 @@ function nivas_build_schema_graph(array $seo): array
             '@type' => 'Organization',
             '@id' => $orgId,
             'name' => SITE_NAME,
-            'alternateName' => ['Invisiline Safety Nets', 'Invisiline Invisible Grills'],
+            'alternateName' => ['Invisible Grills & Safety Nets India', 'Invisible Grills and Safety Nets', 'invisiline.in'],
             'url' => $origin . '/',
             'logo' => [
                 '@type' => 'ImageObject',
                 'url' => $logoUrl,
-                'width' => 640,
-                'height' => 137,
+                'width' => 577,
+                'height' => 160,
             ],
             'slogan' => SITE_TAGLINE,
             'description' => 'Safety nets, pigeon nets, invisible grills, bird protection and shade net solutions — headquartered in Yeshwanthpur, Bengaluru, with material supply and availability-confirmed enquiries across India.',
@@ -136,7 +136,7 @@ function nivas_build_schema_graph(array $seo): array
             'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
             'priceRange' => '₹₹',
             'knowsAbout' => $knowsAbout,
-            'description' => 'Invisiline supplies and installs Garware pigeon nets, balcony safety nets, SS 316/304 invisible grills, AC and duct protection nets, ceiling cloth hangers, sports nets, bird nets, bird spikes and terrace shade nets from Yeshwanthpur, Bengaluru, with Material Supply Only enquiries confirmed individually.',
+            'description' => SITE_NAME . ' supplies and installs Garware pigeon nets, balcony safety nets, SS 316/304 invisible grills, AC and duct protection nets, ceiling cloth hangers, sports nets, bird nets, bird spikes and terrace shade nets from Yeshwanthpur, Bengaluru, with Material Supply Only enquiries confirmed individually.',
             'telephone' => '+91' . SITE_PHONE_RAW,
             'email' => SITE_EMAIL,
             'parentOrganization' => ['@id' => $orgId],
@@ -161,7 +161,7 @@ function nivas_build_schema_graph(array $seo): array
         '@id' => $siteId,
         'url' => $origin . '/',
         'name' => SITE_NAME,
-        'alternateName' => ['Invisiline Safety Nets', 'Invisiline Invisible Grills', 'invisiline.in'],
+        'alternateName' => ['Invisible Grills & Safety Nets India', 'invisiline.in'],
         'publisher' => ['@id' => $orgId],
         'inLanguage' => 'en-IN',
     ];
@@ -349,7 +349,7 @@ function nivas_build_schema_graph(array $seo): array
             '@type' => 'Article',
             '@id' => $canonical . '#article',
             'headline' => $art['headline'],
-            'description' => $art['description'],
+            'description' => $art['description'] ?? ($art['meta_description'] ?? ($seo['description'] ?? '')),
             'author' => [
                 '@type' => 'Organization',
                 'name' => SITE_NAME,
@@ -405,8 +405,8 @@ function nivas_render_seo_head(array $seo): void
     $ogImageType = str_ends_with(strtolower($ogImage), '.png') ? 'image/png' : (str_ends_with(strtolower($ogImage), '.webp') ? 'image/webp' : 'image/jpeg');
     $ogImageWidth = (string) ($seo['og_image_width'] ?? '1280');
     $ogImageHeight = (string) ($seo['og_image_height'] ?? '714');
-    $ogImageAlt = $seo['og_image_alt'] ?? 'Invisiline safety net and invisible grill architectural installation';
-    $keywords = $seo['keywords'] ?? 'Invisiline, safety nets India, pigeon nets India, invisible grills India, safety nets Bengaluru, invisible grills Hyderabad, safety nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala';
+    $ogImageAlt = $seo['og_image_alt'] ?? (SITE_NAME . ' safety net and invisible grill architectural installation');
+    $keywords = $seo['keywords'] ?? 'Invisible Grills & Safety Nets, safety nets India, pigeon nets India, invisible grills India, safety nets Bengaluru, invisible grills Hyderabad, safety nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala';
     $geoRegion = $seo['geo_region'] ?? 'IN';
     $geoPlacename = $seo['geo_placename'] ?? 'Yeshwanthpur, Bengaluru, Karnataka & Pan-India Enquiries';
     $articleMeta = $seo['article'] ?? null;

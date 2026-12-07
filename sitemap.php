@@ -10,11 +10,11 @@ header('Content-Type: application/xml; charset=UTF-8');
 
 $siteMod = '2026-12-07';
 $urls = [
-    ['loc' => nivas_abs_url('/'), 'lastmod' => $siteMod, 'priority' => '1.0', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'), 'image_title' => 'Safety Nets, Pigeon Nets & Invisible Grills Across India — Invisiline'],
+    ['loc' => nivas_abs_url('/'), 'lastmod' => $siteMod, 'priority' => '1.0', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'), 'image_title' => 'Safety Nets, Pigeon Nets & Invisible Grills Across India — ' . SITE_NAME],
     ['loc' => nivas_abs_url('/services'), 'lastmod' => $siteMod, 'priority' => '0.9', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/service-invisible-grills.jpg'), 'image_title' => 'Safety Net & Invisible Grill Services Across India'],
     ['loc' => nivas_abs_url('/about-us'), 'lastmod' => $siteMod, 'priority' => '0.7', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/materials'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'monthly'],
-    ['loc' => nivas_abs_url('/gallery'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'), 'image_title' => 'Invisiline Installation Photo & Video Gallery'],
+    ['loc' => nivas_abs_url('/gallery'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'), 'image_title' => SITE_NAME . ' Installation Photo & Video Gallery'],
     ['loc' => nivas_abs_url('/projects'), 'lastmod' => $siteMod, 'priority' => '0.7', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/service-areas'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/blog'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly'],

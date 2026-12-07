@@ -7,14 +7,14 @@ require_once __DIR__ . '/../includes/quote_widget.php';
 $allServices = nivas_all_services();
 $sidebarServices = nivas_services();
 $blogPosts = nivas_blog_posts();
-$waSvcMsg = 'Hello Invisiline, I would like a free quote for ' . $service['name'] . '.';
+$waSvcMsg = 'Hello ' . SITE_NAME . ', I would like a free quote for ' . $service['name'] . '.';
 ?>
 <section class="page-hero">
   <div class="container">
     <?php nivas_render_breadcrumbs($seo['breadcrumbs'] ?? []); ?>
     <div class="service-hero-grid">
       <div>
-        <span class="eyebrow">Invisiline Service</span>
+        <span class="eyebrow"><?= e(SITE_NAME) ?></span>
         <h1><?= e($service['headline']) ?></h1>
         <p class="hero-lead"><?= e($service['tagline']) ?></p>
         <div class="hero-actions">

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Centralized Categorical Photo & Video Gallery Catalog for Invisiline.
+ * Centralized Categorical Photo & Video Gallery Catalog for Invisible Grills & Safety Nets.
  *
  * HOW TO POST UP TO 10+ PHOTOS OR VIDEOS PER SERVICE:
  * Option 1 (Recommended — Zero Code Edits):
@@ -44,15 +44,15 @@ function nivas_gallery_items(): array
 
     $baseMedia = [
         // [
-        //     'id' => 'video-invisiline-showcase',
+        //     'id' => 'video-brand-showcase',
         //     'media_type' => 'video',
         //     'src' => 'assets/videos/video1.mp4',
         //     'poster' => 'assets/images/hero-invisible-grill.jpg',
         //     'category' => 'invisible-grills',
         //     'category_label' => 'Invisible Grills',
-        //     'alt' => 'Invisiline Invisible Grills video showcase',
-        //     'width' => 8995,
-        //     'height' => 500,
+        //     'alt' => SITE_NAME . ' video showcase',
+        //     'width' => 1280,
+        //     'height' => 720,
         // ],
         [
             'id' => 'photo-invisible-grill-1',
@@ -60,7 +60,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/hero-invisible-grill.jpg',
             'category' => 'invisible-grills',
             'category_label' => 'Invisible Grills',
-            'alt' => 'Invisiline vertical stainless steel balcony invisible grills',
+            'alt' => 'Vertical stainless steel balcony invisible grills — ' . SITE_NAME,
             'width' => 1280,
             'height' => 714,
         ],
@@ -70,7 +70,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-invisible-grills.jpg',
             'category' => 'invisible-grills',
             'category_label' => 'Invisible Grills',
-            'alt' => 'Invisiline SS 316 invisible grill cables in aluminium track',
+            'alt' => 'SS 316 invisible grill cables in aluminium track — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],
@@ -80,7 +80,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-safety-nets.jpg',
             'category' => 'safety-nets',
             'category_label' => 'Safety Nets',
-            'alt' => 'Invisiline balcony and children safety net installation',
+            'alt' => 'Balcony and children safety net installation — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],
@@ -90,7 +90,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-pigeon-nets.jpg',
             'category' => 'pigeon-nets',
             'category_label' => 'Pigeon Nets',
-            'alt' => 'Invisiline UV HDPE balcony pigeon net installation',
+            'alt' => 'UV HDPE balcony pigeon net installation — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],
@@ -100,7 +100,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-bird-nets.jpg',
             'category' => 'ac-duct-protection',
             'category_label' => 'AC & Duct Protection',
-            'alt' => 'Invisiline AC pocket and apartment shaft bird net installation',
+            'alt' => 'AC pocket and apartment shaft bird net installation — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],
@@ -110,7 +110,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-cloth-hangers.jpg',
             'category' => 'cloth-hangers',
             'category_label' => 'Cloth Hangers',
-            'alt' => 'Invisiline ceiling-mounted pulley cloth drying hanger',
+            'alt' => 'Ceiling-mounted pulley cloth drying hanger — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],
@@ -120,7 +120,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-sports-nets.jpg',
             'category' => 'sports-nets',
             'category_label' => 'Sports Nets',
-            'alt' => 'Invisiline box cricket and turf sports net enclosure',
+            'alt' => 'Box cricket and turf sports net enclosure — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],
@@ -130,7 +130,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-bird-nets.jpg',
             'category' => 'bird-nets',
             'category_label' => 'Bird Nets',
-            'alt' => 'Invisiline anti-bird duct and skylight netting',
+            'alt' => 'Anti-bird duct and skylight netting — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],
@@ -140,7 +140,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-bird-spikes.jpg',
             'category' => 'bird-spikes',
             'category_label' => 'Bird Spikes',
-            'alt' => 'Invisiline stainless steel and polycarbonate bird spikes',
+            'alt' => 'Stainless steel and polycarbonate bird spikes — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],
@@ -150,7 +150,7 @@ function nivas_gallery_items(): array
             'src' => 'assets/images/service-shade-nets.jpg',
             'category' => 'shade-nets',
             'category_label' => 'Shade Nets',
-            'alt' => 'Invisiline rooftop terrace and parking HDPE shade net',
+            'alt' => 'Rooftop terrace and parking HDPE shade net — ' . SITE_NAME,
             'width' => 800,
             'height' => 597,
         ],

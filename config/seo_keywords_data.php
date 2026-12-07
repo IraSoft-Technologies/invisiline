@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Reusable Invisiline SEO Keyword Cluster & Bengaluru Locality Registry.
- * Sourced from docs/seo/Nivas_Enterprises_SEO_Keyword_Master.xlsx (982 entries, all rebranded cleanly for Invisiline).
+ * Reusable Invisible Grills & Safety Nets SEO Keyword Cluster & Bengaluru Locality Registry.
+ * Sourced from docs/seo/Nivas_Enterprises_SEO_Keyword_Master.xlsx (982 entries, rebranded cleanly for Invisible Grills & Safety Nets).
  * Note: All keyword search-volume metrics are marked 'Needs validation' pending verified Search Console / Keyword Planner data.
  */
 

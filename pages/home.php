@@ -67,7 +67,7 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
         <li><?= nivas_icon('check', 'icon-xs') ?> Material + Installation</li>
       </ul>
 
-      <div class="hero-metrics hero-anim" style="--hero-delay: 420ms;" aria-label="Invisiline Highlights">
+      <div class="hero-metrics hero-anim" style="--hero-delay: 420ms;" aria-label="<?= e(SITE_NAME) ?> Highlights">
         <div class="metric-chip">
           <strong data-counter="8" data-suffix="+">8+</strong>
           <span>Core Solutions</span>
@@ -147,8 +147,8 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
 
     <div class="brand-banner-showcase" data-reveal="scale">
       <img
-        src="<?= e(nivas_asset('assets/images/invisiline-brand-banner.jpg')) ?>"
-        alt="Invisiline — Safety. Protection. Peace of Mind. Complete Protection Solutions Across India"
+        src="<?= e(nivas_asset('assets/images/brand-banner.jpg')) ?>"
+        alt="<?= e(SITE_NAME) ?> — <?= e(SITE_TAGLINE) ?> <?= e(SITE_MOTTO) ?>"
         width="1024"
         height="348"
         loading="lazy"
@@ -210,7 +210,7 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
       </div>
       <div class="btn-row">
         <a class="btn btn-green" href="<?= e(nivas_url('/materials')) ?>">Compare Materials &amp; Specs</a>
-        <a class="btn btn-outline-green" href="<?= e(nivas_url('/about-us')) ?>">About Invisiline</a>
+        <a class="btn btn-outline-green" href="<?= e(nivas_url('/about-us')) ?>">About Us</a>
       </div>
     </div>
 
@@ -281,7 +281,7 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
     <div class="section-head section-head-light" data-reveal="up">
       <span class="eyebrow">Bengaluru Hub &amp; Regional Enquiries</span>
       <h2>Primary Service in Bengaluru &mdash; Enquiries Across India</h2>
-      <p>Bengaluru is Invisiline&rsquo;s primary operating and installation hub. Hyderabad and Guntur have limited coverage confirmed individually, and other regional pages support enquiry-based feasibility checks and Material Supply Only.</p>
+      <p>Bengaluru is our primary operating and installation hub at <?= e(SITE_NAME) ?>. Hyderabad and Guntur have limited coverage confirmed individually, and other regional pages support enquiry-based feasibility checks and Material Supply Only.</p>
     </div>
 
     <div class="location-pills">
@@ -352,7 +352,7 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
   <div class="container contact-split">
     <div class="contact-side-info" data-reveal="left">
       <span class="eyebrow">Direct Support</span>
-      <h2>Talk to Invisiline</h2>
+      <h2>Talk to <?= e(SITE_NAME) ?></h2>
       <p>Looking for pigeon nets, balcony safety nets, invisible grills or bulk material supply? Speak directly with our team for honest guidance and a tailored quotation.</p>
 
       <div class="info-cards">

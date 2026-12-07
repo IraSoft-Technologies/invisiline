@@ -4,7 +4,7 @@ declare(strict_types=1);
 <section class="page-hero">
   <div class="container">
     <?php nivas_render_breadcrumbs($seo['breadcrumbs'] ?? []); ?>
-    <span class="eyebrow">About Invisiline &bull; <?= e(SITE_TAGLINE) ?></span>
+    <span class="eyebrow">About <?= e(SITE_NAME) ?> &bull; <?= e(SITE_TAGLINE) ?></span>
     <h1><?= e(SITE_MOTTO) ?></h1>
     <p class="hero-lead">Primary operations and local installations in Bengaluru (Yeshwanthpur office), with custom material supply and availability-confirmed project enquiries across India.</p>
   </div>
@@ -14,7 +14,7 @@ declare(strict_types=1);
   <div class="container split-panel">
     <div class="split-copy" data-reveal="left">
       <h2>Who We Are</h2>
-      <p><strong>Invisiline</strong> specializes in residential, commercial and institutional protection installations — covering pigeon nets, children &amp; balcony safety nets, stainless-steel invisible grills, ceiling cloth hangers, sports practice nets, bird exclusion nets, bird spikes and terrace shade nets.</p>
+      <p><strong><?= e(SITE_NAME) ?></strong> specializes in residential, commercial and institutional protection installations — covering pigeon nets, children &amp; balcony safety nets, stainless-steel invisible grills, ceiling cloth hangers, sports practice nets, bird exclusion nets, bird spikes and terrace shade nets.</p>
       <p>Operating primarily from our office in <strong>Yeshwanthpur, Bengaluru</strong>, we serve Bengaluru neighborhoods with scheduled site visits and installation, provide limited coverage in <strong>Hyderabad and Guntur</strong> confirmed individually, and accept enquiry-based requests for Material Supply Only or project installation across other Indian cities subject to location, scheduling, transport feasibility and operational availability.</p>
       <h3>What Sets Our Approach Apart</h3>
       <ul class="check-list">
@@ -28,8 +28,8 @@ declare(strict_types=1);
     <div class="split-card" data-reveal="right">
       <img
         class="rounded-img"
-        src="<?= e(nivas_asset('assets/images/invisiline-brand-banner.jpg')) ?>"
-        alt="Invisiline — Safety. Protection. Peace of Mind. Complete Protection Solutions Across India"
+        src="<?= e(nivas_asset('assets/images/brand-banner.jpg')) ?>"
+        alt="<?= e(SITE_NAME) ?> — <?= e(SITE_TAGLINE) ?> <?= e(SITE_MOTTO) ?>"
         width="1024"
         height="348"
         style="aspect-ratio: auto; object-fit: contain; background: #fff; padding: 0.6rem; border: 1px solid var(--line);"

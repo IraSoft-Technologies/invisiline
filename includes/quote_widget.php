@@ -153,7 +153,7 @@ function nivas_render_quote_widget(array $enquiryResult, string $defaultService 
           <button type="submit" name="nivas_enquiry_submit" value="1" class="btn btn-green">
             <?= e($widgetSubmitLabel) ?>
           </button>
-          <a id="q_whatsapp_btn" class="btn btn-gold" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer" data-base-wa="https://wa.me/<?= e(SITE_WHATSAPP_NUMBER) ?>">
+          <a id="q_whatsapp_btn" class="btn btn-gold" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer" data-base-wa="https://wa.me/<?= e(SITE_WHATSAPP_NUMBER) ?>" data-brand-name="<?= e(SITE_NAME) ?>">
             <?= nivas_icon('whatsapp', 'icon-sm') ?>
             Send Details on WhatsApp
           </a>

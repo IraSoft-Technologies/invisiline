@@ -114,7 +114,7 @@ function nivas_process_enquiry(): array
     $height = is_numeric($old['height_ft']) ? (float) $old['height_ft'] : 0.0;
     $approxSqft = ($width > 0 && $height > 0) ? round($width * $height, 1) : null;
 
-    $refId = 'INV-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
+    $refId = 'IGSN-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
     $lead = [
         'ref_id' => $refId,
         'created_at' => date('c'),
@@ -169,7 +169,7 @@ function nivas_process_enquiry(): array
     }
     @mail(implode(', ', nivas_emails()), $subject, implode("\r\n", $bodyLines), implode("\r\n", $headers));
 
-    $waMsg = "Hello Invisiline (Ref: {$refId}),\n"
+    $waMsg = 'Hello ' . SITE_NAME . " (Ref: {$refId}),\n"
         . "Name: {$old['name']}\n"
         . "Phone: {$old['phone']}\n"
         . "Service: {$old['service']}" . ($old['sub_service'] !== '' ? " - {$old['sub_service']}" : '') . "\n"

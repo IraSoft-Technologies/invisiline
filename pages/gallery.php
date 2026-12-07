@@ -10,7 +10,7 @@ $totalCount = count($items);
 <section class="page-hero page-hero-compact">
   <div class="container">
     <?php nivas_render_breadcrumbs($seo['breadcrumbs'] ?? []); ?>
-    <h1>Invisiline Service Gallery</h1>
+    <h1><?= e(SITE_NAME) ?> Service Gallery</h1>
     <p class="hero-lead">Select a service category to view photos and videos, or reach us directly via Call or WhatsApp.</p>
   </div>
 </section>
@@ -42,7 +42,7 @@ $totalCount = count($items);
       <?php foreach ($sections as $catSlug => $sec): ?>
         <?php
           $catLabel = $sec['label'];
-          $waText = 'Hello Invisiline, I saw your ' . $catLabel . ' photos in the gallery and would like a quote.';
+          $waText = 'Hello ' . SITE_NAME . ', I saw your ' . $catLabel . ' photos in the gallery and would like a quote.';
           $waHref = nivas_whatsapp_link($waText);
           $telHref = nivas_tel_link();
         ?>
@@ -115,11 +115,11 @@ $totalCount = count($items);
                 <div class="gallery-card-bar">
                   <span class="gallery-service-name"><?= e($catLabel) ?></span>
                   <div class="gallery-card-actions">
-                    <a class="gallery-action-btn gallery-action-call" href="<?= e($telHref) ?>" aria-label="Call Invisiline for <?= e($catLabel) ?>">
+                    <a class="gallery-action-btn gallery-action-call" href="<?= e($telHref) ?>" aria-label="Call <?= e(SITE_NAME) ?> for <?= e($catLabel) ?>">
                       <?= nivas_icon('phone', 'icon-xs') ?>
                       <span>Call</span>
                     </a>
-                    <a class="gallery-action-btn gallery-action-wa" href="<?= e($waHref) ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Invisiline for <?= e($catLabel) ?>">
+                    <a class="gallery-action-btn gallery-action-wa" href="<?= e($waHref) ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp <?= e(SITE_NAME) ?> for <?= e($catLabel) ?>">
                       <?= nivas_icon('whatsapp', 'icon-xs') ?>
                       <span>WhatsApp</span>
                     </a>

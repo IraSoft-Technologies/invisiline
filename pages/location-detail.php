@@ -7,8 +7,8 @@ require_once __DIR__ . '/../includes/quote_widget.php';
 $allServices = nivas_all_services();
 $allLocations = nivas_locations();
 $waCityMsg = !empty($location['is_primary_hub']) || ($location['slug'] === 'bengaluru')
-    ? ('Hello Invisiline, I would like to request a site visit and installation quote in ' . $location['name'] . '.')
-    : ('Hello Invisiline, I would like to check service availability for invisible grills / safety nets in ' . $location['name'] . '.');
+    ? ('Hello ' . SITE_NAME . ', I would like to request a site visit and installation quote in ' . $location['name'] . '.')
+    : ('Hello ' . SITE_NAME . ', I would like to check service availability for invisible grills / safety nets in ' . $location['name'] . '.');
 $isPrimaryHub = !empty($location['is_primary_hub']) || ($location['slug'] === 'bengaluru');
 $ctaPrimaryLabel = $location['cta_primary_label'] ?? ($isPrimaryHub ? 'Request a Site Visit' : 'Check Service Availability');
 $ctaSecondaryLabel = $location['cta_secondary_label'] ?? '';
@@ -141,7 +141,7 @@ $eyebrowText = str_contains($location['region'], $location['state'])
 
       <?php if (!empty($location['show_bengaluru_localities'])): ?>
         <h2>Bengaluru Localities &amp; Zones (Subject to Availability)</h2>
-        <p>From our primary Yeshwanthpur operating office, Invisiline coordinates scheduled site visits, Garware net fitting and SS invisible grill installation across these <strong><?= count(nivas_bengaluru_localities_all()) ?> Bengaluru residential and commercial neighborhoods</strong> (subject to actual service and scheduling availability):</p>
+        <p>From our primary Yeshwanthpur operating office, <?= e(SITE_NAME) ?> coordinates scheduled site visits, Garware net fitting and SS invisible grill installation across these <strong><?= count(nivas_bengaluru_localities_all()) ?> Bengaluru residential and commercial neighborhoods</strong> (subject to actual service and scheduling availability):</p>
         <div class="locality-zones">
           <?php foreach (nivas_bengaluru_locality_zones() as $zoneTitle => $zoneAreas): ?>
             <div class="zone-block">
@@ -172,7 +172,7 @@ $eyebrowText = str_contains($location['region'], $location['state'])
       <?php else: ?>
         <h3><?= $isPrimaryHub ? 'Popular Localities &amp; Corridors Covered' : 'Selected Areas Where Enquiries Are Reviewed (Subject to Availability)' ?></h3>
         <?php if (!$isPrimaryHub): ?>
-          <p>Invisiline operates primarily from Yeshwanthpur, Bengaluru and does not maintain a local office or branch in <?= e($location['name']) ?>. Enquiries from areas including those below are reviewed individually — any site visits, measurements or installations are subject to location, scheduling and operational feasibility:</p>
+          <p><?= e(SITE_NAME) ?> operates primarily from Yeshwanthpur, Bengaluru and does not maintain a local office or branch in <?= e($location['name']) ?>. Enquiries from areas including those below are reviewed individually — any site visits, measurements or installations are subject to location, scheduling and operational feasibility:</p>
         <?php endif; ?>
         <div class="area-tags">
           <?php foreach ($location['areas_covered'] as $hood): ?>

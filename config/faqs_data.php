@@ -2,20 +2,20 @@
 declare(strict_types=1);
 
 /**
- * Comprehensive FAQ & Materials reference data for Invisiline.
+ * Comprehensive FAQ & Materials reference data for Invisible Grills & Safety Nets.
  */
 function nivas_faqs(): array
 {
     return [
         [
             'category' => 'Services & Work Models',
-            'q' => 'What types of work does Invisiline undertake?',
+            'q' => 'What types of work does ' . SITE_NAME . ' undertake?',
             'a' => 'We offer all three work modes based on your requirement: (1) Material Supply Only for builders, contractors or DIY customers, (2) Installation-Only labour support when you already have materials, and (3) Complete Turnkey Material + Installation projects.',
         ],
         [
             'category' => 'Services & Work Models',
             'q' => 'Which locations across India do you cover?',
-            'a' => 'Invisiline’s primary operating office and service location is Yeshwanthpur, Bengaluru. Hyderabad and Guntur have limited service coverage confirmed individually, while other regional pages represent enquiry-based coverage where site visits, measurements, installations and outstation Material Supply Only logistics depend on location, scheduling and operational feasibility.',
+            'a' => 'The primary operating office and service location for ' . SITE_NAME . ' is Yeshwanthpur, Bengaluru. Hyderabad and Guntur have limited service coverage confirmed individually, while other regional pages represent enquiry-based coverage where site visits, measurements, installations and outstation Material Supply Only logistics depend on location, scheduling and operational feasibility.',
         ],
         [
             'category' => 'Pigeon & Bird Control',

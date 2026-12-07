@@ -14,7 +14,7 @@ function nivas_whatsapp_link(string $customMessage = ''): string
 {
     $base = 'https://wa.me/' . SITE_WHATSAPP_NUMBER;
     if ($customMessage === '') {
-        $customMessage = 'Hello Invisiline, I would like a free quotation for safety nets / invisible grills.';
+        $customMessage = 'Hello ' . SITE_NAME . ', I would like a free quotation for safety nets / invisible grills.';
     }
     return $base . '?text=' . rawurlencode($customMessage);
 }

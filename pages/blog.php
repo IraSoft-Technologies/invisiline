@@ -9,7 +9,7 @@ $categories = array_values(array_unique(array_map(static fn(array $p): string =>
     <?php nivas_render_breadcrumbs($seo['breadcrumbs'] ?? []); ?>
     <span class="eyebrow">Knowledge Centre &amp; Buyer Guides</span>
     <h1>Safety Net, Pigeon Net &amp; Invisible Grill Guides Across India</h1>
-    <p class="hero-lead">Practical material comparisons, installation guides, maintenance care and quotation cost breakdowns prepared by the Invisiline Technical Team.</p>
+    <p class="hero-lead">Practical material comparisons, installation guides, maintenance care and quotation cost breakdowns prepared by the <?= e(SITE_NAME) ?> Technical Team.</p>
   </div>
 </section>
 

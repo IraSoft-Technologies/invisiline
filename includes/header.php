@@ -42,13 +42,13 @@ $servicesList = nivas_services();
 
 <header class="site-header" id="site-header">
   <div class="container header-inner">
-    <a class="brand" href="<?= e(nivas_url('/')) ?>" aria-label="Invisiline — Safety. Protection. Peace of Mind.">
+    <a class="brand" href="<?= e(nivas_url('/')) ?>" aria-label="<?= e(SITE_NAME) ?> — <?= e(SITE_TAGLINE) ?>">
       <img
         class="brand-logo-img"
-        src="<?= e(nivas_asset('assets/images/invisiline-logo.png')) ?>"
-        alt="Invisiline — Safety. Protection. Peace of Mind."
-        width="640"
-        height="137"
+        src="<?= e(nivas_asset('assets/images/brand-logo.png')) ?>"
+        alt="<?= e(SITE_NAME) ?> — <?= e(SITE_TAGLINE) ?>"
+        width="577"
+        height="160"
       >
     </a>
 

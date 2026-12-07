@@ -161,6 +161,7 @@ function nivas_build_schema_graph(array $seo): array
         '@id' => $siteId,
         'url' => $origin . '/',
         'name' => SITE_NAME,
+        'alternateName' => ['Invisiline Safety Nets', 'Invisiline Invisible Grills', 'invisiline.in'],
         'publisher' => ['@id' => $orgId],
         'inLanguage' => 'en-IN',
     ];
@@ -471,18 +472,19 @@ function nivas_render_seo_head(array $seo): void
 <meta name="twitter:image" content="<?= e($ogImage) ?>">
 <meta name="twitter:image:alt" content="<?= e($ogImageAlt) ?>">
 
-<!-- Icons & Manifest -->
-<link rel="icon" href="<?= e(nivas_url('/favicon.ico')) ?>" sizes="any">
+<!-- Icons & Manifest (stable URLs for Google Search, Bing, Apple & PWA) -->
+<link rel="icon" href="<?= e(nivas_url('/favicon.ico')) ?>" sizes="16x16 32x32 48x48">
 <link rel="shortcut icon" href="<?= e(nivas_url('/favicon.ico')) ?>">
-<link rel="icon" type="image/png" sizes="96x96" href="<?= e(nivas_asset('assets/images/favicon-96x96.png')) ?>">
-<link rel="icon" type="image/png" sizes="48x48" href="<?= e(nivas_asset('assets/images/favicon-48x48.png')) ?>">
-<link rel="icon" type="image/png" sizes="192x192" href="<?= e(nivas_asset('assets/images/icon-192x192.png')) ?>">
-<link rel="apple-touch-icon" sizes="180x180" href="<?= e(nivas_asset('assets/images/apple-touch-icon.png')) ?>">
+<link rel="icon" type="image/png" sizes="48x48" href="<?= e(nivas_url('/assets/images/favicon-48x48.png')) ?>">
+<link rel="icon" type="image/png" sizes="96x96" href="<?= e(nivas_url('/assets/images/favicon-96x96.png')) ?>">
+<link rel="icon" type="image/png" sizes="144x144" href="<?= e(nivas_url('/assets/images/favicon-144x144.png')) ?>">
+<link rel="icon" type="image/png" sizes="192x192" href="<?= e(nivas_url('/assets/images/icon-192x192.png')) ?>">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= e(nivas_url('/assets/images/apple-touch-icon.png')) ?>">
 <link rel="manifest" href="<?= e(nivas_url('/site.webmanifest')) ?>">
 <meta name="apple-mobile-web-app-title" content="<?= e(SITE_NAME) ?>">
 <meta name="application-name" content="<?= e(SITE_NAME) ?>">
 <meta name="msapplication-TileColor" content="<?= e(THEME_COLOR) ?>">
-<meta name="msapplication-TileImage" content="<?= e(nivas_asset('assets/images/mstile-150x150.png')) ?>">
+<meta name="msapplication-TileImage" content="<?= e(nivas_url('/assets/images/mstile-150x150.png')) ?>">
 <meta name="msapplication-config" content="<?= e(nivas_url('/browserconfig.xml')) ?>">
 
 <!-- Typography & Styles -->

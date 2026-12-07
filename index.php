@@ -61,6 +61,18 @@ if ($route === '/robots.txt') {
     require __DIR__ . '/robots.php';
     exit;
 }
+if ($route === '/apple-touch-icon.png' || $route === '/apple-touch-icon-precomposed.png') {
+    $touchIconPath = __DIR__ . '/assets/images/apple-touch-icon.png';
+    if (is_file($touchIconPath)) {
+        header('Content-Type: image/png');
+        header('Cache-Control: public, max-age=2592000');
+        header('Content-Length: ' . (string) filesize($touchIconPath));
+        if ($httpMethod !== 'HEAD') {
+            readfile($touchIconPath);
+        }
+        exit;
+    }
+}
 if ($route === '/site.webmanifest') {
     header('Content-Type: application/manifest+json; charset=UTF-8');
     echo json_encode([
@@ -75,22 +87,40 @@ if ($route === '/site.webmanifest') {
         'theme_color' => THEME_COLOR,
         'icons' => [
             [
-                'src' => nivas_asset('assets/images/favicon-96x96.png'),
+                'src' => nivas_url('/assets/images/favicon-96x96.png'),
                 'sizes' => '96x96',
                 'type' => 'image/png',
                 'purpose' => 'any',
             ],
             [
-                'src' => nivas_asset('assets/images/icon-192x192.png'),
+                'src' => nivas_url('/assets/images/favicon-144x144.png'),
+                'sizes' => '144x144',
+                'type' => 'image/png',
+                'purpose' => 'any',
+            ],
+            [
+                'src' => nivas_url('/assets/images/icon-192x192.png'),
                 'sizes' => '192x192',
                 'type' => 'image/png',
                 'purpose' => 'any',
             ],
             [
-                'src' => nivas_asset('assets/images/icon-512x512.png'),
+                'src' => nivas_url('/assets/images/icon-192x192.png'),
+                'sizes' => '192x192',
+                'type' => 'image/png',
+                'purpose' => 'maskable',
+            ],
+            [
+                'src' => nivas_url('/assets/images/icon-512x512.png'),
                 'sizes' => '512x512',
                 'type' => 'image/png',
                 'purpose' => 'any',
+            ],
+            [
+                'src' => nivas_url('/assets/images/icon-512x512.png'),
+                'sizes' => '512x512',
+                'type' => 'image/png',
+                'purpose' => 'maskable',
             ],
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
@@ -98,7 +128,7 @@ if ($route === '/site.webmanifest') {
 }
 if ($route === '/browserconfig.xml') {
     header('Content-Type: application/xml; charset=UTF-8');
-    $tileSrc = htmlspecialchars(nivas_asset('assets/images/mstile-150x150.png'), ENT_XML1 | ENT_QUOTES, 'UTF-8');
+    $tileSrc = htmlspecialchars(nivas_url('/assets/images/mstile-150x150.png'), ENT_XML1 | ENT_QUOTES, 'UTF-8');
     $tileColor = htmlspecialchars(THEME_COLOR, ENT_XML1 | ENT_QUOTES, 'UTF-8');
     echo "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
     echo "<browserconfig>\n";

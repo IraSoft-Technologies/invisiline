@@ -156,23 +156,6 @@ function nivas_gallery_items(): array
         ],
     ];
 
-    if (isset($allServices['safety-nets']['sub_services'])) {
-        foreach ($allServices['safety-nets']['sub_services'] as $sIdx => $sub) {
-            if (!empty($sub['image'])) {
-                $baseMedia[] = [
-                    'id' => 'sub-safety-' . $sIdx,
-                    'media_type' => 'image',
-                    'src' => $sub['image'],
-                    'category' => 'safety-nets',
-                    'category_label' => 'Safety Nets',
-                    'alt' => $sub['title'] . ' — Invisiline Safety Nets',
-                    'width' => 800,
-                    'height' => 600,
-                ];
-            }
-        }
-    }
-
     // Auto-discover uploaded files from assets/gallery/<service-slug>/
     $uploaded = [];
     $galleryDir = ROOT_DIR . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'gallery';
@@ -200,6 +183,21 @@ function nivas_gallery_items(): array
                 if (!$isVid && !$isImg) {
                     continue;
                 }
+                $imgW = $isVid ? 1280 : 800;
+                $imgH = $isVid ? 720 : 600;
+                if ($isImg) {
+                    $sizeInfo = @getimagesize($fullPath);
+                    if (is_array($sizeInfo) && !empty($sizeInfo[0]) && !empty($sizeInfo[1])) {
+                        $imgW = (int) $sizeInfo[0];
+                        $imgH = (int) $sizeInfo[1];
+                    }
+                }
+                $stem = pathinfo($file, PATHINFO_FILENAME);
+                $readable = ucwords(str_replace(['-', '_'], ' ', $stem));
+                $readable = preg_replace('/\bAc\b/', 'AC', (string) $readable);
+                $altText = $isImg
+                    ? ($readable . ' — ' . SITE_NAME)
+                    : ($label . ' installation media — ' . SITE_NAME);
                 $svcPoster = $allServices[$slug]['image'] ?? 'assets/images/hero-invisible-grill.jpg';
                 $uploaded[] = [
                     'id' => 'upload-' . $slug . '-' . substr(md5($file), 0, 8),
@@ -208,9 +206,9 @@ function nivas_gallery_items(): array
                     'poster' => $isVid ? $svcPoster : '',
                     'category' => $slug,
                     'category_label' => $label,
-                    'alt' => $label . ' installation media — Invisiline',
-                    'width' => $isVid ? 1280 : 800,
-                    'height' => $isVid ? 720 : 600,
+                    'alt' => $altText,
+                    'width' => $imgW,
+                    'height' => $imgH,
                 ];
             }
         }

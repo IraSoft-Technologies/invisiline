@@ -75,6 +75,7 @@ if ($route === '/apple-touch-icon.png' || $route === '/apple-touch-icon-precompo
 }
 if ($route === '/site.webmanifest') {
     header('Content-Type: application/manifest+json; charset=UTF-8');
+    header('Cache-Control: public, max-age=86400, s-maxage=86400');
     echo json_encode([
         'id' => nivas_url('/'),
         'name' => SITE_NAME . ' — ' . SITE_TAGLINE,
@@ -128,6 +129,7 @@ if ($route === '/site.webmanifest') {
 }
 if ($route === '/browserconfig.xml') {
     header('Content-Type: application/xml; charset=UTF-8');
+    header('Cache-Control: public, max-age=86400, s-maxage=86400');
     $tileSrc = htmlspecialchars(nivas_url('/assets/images/mstile-150x150.png'), ENT_XML1 | ENT_QUOTES, 'UTF-8');
     $tileColor = htmlspecialchars(THEME_COLOR, ENT_XML1 | ENT_QUOTES, 'UTF-8');
     echo "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
@@ -142,12 +144,43 @@ if ($route === '/browserconfig.xml') {
     exit;
 }
 
-// Start secure PHP session before any HTML output so CSRF cookies work reliably
-nivas_start_session();
-nivas_csrf_token();
+// Start PHP session only on POST or routes rendering the enquiry form so informational pages remain edge-cacheable
+$hasQuoteForm = (
+    $httpMethod === 'POST'
+    || $route === '/'
+    || $route === '/contact-us'
+    || str_starts_with($route, '/services/')
+    || str_starts_with($route, '/locations/')
+    || str_starts_with($route, '/blog/')
+);
 
-// Handle enquiry POST submissions on any page that routes to contact or inline form
-$enquiryResult = nivas_process_enquiry();
+$enquiryResult = [
+    'submitted' => false,
+    'success' => false,
+    'errors' => [],
+    'ref_id' => '',
+    'whatsapp_summary' => '',
+    'old' => [
+        'name' => '',
+        'phone' => '',
+        'email' => '',
+        'service' => '',
+        'sub_service' => '',
+        'work_mode' => 'Material + Installation',
+        'property_type' => 'Apartment',
+        'city' => '',
+        'width_ft' => '',
+        'height_ft' => '',
+        'details' => '',
+    ],
+];
+if ($hasQuoteForm) {
+    nivas_start_session();
+    nivas_csrf_token();
+    $enquiryResult = nivas_process_enquiry();
+} else {
+    header('Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
+}
 
 $activeNav = '';
 $pageTemplate = __DIR__ . '/pages/404.php';
@@ -158,10 +191,11 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/home.php';
     $homeFaqs = array_slice(nivas_faqs(), 0, 6);
     $seo = [
-        'title' => SITE_NAME . ' | Pigeon Nets, Balcony & Bird Protection Across India',
-        'description' => 'Balcony safety nets, Garware pigeon nets, SS 316/304 invisible grills, bird nets & shade nets across India from ' . SITE_NAME . '. Request a quote.',
+        'title' => SITE_NAME . ' | Pigeon & Balcony Nets India',
+        'description' => 'Balcony safety nets, Garware pigeon nets, SS 316/304 invisible grills & shade nets across India from ' . SITE_NAME . '. Request a free quote.',
         'keywords' => nivas_keywords_for_route('/', 'Invisible Grills & Safety Nets, safety nets India, pigeon nets India, invisible grills India, balcony safety nets, SS 316 invisible grill, bird protection nets, safety net installation India, Bengaluru, Hyderabad, Chennai, Pune, Mumbai, Guntur, Vijayawada'),
         'canonical' => nivas_abs_url('/'),
+        'preload_hero' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
         'faqs' => $homeFaqs,
         'video' => [
             'name' => SITE_NAME . ' — Safety Nets, Pigeon Nets & Invisible Grills Showcase',
@@ -176,8 +210,8 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/about.php';
     $seo = [
         'page_type' => 'AboutPage',
-        'title' => 'About ' . SITE_NAME . ' | Protection Solutions Across India',
-        'description' => 'Learn about ' . SITE_NAME . ' in Yeshwanthpur, Bengaluru — safety nets, invisible grills, Bengaluru installations and Material Supply Only enquiries.',
+        'title' => 'About ' . SITE_NAME . ' | Bengaluru & India',
+        'description' => 'About ' . SITE_NAME . ' in Yeshwanthpur, Bengaluru — Garware safety nets, SS 316/304 invisible grills & material supply across India.',
         'keywords' => 'about Invisible Grills & Safety Nets, safety and protection products India, safety net supplier Bengaluru, Garware netting company India',
         'geo_region' => 'IN-KA',
         'geo_placename' => 'Yeshwanthpur, Bengaluru, Karnataka',
@@ -203,7 +237,7 @@ if ($route === '/') {
     );
     $seo = [
         'page_type' => 'CollectionPage',
-        'title' => 'Safety Net & Protection Services Across India | ' . SITE_NAME,
+        'title' => 'All 8 Protection Services | ' . SITE_NAME,
         'description' => 'Discover balcony safety nets, pigeon nets, invisible grills, bird nets, sports nets, shade nets and more from ' . SITE_NAME . '.',
         'keywords' => 'Invisible Grills & Safety Nets services, balcony safety nets, pigeon nets, invisible grills, ceiling cloth hangers, sports nets, bird nets, bird spikes, shade nets, AC duct protection',
         'item_list' => $serviceItemList,
@@ -240,7 +274,7 @@ if ($route === '/') {
     $activeNav = 'materials';
     $pageTemplate = __DIR__ . '/pages/materials.php';
     $seo = [
-        'title' => 'Safety Net Materials & Specifications | ' . SITE_NAME,
+        'title' => 'Net & SS Grill Materials | ' . SITE_NAME,
         'description' => 'Compare HDPE, nylon and stainless-steel materials, product specifications and suitable applications for protection solutions.',
         'keywords' => 'safety net materials, HDPE vs nylon safety net, Garware HDPE net, SS 316 invisible grill cable, SS 304 grill, polycarbonate bird spikes, Invisible Grills & Safety Nets warranty',
         'canonical' => nivas_abs_url('/materials'),
@@ -254,8 +288,8 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/gallery.php';
     $seo = [
         'page_type' => 'CollectionPage',
-        'title' => 'Service Photos & Installation Videos Gallery | ' . SITE_NAME,
-        'description' => 'Browse photos and installation videos from ' . SITE_NAME . ' covering balcony safety nets, pigeon nets, SS 316/304 invisible grills, AC & duct netting, cloth hangers, sports nets & shade nets.',
+        'title' => 'Photos & Installation Gallery | ' . SITE_NAME,
+        'description' => 'Browse photos and videos of balcony safety nets, Garware pigeon nets, SS 316/304 invisible grills, cloth hangers, sports nets & shade nets.',
         'keywords' => 'Invisible Grills & Safety Nets gallery, safety net photos, invisible grill videos, balcony pigeon net images, cloth hanger installation gallery, sports net photos',
         'canonical' => nivas_abs_url('/gallery'),
         'breadcrumbs' => [
@@ -268,7 +302,7 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/projects.php';
     $seo = [
         'page_type' => 'CollectionPage',
-        'title' => 'Safety Net & Invisible Grill Installation Projects | ' . SITE_NAME,
+        'title' => 'Installation Projects | ' . SITE_NAME,
         'description' => 'Explore the safety net, pigeon net and invisible grill project portfolio and installation solutions from ' . SITE_NAME . '.',
         'keywords' => 'safety net installation projects, Invisible Grills & Safety Nets gallery, invisible grill installation photos, balcony pigeon net solutions, box cricket net setup',
         'canonical' => nivas_abs_url('/projects'),
@@ -289,8 +323,8 @@ if ($route === '/') {
     );
     $seo = [
         'page_type' => 'CollectionPage',
-        'title' => 'Safety Net Installation & Supply Across India | ' . SITE_NAME,
-        'description' => 'Bengaluru is the primary operating hub for ' . SITE_NAME . '. Check limited coverage in Hyderabad & Guntur or enquiry-based availability & Material Supply Only across India.',
+        'title' => 'Service Areas Across India | ' . SITE_NAME,
+        'description' => 'Bengaluru is the primary hub for ' . SITE_NAME . '. Check Hyderabad & Guntur coverage or material supply & project enquiries across India.',
         'keywords' => 'safety nets across India, invisible grills Bengaluru, safety nets Hyderabad, pigeon nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala, Invisible Grills & Safety Nets India',
         'item_list' => $locItemList,
         'canonical' => nivas_abs_url('/service-areas'),
@@ -339,8 +373,8 @@ if ($route === '/') {
     );
     $seo = [
         'page_type' => 'CollectionPage',
-        'title' => 'Safety Net & Invisible Grill Guides, Costs & Blog | ' . SITE_NAME,
-        'description' => 'Read expert guides on pigeon net pricing, SS 304 vs SS 316 invisible grills, balcony child safety nets, AC duct protection, cloth hangers & shade nets across India.',
+        'title' => 'Safety Net & Grill Guides | ' . SITE_NAME,
+        'description' => 'Read expert guides on pigeon net pricing, SS 304 vs SS 316 invisible grills, child safety nets, AC duct protection, cloth hangers & shade nets.',
         'keywords' => 'pigeon net price India, SS 304 vs SS 316 invisible grill, balcony safety net guide, HDPE vs nylon net, Invisible Grills & Safety Nets blog',
         'item_list' => $blogItemList,
         'canonical' => nivas_abs_url('/blog'),
@@ -379,7 +413,7 @@ if ($route === '/') {
     $allFaqs = nivas_faqs();
     $seo = [
         'page_type' => 'FAQPage',
-        'title' => 'Safety Nets, Pigeon Nets & Invisible Grills FAQs | ' . SITE_NAME,
+        'title' => 'Safety Nets & Grills FAQs | ' . SITE_NAME,
         'description' => 'Get answers about safety net materials, installation, pricing, product selection and warranty terms.',
         'keywords' => 'safety net FAQs, Invisible Grills & Safety Nets FAQ, pigeon net vs safety net, invisible grill price factors, Garware net warranty, balcony safety net FAQ',
         'canonical' => nivas_abs_url('/faqs'),
@@ -394,8 +428,8 @@ if ($route === '/') {
     $pageTemplate = __DIR__ . '/pages/contact.php';
     $seo = [
         'page_type' => 'ContactPage',
-        'title' => 'Contact ' . SITE_NAME . ' | Request a Safety Net Quotation',
-        'description' => 'Contact ' . SITE_NAME . ' in Yeshwanthpur, Bengaluru to request a site visit & quote, or check service availability and material supply in Hyderabad, Guntur & India.',
+        'title' => 'Contact & Free Quote | ' . SITE_NAME,
+        'description' => 'Contact ' . SITE_NAME . ' in Yeshwanthpur, Bengaluru for a site visit & quote, or check availability and material supply across India.',
         'keywords' => 'contact Invisible Grills & Safety Nets, request safety net quotation, +91 83747 18353, safety net area calculator, Bengaluru Yeshwanthpur, Hyderabad, Guntur safety nets',
         'geo_region' => 'IN-KA',
         'geo_placename' => 'Yeshwanthpur, Bengaluru, Karnataka & India Enquiries',

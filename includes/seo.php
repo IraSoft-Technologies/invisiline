@@ -95,6 +95,7 @@ function nivas_build_schema_graph(array $seo): array
                 'width' => 577,
                 'height' => 160,
             ],
+            'image' => nivas_abs_url('/assets/images/icon-512x512.png'),
             'slogan' => SITE_TAGLINE,
             'description' => 'Safety nets, pigeon nets, invisible grills, bird protection and shade net solutions — headquartered in Yeshwanthpur, Bengaluru, with material supply and availability-confirmed enquiries across India.',
             'knowsAbout' => $knowsAbout,
@@ -472,25 +473,30 @@ function nivas_render_seo_head(array $seo): void
 <meta name="twitter:image" content="<?= e($ogImage) ?>">
 <meta name="twitter:image:alt" content="<?= e($ogImageAlt) ?>">
 
-<!-- Icons & Manifest (stable URLs for Google Search, Bing, Apple & PWA) -->
-<link rel="icon" href="<?= e(nivas_url('/favicon.ico')) ?>" sizes="16x16 32x32 48x48">
-<link rel="shortcut icon" href="<?= e(nivas_url('/favicon.ico')) ?>">
-<link rel="icon" type="image/png" sizes="48x48" href="<?= e(nivas_url('/assets/images/favicon-48x48.png')) ?>">
-<link rel="icon" type="image/png" sizes="96x96" href="<?= e(nivas_url('/assets/images/favicon-96x96.png')) ?>">
-<link rel="icon" type="image/png" sizes="144x144" href="<?= e(nivas_url('/assets/images/favicon-144x144.png')) ?>">
-<link rel="icon" type="image/png" sizes="192x192" href="<?= e(nivas_url('/assets/images/icon-192x192.png')) ?>">
-<link rel="apple-touch-icon" sizes="180x180" href="<?= e(nivas_url('/assets/images/apple-touch-icon.png')) ?>">
+<!-- Icons & Manifest (Google Search compliant square 48px-multiple icons with stable URLs) -->
+<link rel="icon" type="image/png" sizes="48x48" href="<?= e(nivas_abs_url('/assets/images/favicon-48x48.png')) ?>">
+<link rel="icon" type="image/png" sizes="96x96" href="<?= e(nivas_abs_url('/assets/images/favicon-96x96.png')) ?>">
+<link rel="icon" type="image/png" sizes="144x144" href="<?= e(nivas_abs_url('/assets/images/favicon-144x144.png')) ?>">
+<link rel="icon" type="image/png" sizes="192x192" href="<?= e(nivas_abs_url('/assets/images/icon-192x192.png')) ?>">
+<link rel="icon" href="<?= e(nivas_abs_url('/favicon.ico')) ?>" sizes="48x48">
+<link rel="shortcut icon" href="<?= e(nivas_abs_url('/favicon.ico')) ?>">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= e(nivas_abs_url('/assets/images/apple-touch-icon.png')) ?>">
 <link rel="manifest" href="<?= e(nivas_url('/site.webmanifest')) ?>">
 <meta name="apple-mobile-web-app-title" content="<?= e(SITE_NAME) ?>">
 <meta name="application-name" content="<?= e(SITE_NAME) ?>">
 <meta name="msapplication-TileColor" content="<?= e(THEME_COLOR) ?>">
-<meta name="msapplication-TileImage" content="<?= e(nivas_url('/assets/images/mstile-150x150.png')) ?>">
+<meta name="msapplication-TileImage" content="<?= e(nivas_abs_url('/assets/images/mstile-150x150.png')) ?>">
 <meta name="msapplication-config" content="<?= e(nivas_url('/browserconfig.xml')) ?>">
 
-<!-- Typography & Styles -->
+<!-- Typography & Styles (non-render-blocking font loading + preloaded LCP hero where set) -->
+<?php if (!empty($seo['preload_hero'])): ?>
+<link rel="preload" as="image" href="<?= e($seo['preload_hero']) ?>" fetchpriority="high">
+<?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 <!-- Styles & Motion Progressive Class -->
 <script>document.documentElement.classList.add('js-anim-ready');</script>
 <link rel="stylesheet" href="<?= e(nivas_asset('assets/css/style.css')) ?>">

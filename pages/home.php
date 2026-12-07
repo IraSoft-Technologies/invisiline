@@ -21,7 +21,7 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
       playsinline
       webkit-playsinline
       disablepictureinpicture
-      preload="auto"
+      preload="metadata"
       poster="<?= e(nivas_asset('assets/images/hero-invisible-grill.jpg')) ?>"
       width="1920"
       height="1080"
@@ -91,6 +91,7 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
           width="1280"
           height="714"
           fetchpriority="high"
+          loading="eager"
           decoding="async"
         >
         <figcaption class="hero-caption">

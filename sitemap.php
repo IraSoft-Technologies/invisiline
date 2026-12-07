@@ -5,8 +5,10 @@ require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/config/services_data.php';
 require_once __DIR__ . '/config/locations_data.php';
 require_once __DIR__ . '/config/blog_data.php';
+require_once __DIR__ . '/config/gallery_data.php';
 
 header('Content-Type: application/xml; charset=UTF-8');
+header('Cache-Control: public, max-age=3600, s-maxage=3600');
 
 $siteMod = '2026-12-07';
 $urls = [
@@ -14,7 +16,7 @@ $urls = [
     ['loc' => nivas_abs_url('/services'), 'lastmod' => $siteMod, 'priority' => '0.9', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/service-invisible-grills.jpg'), 'image_title' => 'Safety Net & Invisible Grill Services Across India'],
     ['loc' => nivas_abs_url('/about-us'), 'lastmod' => $siteMod, 'priority' => '0.7', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/materials'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'monthly'],
-    ['loc' => nivas_abs_url('/gallery'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly', 'image' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'), 'image_title' => SITE_NAME . ' Installation Photo & Video Gallery'],
+    ['loc' => nivas_abs_url('/gallery'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly', 'images' => array_values(array_map(static fn(array $g): array => ['loc' => nivas_abs_url('/' . ltrim($g['src'], '/')), 'title' => $g['alt'] ?? $g['category_label']], array_filter(nivas_gallery_items(), static fn(array $g): bool => ($g['media_type'] ?? '') === 'image')))],
     ['loc' => nivas_abs_url('/projects'), 'lastmod' => $siteMod, 'priority' => '0.7', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/service-areas'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'monthly'],
     ['loc' => nivas_abs_url('/blog'), 'lastmod' => $siteMod, 'priority' => '0.8', 'changefreq' => 'weekly'],
@@ -70,7 +72,16 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     <lastmod><?= htmlspecialchars($item['lastmod'], ENT_XML1, 'UTF-8') ?></lastmod>
     <changefreq><?= $item['changefreq'] ?></changefreq>
     <priority><?= $item['priority'] ?></priority>
-<?php if (!empty($item['image'])): ?>
+<?php if (!empty($item['images']) && is_array($item['images'])): ?>
+<?php foreach ($item['images'] as $gImg): ?>
+    <image:image>
+      <image:loc><?= htmlspecialchars($gImg['loc'], ENT_XML1, 'UTF-8') ?></image:loc>
+<?php if (!empty($gImg['title'])): ?>
+      <image:title><?= htmlspecialchars($gImg['title'], ENT_XML1, 'UTF-8') ?></image:title>
+<?php endif; ?>
+    </image:image>
+<?php endforeach; ?>
+<?php elseif (!empty($item['image'])): ?>
     <image:image>
       <image:loc><?= htmlspecialchars($item['image'], ENT_XML1, 'UTF-8') ?></image:loc>
 <?php if (!empty($item['image_title'])): ?>

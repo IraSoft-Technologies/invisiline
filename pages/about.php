@@ -16,6 +16,13 @@ declare(strict_types=1);
       <h2>Who We Are</h2>
       <p><strong><?= e(SITE_NAME) ?></strong> specializes in residential, commercial and institutional protection installations — covering pigeon nets, children &amp; balcony safety nets, stainless-steel invisible grills, ceiling cloth hangers, sports practice nets, bird exclusion nets, bird spikes and terrace shade nets.</p>
       <p>Operating primarily from our office in <strong>Yeshwanthpur, Bengaluru</strong>, we serve Bengaluru neighborhoods with scheduled site visits and installation, provide limited coverage in <strong>Hyderabad and Guntur</strong> confirmed individually, and accept enquiry-based requests for Material Supply Only or project installation across other Indian cities subject to location, scheduling, transport feasibility and operational availability.</p>
+      <h3>Our Products, Grades &amp; Supply Standards</h3>
+      <p>Every installation and material bundle is matched to structural opening width, sunlight intensity, coastal salt exposure, and architectural society guidelines:</p>
+      <ul class="check-list">
+        <li><strong>Garware UV-Stabilized Netting</strong><span>We supply virgin HDPE monofilament pigeon nets, tight-mesh sparrow/bird exclusion nets, high-tenacity knotted nylon balcony and children safety nets, monkey safety nets, and cricket/sports practice enclosures.</span></li>
+        <li><strong>SS 316 &amp; SS 304 Invisible Grills</strong><span>High-tensile multi-strand stainless steel cables tensioned inside powder-coated extruded aluminium tracks — with 2-inch child-safe spacing, horizontal cross-stiffeners on tall spans, and marine-grade SS 316 for coastal cities.</span></li>
+        <li><strong>Utility &amp; Terrace Systems</strong><span>Rust-resistant stainless steel ceiling pulley cloth hangers, polycarbonate/SS pin anti-bird spikes, detachable AC compressor nets, and breathable 50%–90% UV HDPE shade nets.</span></li>
+      </ul>
       <h3>What Sets Our Approach Apart</h3>
       <ul class="check-list">
         <li><strong>Zero Guesswork Grades</strong><span>We explain the real difference between pigeon nets, tighter bird nets and heavy balcony safety nets before quoting.</span></li>

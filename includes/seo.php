@@ -54,6 +54,8 @@ function nivas_build_schema_graph(array $seo): array
         ['@type' => 'City', 'name' => 'Delhi NCR'],
         ['@type' => 'City', 'name' => 'Ahmedabad'],
         ['@type' => 'City', 'name' => 'Kolkata'],
+        ['@type' => 'State', 'name' => 'Odisha'],
+        ['@type' => 'City', 'name' => 'Bhubaneswar'],
     ];
 
     $knowsAbout = [

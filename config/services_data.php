@@ -17,14 +17,14 @@ function nivas_services(): array
             'image' => 'assets/images/service-safety-nets.jpg',
             'image_alt' => 'High-rise residential balcony protected with knotted nylon child safety net and anchored border rope',
             'seo_title' => 'Balcony & Children Safety Nets Installation Across India | Invisiline',
-            'seo_description' => 'Knotted nylon & braided HDPE balcony, children and pet safety nets for residential apartments, staircases and construction shafts. Material supply & installation across India. Request a quote.',
-            'keywords' => 'balcony safety nets, children safety nets, pet safety net, monkey safety net, safety nets Bengaluru, safety nets Hyderabad, safety nets Chennai, safety nets Pune, safety nets Mumbai, Garware safety net',
-            'headline' => 'Balcony, Children & Building Safety Nets',
-            'tagline' => 'Practical perimeter netting solutions designed to add an extra layer of protection for balconies, stairs, ducts and work sites.',
-            'summary' => 'High-rise living demands reliable perimeter caution for families with young children, pets and open utility voids. Invisiline installs and supplies heavy-duty Garware nylon and HDPE safety netting customized to your property structure.',
+            'seo_description' => 'UV HDPE & knotted nylon balcony safety nets, children safety nets, duct area safety nets, monkey nets, coconut tree safety nets & construction site safety nets across India. Get safety net price & quote.',
+            'keywords' => 'safety nets, balcony safety nets, children safety nets, hdpe safety net, invisible safety net, duct area safety nets, monkey safety nets, coconut tree safety nets, construction site safety nets, safety nets price, safety net specification',
+            'headline' => 'Balcony, Children, Coconut Tree & Construction Safety Nets',
+            'tagline' => 'Heavy-duty knotted nylon and UV HDPE safety nets for apartment balconies, ducts, monkey deterrence, coconut trees and construction sites.',
+            'summary' => 'High-rise living and open residential grounds demand reliable protection for families with young children, pets, open utility ducts and tall palms. Invisiline supplies and installs Garware nylon and HDPE safety nets matched to exact structural specifications and site load demands.',
             'overview_paragraphs' => [
-                'Standard balcony railings and wide stairwells in apartments often leave vertical gaps or climbable ledges that worry families with toddlers and pets. Similarly, deep service ducts and multi-storey construction perimeters require containment against dropped objects and accidental slips.',
-                'We match twine thickness, knot strength, border rope diameter and anchor spacing specifically to the intended residential, institutional or construction requirement.'
+                'Standard apartment balcony railings, open staircases and internal duct areas often create gaps that raise concern for families with children and pets. Beyond residential balconies, coastal and green zones need reinforced monkey safety nets and coconut tree catch nets, while builders rely on construction site safety nets to catch falling debris.',
+                'We supply clear safety net specifications across knotted nylon, braided HDPE safety nets and stainless steel invisible safety nets (invisible grills), matching twine gauge, mesh opening size and perimeter rope diameter to every site.'
             ],
             'highlights' => [
                 'High-tenacity knotted nylon and braided HDPE options',
@@ -75,6 +75,12 @@ function nivas_services(): array
                     'image' => 'assets/images/sub-safety-monkey.svg',
                     'image_alt' => 'Illustration of reinforced thick-gauge HDPE monkey safety net anchored on a balcony beside trees',
                 ],
+                [
+                    'title' => 'Coconut Tree Safety Nets',
+                    'desc' => 'High-strength overhead catch netting anchored around coconut palms to stop falling coconuts in residential compounds and resorts.',
+                    'image' => 'assets/images/sub-safety-terrace-parapet.svg',
+                    'image_alt' => 'Overhead catch safety net canopy installed above property zones for coconut fall protection',
+                ],
             ],
             'materials' => [
                 ['name' => 'Garware Twisted Nylon Safety Net', 'spec' => 'High-tenacity knotted nylon in multiple twine thicknesses (e.g. 1.5mm–2.5mm+ options)', 'best_for' => 'Balcony, children & staircase safety applications'],
@@ -91,6 +97,7 @@ function nivas_services(): array
                 ['q' => 'What is the difference between a pigeon net and a balcony safety net?', 'a' => 'Pigeon nets use lighter, thinner twine optimized for low visibility against birds, whereas safety nets use significantly thicker knotted nylon or braided HDPE twine with heavier perimeter ropes and denser anchoring.'],
                 ['q' => 'Are residential balcony safety nets the same as certified industrial fall-arrest equipment?', 'a' => 'No. Standard residential balcony and child safety nets are protective enclosures and should not automatically be treated as certified industrial OSHA/IS fall-arrest systems. If a commercial project requires certified fall-arrest testing, specify that upfront so suitable certified systems can be discussed.'],
                 ['q' => 'Can safety nets also keep pigeons out at the same time?', 'a' => 'Yes, when selected with an appropriate mesh size (typically 35–40 mm or finer depending on bird species), a balcony safety net provides dual child-safety and bird-exclusion functionality.'],
+                ['q' => 'What affects construction site and coconut tree safety net specifications and pricing?', 'a' => 'Construction site catch nets and coconut tree safety nets require heavy braided HDPE twine (typically 2.5mm–3.5mm+), denser border ropes and steel wire or tree-clamp anchoring, so pricing per sq. ft. differs from lightweight residential balcony nets.'],
                 ['q' => 'How is warranty handled on safety nets?', 'a' => 'Warranty coverage varies by the chosen Garware or nylon/HDPE product grade, UV exposure and installation conditions. Exact applicable warranty terms are clearly stated on your quotation.'],
             ],
             'pricing_factors' => [
@@ -178,10 +185,10 @@ function nivas_services(): array
             'image_alt' => 'Close-up of tensioned stainless steel invisible grill cables in dark architectural aluminium track',
             'seo_title' => 'SS 316 & SS 304 Invisible Grills for Balconies | Invisiline',
             'seo_description' => 'Buy & install SS 316 & SS 304 invisible grills for apartment balconies, windows & staircases across India. Slim tensioned stainless cables with aluminium tracks & clear per-sqft quote.',
-            'keywords' => 'invisible grills, invisible grill for balcony, SS 316 invisible grill, SS 304 invisible grill, window invisible grill, invisible grill price per sqft, balcony invisible grill installation India',
+            'keywords' => 'invisible grills, invisible safety net, invisible grill for balcony, SS 316 invisible grill, SS 304 invisible grill, window invisible grill, invisible grill price per sqft, balcony invisible grill installation India',
             'headline' => 'SS 316 & SS 304 Invisible Grills for Balconies & Windows',
-            'tagline' => 'High-tensile stainless-steel cable invisible grills that secure high-rise balconies and windows without blocking skyline views or natural ventilation.',
-            'summary' => 'Traditional iron box grills make modern apartments feel caged and trap dust. Invisible grills use tensioned SS 316 or SS 304 stainless-steel cables locked inside heavy-duty powder-coated aluminium tracks to give unobstructed views with strong balcony and child protection.',
+            'tagline' => 'High-tensile stainless-steel cable invisible grills and invisible safety nets that secure high-rise balconies without blocking views or ventilation.',
+            'summary' => 'Traditional iron box grills make modern balconies feel caged and trap dust. Invisible grills — often searched as invisible safety nets — use tensioned SS 316 or SS 304 stainless-steel cables locked inside heavy-duty powder-coated aluminium tracks for unobstructed views and strong child and balcony protection.',
             'overview_paragraphs' => [
                 'Invisible grills use thin yet high-tensile multi-strand stainless-steel cables (commonly nylon-coated for smooth touch and corrosion resistance) spaced cleanly at 2-inch or 3-inch intervals inside heavy-duty aluminium profiles.',
                 'Ideal for upscale apartments, villas and commercial facades where HOA/society elevation rules restrict bulky MS grills, invisible grills offer open sightlines, easy cleaning and quick emergency release options where required.'

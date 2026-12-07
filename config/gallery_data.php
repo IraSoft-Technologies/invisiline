@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Centralized Categorical Photo & Video Gallery Catalog for Invisible Grills & Safety Nets.
+ * Centralized Categorical Photo & Video Gallery Catalog for Invisiline Invisible Grills & Safety Nets.
  *
  * HOW TO POST UP TO 10+ PHOTOS OR VIDEOS PER SERVICE:
  * Option 1 (Recommended — Zero Code Edits):

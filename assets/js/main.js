@@ -1,5 +1,5 @@
 /**
- * Invisible Grills & Safety Nets — Lightweight Vanilla Interactive & Animation Script
+ * Invisiline Invisible Grills & Safety Nets — Lightweight Vanilla Interactive & Animation Script
  * Handles: Mobile navigation, Smart Quote Area Estimator, WhatsApp Quote Composer,
  * Projects Gallery filtering, Scroll Reveal animations, Hero Counters & Video Control.
  */
@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (waBtn) {
         var baseWa = waBtn.getAttribute('data-base-wa') || 'https://wa.me/918374718353';
-        var brandName = waBtn.getAttribute('data-brand-name') || 'Invisible Grills & Safety Nets';
+        var brandName = waBtn.getAttribute('data-brand-name') || 'Invisiline Invisible Grills & Safety Nets';
         var name = (document.getElementById('q_name') || {}).value || '';
         var phone = (document.getElementById('q_phone') || {}).value || '';
         var svc = (serviceSel || {}).value || 'Safety Nets / Invisible Grills';

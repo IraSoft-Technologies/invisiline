@@ -10,7 +10,7 @@ function nivas_blog_posts(): array
     return [
         'pigeon-net-price-india' => [
             'slug' => 'pigeon-net-price-india',
-            'title' => 'Pigeon Net Price in India | Invisible Grills & Safety Nets',
+            'title' => 'Pigeon Net Price in India: Total Cost Factors | Invisiline',
             'headline' => 'Pigeon Net Price in India: Factors That Determine Cost',
             'meta_description' => 'Understand what affects pigeon net price across India — opening square footage, Garware HDPE vs knotted nylon grade, floor height & AC cutouts.',
             'primary_keyword' => 'pigeon net price in India',
@@ -43,18 +43,18 @@ function nivas_blog_posts(): array
                 [
                     'heading' => '3. AC Access Cutouts, Hardware & Engagement Model',
                     'paragraphs' => [
-                        'Corrosion-resistant stainless hooks, UV-stable border cord, detachable zippers around outdoor split-AC compressors, and exterior ladder or safety harness rigging on high floors all influence total scope. Invisible Grills & Safety Nets offers material supply only, installation-only labour, or full material + installation.',
+                        'Corrosion-resistant stainless hooks, UV-stable border cord, detachable zippers around outdoor split-AC compressors, and exterior ladder or safety harness rigging on high floors all influence total scope. Invisiline Invisible Grills & Safety Nets offers material supply only, installation-only labour, or full material + installation.',
                     ],
                 ],
             ],
             'faqs' => [
                 ['q' => 'Can I measure my balcony roughly before requesting a quote?', 'a' => 'Yes. Share approximate width and height in feet alongside balcony photos in our quote estimator or WhatsApp (+91 83747 18353) for an indicative estimate before exact measurement.'],
-                ['q' => 'Are material-only pigeon net bundles available for outstation orders?', 'a' => 'Yes — Invisible Grills & Safety Nets accepts Material Supply Only enquiries for custom-cut net panels and mounting hardware. Supply feasibility, packing and transport arrangements are confirmed individually based on order scope and destination.'],
+                ['q' => 'Are material-only pigeon net bundles available for outstation orders?', 'a' => 'Yes — Invisiline Invisible Grills & Safety Nets accepts Material Supply Only enquiries for custom-cut net panels and mounting hardware. Supply feasibility, packing and transport arrangements are confirmed individually based on order scope and destination.'],
             ],
         ],
         'ss304-vs-ss316-invisible-grills' => [
             'slug' => 'ss304-vs-ss316-invisible-grills',
-            'title' => 'SS 304 vs SS 316 Grills | Invisible Grills & Safety Nets',
+            'title' => 'SS 304 vs SS 316 Invisible Grills: Which Wins? | Invisiline',
             'headline' => 'SS 304 vs SS 316 Invisible Grills: Which Should You Choose?',
             'meta_description' => 'Compare SS 304 and marine-grade SS 316 stainless steel invisible grill cables for coastal corrosion, inland balconies, maintenance and long-term value.',
             'primary_keyword' => 'SS 304 vs SS 316 invisible grills',
@@ -93,12 +93,12 @@ function nivas_blog_posts(): array
             ],
             'faqs' => [
                 ['q' => 'Can I mix SS 304 and SS 316 in the same home?', 'a' => 'Yes — some inland homeowners use SS 316 for uncovered rain-exposed main balconies and SS 304 for dry utility windows or interior staircase balustrades.'],
-                ['q' => 'How is SS 316 vs SS 304 warranty specified?', 'a' => 'Warranty coverage depends on chosen cable metallurgy and coastal exposure conditions; exact applicable terms appear clearly on your written quotation from Invisible Grills & Safety Nets.'],
+                ['q' => 'How is SS 316 vs SS 304 warranty specified?', 'a' => 'Warranty coverage depends on chosen cable metallurgy and coastal exposure conditions; exact applicable terms appear clearly on your written quotation from Invisiline Invisible Grills & Safety Nets.'],
             ],
         ],
         'balcony-safety-net-guide' => [
             'slug' => 'balcony-safety-net-guide',
-            'title' => 'Best Balcony Safety Nets | Invisible Grills & Safety Nets',
+            'title' => 'Best Balcony Safety Nets for Indian Flats | Invisiline',
             'headline' => 'Best Balcony Safety Nets for Indian Apartments: Buyer & Safety Guide',
             'meta_description' => 'Learn how to choose balcony safety nets for high-rise Indian apartments — knotted nylon vs braided HDPE, mesh spacing, border ropes & safety limits.',
             'primary_keyword' => 'best balcony safety nets',
@@ -142,7 +142,7 @@ function nivas_blog_posts(): array
         ],
         'hdpe-vs-nylon-safety-nets' => [
             'slug' => 'hdpe-vs-nylon-safety-nets',
-            'title' => 'HDPE vs Nylon Safety Nets | Invisible Grills & Safety Nets',
+            'title' => 'HDPE vs Nylon Safety Nets: Key Differences | Invisiline',
             'headline' => 'HDPE vs Nylon Safety Nets: Material Differences & Uses',
             'meta_description' => 'Compare UV-stabilized HDPE nets and twisted knotted nylon safety nets for sunlight durability, visibility, stretch and balcony or sports applications.',
             'primary_keyword' => 'HDPE vs nylon safety net',
@@ -183,7 +183,7 @@ function nivas_blog_posts(): array
         ],
         'child-safety-net-guide' => [
             'slug' => 'child-safety-net-guide',
-            'title' => 'Child Safety Net Guide | Invisible Grills & Safety Nets',
+            'title' => 'How to Choose a Child Safety Net for Balcony | Invisiline',
             'headline' => 'How to Choose a Child Safety Net for Apartment Balconies',
             'meta_description' => 'Practical checklist for parents choosing child safety nets — twine gauge, knot integrity, anchor spacing & transparent safety guidelines.',
             'primary_keyword' => 'how to choose child safety net for balcony',
@@ -222,7 +222,7 @@ function nivas_blog_posts(): array
         ],
         'pet-safety-net-guide' => [
             'slug' => 'pet-safety-net-guide',
-            'title' => 'Cat & Pet Safety Net Guide | Invisible Grills & Safety Nets',
+            'title' => 'Cat & Pet Safety Net for Apartment Balconies | Invisiline',
             'headline' => 'Cat & Pet Safety Nets for Apartment Balconies',
             'meta_description' => 'How to secure balconies safely for cats and small dogs using dense-mesh nylon or braided HDPE pet safety nets without trapping views.',
             'primary_keyword' => 'pet safety net for apartment balcony',
@@ -255,7 +255,7 @@ function nivas_blog_posts(): array
         ],
         'stop-pigeons-entering-balcony' => [
             'slug' => 'stop-pigeons-entering-balcony',
-            'title' => 'Stop Pigeons on Balcony | Invisible Grills & Safety Nets',
+            'title' => 'How to Stop Pigeons Entering Your Balcony | Invisiline',
             'headline' => 'How to Stop Pigeons from Entering & Nesting on Balconies',
             'meta_description' => 'Effective humane ways to keep pigeons off apartment balconies, ledges and AC units — full-perimeter netting vs spikes and duct sealing.',
             'primary_keyword' => 'how to stop pigeons from entering balcony',
@@ -294,7 +294,7 @@ function nivas_blog_posts(): array
         ],
         'best-pigeon-net-for-balcony' => [
             'slug' => 'best-pigeon-net-for-balcony',
-            'title' => 'Best Balcony Pigeon Net | Invisible Grills & Safety Nets',
+            'title' => 'Which Pigeon Net Is Best for Balconies? | Invisiline',
             'headline' => 'Which Pigeon Net Is Best for Apartment Balconies?',
             'meta_description' => 'Compare Garware monofilament HDPE vs twisted nylon pigeon nets for balcony aesthetics, airflow, sun exposure & bird exclusion.',
             'primary_keyword' => 'which pigeon net is best for balcony',
@@ -327,7 +327,7 @@ function nivas_blog_posts(): array
         ],
         'pigeon-net-vs-bird-spikes' => [
             'slug' => 'pigeon-net-vs-bird-spikes',
-            'title' => 'Pigeon Net vs Bird Spikes | Invisible Grills & Safety Nets',
+            'title' => 'Pigeon Net vs Bird Spikes: Which Do You Need? | Invisiline',
             'headline' => 'Pigeon Net vs Bird Spikes: Practical Comparison',
             'meta_description' => 'Compare pigeon netting and polycarbonate/SS bird spikes — where each works best on balconies, parapets, AC tops, sills and facades.',
             'primary_keyword' => 'pigeon net vs bird spikes',
@@ -360,7 +360,7 @@ function nivas_blog_posts(): array
         ],
         'pigeon-net-installation-cost' => [
             'slug' => 'pigeon-net-installation-cost',
-            'title' => 'Pigeon Net Cost in India | Invisible Grills & Safety Nets',
+            'title' => 'Pigeon Net Cost in Bengaluru & India | Invisiline',
             'headline' => 'Pigeon Net Installation Cost in Bengaluru & Indian Apartments',
             'meta_description' => 'Key site factors influencing pigeon net installation charges in Bengaluru, Hyderabad, Chennai, Pune & Mumbai apartments.',
             'primary_keyword' => 'pigeon net installation cost in Bangalore',
@@ -385,12 +385,12 @@ function nivas_blog_posts(): array
                 ],
             ],
             'faqs' => [
-                ['q' => 'Does Invisible Grills & Safety Nets quote per apartment or per square foot?', 'a' => 'Written quotations are based on actual measured square footage plus hardware scope confirmed during site check or photo review.'],
+                ['q' => 'Does Invisiline Invisible Grills & Safety Nets quote per apartment or per square foot?', 'a' => 'Written quotations are based on actual measured square footage plus hardware scope confirmed during site check or photo review.'],
             ],
         ],
         'pigeon-net-lifespan' => [
             'slug' => 'pigeon-net-lifespan',
-            'title' => 'Pigeon Net Lifespan Guide | Invisible Grills & Safety Nets',
+            'title' => 'How Long Do Pigeon Nets Last? Lifespan Guide | Invisiline',
             'headline' => 'How Long Do Pigeon Nets Last in Indian Climates?',
             'meta_description' => 'What affects the service life of balcony pigeon nets in India — UV stabilization, Garware HDPE vs nylon, heat exposure & tension hardware.',
             'primary_keyword' => 'how long do pigeon nets last',
@@ -414,12 +414,12 @@ function nivas_blog_posts(): array
                 ],
             ],
             'faqs' => [
-                ['q' => 'Where are exact net warranty terms documented?', 'a' => 'Every written quote from Invisible Grills & Safety Nets lists the selected material grade and applicable warranty conditions for that specific installation.'],
+                ['q' => 'Where are exact net warranty terms documented?', 'a' => 'Every written quote from Invisiline Invisible Grills & Safety Nets lists the selected material grade and applicable warranty conditions for that specific installation.'],
             ],
         ],
         'clean-pigeon-safety-nets' => [
             'slug' => 'clean-pigeon-safety-nets',
-            'title' => 'How to Clean Safety Nets | Invisible Grills & Safety Nets',
+            'title' => 'How to Clean Pigeon Safety Nets Safely | Invisiline',
             'headline' => 'How to Clean Balcony Pigeon & Safety Nets Without Damage',
             'meta_description' => 'Simple safe cleaning steps for apartment balcony pigeon nets and safety nets using soft brushing, water rinsing and periodic anchor checks.',
             'primary_keyword' => 'how to clean pigeon safety nets',
@@ -448,7 +448,7 @@ function nivas_blog_posts(): array
         ],
         'what-are-invisible-grills' => [
             'slug' => 'what-are-invisible-grills',
-            'title' => 'What Are Invisible Grills? | Invisible Grills & Safety Nets',
+            'title' => 'What Are Invisible Grills? Component Guide | Invisiline',
             'headline' => 'What Are Invisible Grills? Cables, Tracks & Stiffeners Explained',
             'meta_description' => 'Learn how invisible grills work — multi-strand SS 316/304 cables, extruded anodized aluminium channels, spacing options & architectural finish.',
             'primary_keyword' => 'what are invisible grills',
@@ -477,7 +477,7 @@ function nivas_blog_posts(): array
         ],
         'invisible-grill-safety' => [
             'slug' => 'invisible-grill-safety',
-            'title' => 'Are Invisible Grills Safe? | Invisible Grills & Safety Nets',
+            'title' => 'Are Invisible Grills Safe for Balconies? | Invisiline',
             'headline' => 'Are Invisible Grills Safe for High-Rise Balconies & Children?',
             'meta_description' => 'How cable tension, 2-inch spacing, substrate anchoring and stiffeners ensure dependable balcony safety on apartment invisible grills.',
             'primary_keyword' => 'are invisible grills safe for balconies',
@@ -510,7 +510,7 @@ function nivas_blog_posts(): array
         ],
         'invisible-grill-vs-traditional-grill' => [
             'slug' => 'invisible-grill-vs-traditional-grill',
-            'title' => 'Invisible vs Iron Grills | Invisible Grills & Safety Nets',
+            'title' => 'Invisible Grills vs Traditional Iron Grills | Invisiline',
             'headline' => 'Invisible Grills vs Traditional MS Steel Grills',
             'meta_description' => 'Side-by-side comparison of modern SS 316/304 invisible grills vs welded mild-steel balcony grills for airflow, rust, elevation rules & cleaning.',
             'primary_keyword' => 'invisible grill vs traditional grill',
@@ -539,7 +539,7 @@ function nivas_blog_posts(): array
         ],
         'invisible-grill-price-bangalore' => [
             'slug' => 'invisible-grill-price-bangalore',
-            'title' => 'Invisible Grill Cost Sq Ft | Invisible Grills & Safety Nets',
+            'title' => 'Invisible Grill Cost Per Sq. Ft. in Bengaluru | Invisiline',
             'headline' => 'Invisible Grill Price Factors Per Sq. Ft. in Bengaluru & India',
             'meta_description' => 'Understand what changes invisible grill pricing per sq. ft. — SS 304 vs SS 316 cables, 2" vs 3" gap spacing, stiffeners & track colour.',
             'primary_keyword' => 'invisible grill price in Bangalore',
@@ -564,12 +564,12 @@ function nivas_blog_posts(): array
                 ],
             ],
             'faqs' => [
-                ['q' => 'Does Invisible Grills & Safety Nets calculate exact invisible grill sq. ft. on-site in Bengaluru?', 'a' => 'Yes — our Bengaluru team visits from Yeshwanthpur to take accurate parapet-to-ceiling measurements before confirming final quotation figures.'],
+                ['q' => 'Does Invisiline Invisible Grills & Safety Nets calculate exact invisible grill sq. ft. on-site in Bengaluru?', 'a' => 'Yes — our Bengaluru team visits from Yeshwanthpur to take accurate parapet-to-ceiling measurements before confirming final quotation figures.'],
             ],
         ],
         'invisible-grill-maintenance' => [
             'slug' => 'invisible-grill-maintenance',
-            'title' => 'Maintain Invisible Grills | Invisible Grills & Safety Nets',
+            'title' => 'How to Maintain Invisible Grills & Cables | Invisiline',
             'headline' => 'How to Maintain Invisible Grills & Inspect Cable Tension',
             'meta_description' => 'Simple periodic cleaning and care habits that keep SS 316/304 invisible grill cables and aluminium channels looking sharp.',
             'primary_keyword' => 'how to maintain invisible grills',
@@ -598,7 +598,7 @@ function nivas_blog_posts(): array
         ],
         'ac-outdoor-unit-pigeon-protection' => [
             'slug' => 'ac-outdoor-unit-pigeon-protection',
-            'title' => 'Protect AC Units from Birds | Invisible Grills & Safety Nets',
+            'title' => 'How to Protect AC Outdoor Units from Pigeons | Invisiline',
             'headline' => 'How to Protect Split AC Outdoor Units from Pigeons',
             'meta_description' => 'Keep pigeons off AC outdoor compressors without blocking cooling airflow — detachable HDPE pigeon nets, pipe cutouts & ledge spikes explained.',
             'primary_keyword' => 'how to protect AC outdoor unit from pigeons',
@@ -624,12 +624,12 @@ function nivas_blog_posts(): array
                 ],
             ],
             'faqs' => [
-                ['q' => 'Can an AC technician service my unit without cutting the pigeon net?', 'a' => 'Yes — Invisible Grills & Safety Nets fits removable fastener edges or zipper access ports specifically aligned to AC side service panels.'],
+                ['q' => 'Can an AC technician service my unit without cutting the pigeon net?', 'a' => 'Yes — Invisiline Invisible Grills & Safety Nets fits removable fastener edges or zipper access ports specifically aligned to AC side service panels.'],
             ],
         ],
         'duct-pigeon-protection' => [
             'slug' => 'duct-pigeon-protection',
-            'title' => 'Apartment Duct Bird Nets | Invisible Grills & Safety Nets',
+            'title' => 'How to Protect Apartment Ducts from Pigeons | Invisiline',
             'headline' => 'How to Protect Apartment Service & Utility Ducts from Pigeons',
             'meta_description' => 'Seal multi-storey utility shafts, bathroom exhausts and plumbing ducts from pigeons and sparrows with custom UV-stabilized black HDPE bird netting.',
             'primary_keyword' => 'how to protect apartment duct from pigeons',
@@ -660,7 +660,7 @@ function nivas_blog_posts(): array
         ],
         'ceiling-cloth-hanger-guide' => [
             'slug' => 'ceiling-cloth-hanger-guide',
-            'title' => 'Ceiling Cloth Hanger Guide | Invisible Grills & Safety Nets',
+            'title' => 'Ceiling Cloth Hanger Buying & Fitting Guide | Invisiline',
             'headline' => 'Ceiling Pulley & Balcony Cloth Hangers: Complete Buying Guide',
             'meta_description' => 'Choose the right ceiling pulley cloth hanger — 4ft to 8ft rod sizes, SS 304 vs 202 pipes, false ceiling workarounds & wall-mounted racks.',
             'primary_keyword' => 'ceiling cloth hanger installation guide',
@@ -689,7 +689,7 @@ function nivas_blog_posts(): array
         ],
         'terrace-cricket-practice-net' => [
             'slug' => 'terrace-cricket-practice-net',
-            'title' => 'Terrace Cricket Net Guide | Invisible Grills & Safety Nets',
+            'title' => 'Terrace Cricket Practice Net Setup Guide | Invisiline',
             'headline' => 'Terrace & Residential Cricket Practice Net Setup Explained',
             'meta_description' => 'How to plan a terrace or backyard cricket practice net enclosure — space sizing, Garware HDPE mesh, galvanized tension cables & roof safety.',
             'primary_keyword' => 'cricket practice net installation for terrace',
@@ -718,7 +718,7 @@ function nivas_blog_posts(): array
         ],
         'terrace-shade-nets-guide' => [
             'slug' => 'terrace-shade-nets-guide',
-            'title' => 'Terrace Shade Nets Guide | Invisible Grills & Safety Nets',
+            'title' => 'Terrace Shade Nets: 50%, 75% & 90% Guide | Invisiline',
             'headline' => 'Terrace, Garden & Car Parking HDPE Shade Nets Explained',
             'meta_description' => 'How to pick the right UV HDPE shade net density (50%, 75% or 90%) for hot terraces, car parking sheds and rooftop vegetable gardens across India.',
             'primary_keyword' => 'terrace shade nets materials and applications',
@@ -742,7 +742,7 @@ function nivas_blog_posts(): array
                 ],
             ],
             'faqs' => [
-                ['q' => 'Are custom-stitched shade net panels available as Material Supply Only for outstation orders?', 'a' => 'Yes — Invisible Grills & Safety Nets accepts Material Supply Only enquiries for shade net panels with reinforced border webbing and grommet eyelets cut to your shared dimensions. Order feasibility, packing and transport arrangements are confirmed individually.'],
+                ['q' => 'Are custom-stitched shade net panels available as Material Supply Only for outstation orders?', 'a' => 'Yes — Invisiline Invisible Grills & Safety Nets accepts Material Supply Only enquiries for shade net panels with reinforced border webbing and grommet eyelets cut to your shared dimensions. Order feasibility, packing and transport arrangements are confirmed individually.'],
             ],
         ],
     ];

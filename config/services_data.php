@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Complete SEO-optimized catalog for all 8 Invisible Grills & Safety Nets service verticals across India.
+ * Complete SEO-optimized catalog for all 8 Invisiline Invisible Grills & Safety Nets service verticals across India.
  * Note: Technical specifications and warranty options depend on selected material grade
  * (e.g., Garware HDPE/Nylon or SS 316/304) and site conditions, confirmed per quotation.
  */
@@ -16,12 +16,12 @@ function nivas_services(): array
             'icon' => 'shield',
             'image' => 'assets/images/service-safety-nets.jpg',
             'image_alt' => 'High-rise residential balcony protected with knotted nylon child safety net and anchored border rope',
-            'seo_title' => 'Balcony & Child Safety Nets | Invisible Grills & Safety Nets',
+            'seo_title' => 'Balcony & Child Safety Nets India | Invisiline Safety Nets',
             'seo_description' => 'UV HDPE & knotted nylon balcony safety nets, child safety nets, duct nets, monkey nets & construction safety nets across India. Request a quote.',
             'keywords' => 'safety nets, balcony safety nets, children safety nets, hdpe safety net, invisible safety net, duct area safety nets, monkey safety nets, coconut tree safety nets, construction site safety nets, safety nets price, safety net specification',
             'headline' => 'Balcony, Children, Coconut Tree & Construction Safety Nets',
             'tagline' => 'Heavy-duty knotted nylon and UV HDPE safety nets for apartment balconies, ducts, monkey deterrence, coconut trees and construction sites.',
-            'summary' => 'High-rise living and open residential grounds demand reliable protection for families with young children, pets, open utility ducts and tall palms. Invisible Grills & Safety Nets supplies and installs Garware nylon and HDPE safety nets matched to exact structural specifications and site load demands.',
+            'summary' => 'High-rise living and open residential grounds demand reliable protection for families with young children, pets, open utility ducts and tall palms. Invisiline Invisible Grills & Safety Nets supplies and installs Garware nylon and HDPE safety nets matched to exact structural specifications and site load demands.',
             'overview_paragraphs' => [
                 'Standard apartment balcony railings, open staircases and internal duct areas often create gaps that raise concern for families with children and pets. Beyond residential balconies, coastal and green zones need reinforced monkey safety nets and coconut tree catch nets, while builders rely on construction site safety nets to catch falling debris.',
                 'We supply clear safety net specifications across knotted nylon, braided HDPE safety nets and stainless steel invisible safety nets (invisible grills), matching twine gauge, mesh opening size and perimeter rope diameter to every site.'
@@ -121,12 +121,12 @@ function nivas_services(): array
             'icon' => 'pigeon',
             'image' => 'assets/images/service-pigeon-nets.jpg',
             'image_alt' => 'Modern apartment balcony fitted with clean UV-stabilized pigeon protection netting',
-            'seo_title' => 'Pigeon Nets Installation | Invisible Grills & Safety Nets',
+            'seo_title' => 'Pigeon Nets Installation & Supply | Invisiline Safety Nets',
             'seo_description' => 'UV-stabilized Garware HDPE & nylon pigeon net installation for balconies, windows, AC units & ducts. Supply & installation across India. Get a quote.',
             'keywords' => 'pigeon nets, balcony pigeon net installation, pigeon nets near me, pigeon nets Bengaluru, pigeon nets Hyderabad, pigeon nets Chennai, pigeon nets Pune, pigeon nets Mumbai, pigeon nets Kerala, Garware pigeon net',
             'headline' => 'Pigeon Net Installation & Material Supply',
             'tagline' => 'Keep pigeons out of balconies, windows, AC units and utility ducts while preserving sunlight and airflow.',
-            'summary' => 'Pigeons nesting in balconies, AC ledges and ventilation ducts create persistent hygiene, odour and maintenance issues. Invisible Grills & Safety Nets supplies and installs UV-stabilized Garware HDPE and nylon pigeon nets tailored to apartment openings without blocking natural light.',
+            'summary' => 'Pigeons nesting in balconies, AC ledges and ventilation ducts create persistent hygiene, odour and maintenance issues. Invisiline Invisible Grills & Safety Nets supplies and installs UV-stabilized Garware HDPE and nylon pigeon nets tailored to apartment openings without blocking natural light.',
             'overview_paragraphs' => [
                 'Open residential balconies, utility spaces and outdoor AC platforms quickly become sheltered roosting spots for pigeons. Over time, droppings stain tiles, corrode metal AC brackets, clog drain outlets and trigger respiratory discomfort for residents.',
                 'Our pigeon protection netting forms a clean, unobtrusive physical barrier across your opening. Depending on architectural clearance and sun exposure, we offer transparent-look monofilament HDPE or braided knotted netting options anchored neatly with stainless hooks and perimeter rope.'
@@ -159,7 +159,7 @@ function nivas_services(): array
             'faqs' => [
                 ['q' => 'Does a pigeon net block sunlight or breeze on my balcony?', 'a' => 'No. Fine-gauge UV-stabilized pigeon nets are engineered with open mesh spacing that lets natural daylight and breeze pass freely while stopping birds.'],
                 ['q' => 'Can I access my AC outdoor unit after net installation?', 'a' => 'Yes. We can configure detachable fasteners or neat access edges around outdoor AC units so routine AC servicing remains easy.'],
-                ['q' => 'Do you supply pigeon net material without installation?', 'a' => 'Yes. Invisible Grills & Safety Nets offers material-only supply, installation-only labour support, and complete material-plus-installation packages across India.'],
+                ['q' => 'Do you supply pigeon net material without installation?', 'a' => 'Yes. Invisiline Invisible Grills & Safety Nets offers material-only supply, installation-only labour support, and complete material-plus-installation packages across India.'],
                 ['q' => 'How is pigeon net installation priced?', 'a' => 'Pricing depends on total square footage, mesh grade (such as Garware HDPE vs heavier knotted twine), site height and accessibility. Contact us for a tailored quote.'],
             ],
             'pricing_factors' => [
@@ -183,7 +183,7 @@ function nivas_services(): array
             'icon' => 'grill',
             'image' => 'assets/images/service-invisible-grills.jpg',
             'image_alt' => 'Close-up of tensioned stainless steel invisible grill cables in dark architectural aluminium track',
-            'seo_title' => 'SS 316 & 304 Invisible Grills | Invisible Grills & Safety Nets',
+            'seo_title' => 'SS 316 & SS 304 Invisible Grills for Balconies | Invisiline',
             'seo_description' => 'SS 316 & SS 304 invisible grills for balconies, windows & staircases across India. Tensioned stainless cables in aluminium tracks — request a quote.',
             'keywords' => 'invisible grills, invisible safety net, invisible grill for balcony, SS 316 invisible grill, SS 304 invisible grill, window invisible grill, invisible grill price per sqft, balcony invisible grill installation India',
             'headline' => 'SS 316 & SS 304 Invisible Grills for Balconies & Windows',
@@ -244,12 +244,12 @@ function nivas_services(): array
             'icon' => 'hanger',
             'image' => 'assets/images/service-cloth-hangers.jpg',
             'image_alt' => 'Modern apartment utility area with ceiling-mounted stainless steel pulley cloth drying hanger',
-            'seo_title' => 'Ceiling Pulley Cloth Hangers | Invisible Grills & Safety Nets',
+            'seo_title' => 'Ceiling Pulley Cloth Hangers India | Invisiline Safety Nets',
             'seo_description' => 'Rust-resistant stainless steel ceiling pulley cloth hangers, overhead balcony dryers & wall racks for apartments across India. Request a free quote.',
             'keywords' => 'ceiling cloth hangers, balcony cloth hanger, pulley cloth dryer, cloth hangers Bengaluru, cloth hangers Hyderabad, cloth hangers Chennai, cloth hangers Pune, cloth hangers Mumbai, stainless steel cloth drying rack',
             'headline' => 'Space-Saving Ceiling & Balcony Cloth Hangers',
             'tagline' => 'Reclaim balcony floor space with smooth-gliding ceiling pulley drying rods, wall-mounted racks and custom utility hangers.',
-            'summary' => 'Floor drying stands clutter compact apartment balconies and trip walkways. Invisible Grills & Safety Nets supplies and installs rust-resistant ceiling pulley cloth hangers and wall-mounted drying systems that lift laundry neatly up out of the way.',
+            'summary' => 'Floor drying stands clutter compact apartment balconies and trip walkways. Invisiline Invisible Grills & Safety Nets supplies and installs rust-resistant ceiling pulley cloth hangers and wall-mounted drying systems that lift laundry neatly up out of the way.',
             'overview_paragraphs' => [
                 'Our ceiling-mounted pulley systems allow you to lower each stainless-steel drying pipe individually to waist height, hang wet laundry effortlessly, and raise it cleanly toward the ceiling where warm air circulates fastest.',
                 'Available in multiple pipe lengths (4 ft to 8 ft+) and configurations (3-pipe, 6-pipe or custom spans), we install neatly onto concrete ceilings, utility passages or side walls without damaging false ceilings.'
@@ -304,12 +304,12 @@ function nivas_services(): array
             'icon' => 'sports',
             'image' => 'assets/images/service-sports-nets.jpg',
             'image_alt' => 'Outdoor box cricket practice net enclosure with green turf and taut high-density netting',
-            'seo_title' => 'Cricket & Sports Nets India | Invisible Grills & Safety Nets',
+            'seo_title' => 'Cricket & Sports Nets India | Invisiline Safety Nets',
             'seo_description' => 'Garware knotted HDPE & nylon cricket practice nets, box cricket turf enclosures & football boundary nets for academies and rooftops. Request a quote.',
             'keywords' => 'cricket practice nets, box cricket nets, box cricket setup, sports nets Bengaluru, sports nets Hyderabad, sports nets Chennai, sports nets Pune, sports nets Mumbai, Garware cricket net',
             'headline' => 'Cricket Practice, Box Cricket & Sports Netting',
             'tagline' => 'High-impact sports enclosures, practice lanes and perimeter ball-stop netting for academies, schools, turfs and private grounds.',
-            'summary' => 'Whether building a commercial box-cricket turf, school practice lane or residential terrace sports corner, Invisible Grills & Safety Nets supplies and installs UV-stabilized Garware sports netting engineered to absorb repeated high-velocity ball impact.',
+            'summary' => 'Whether building a commercial box-cricket turf, school practice lane or residential terrace sports corner, Invisiline Invisible Grills & Safety Nets supplies and installs UV-stabilized Garware sports netting engineered to absorb repeated high-velocity ball impact.',
             'overview_paragraphs' => [
                 'Sports netting faces constant kinetic shock from leather cricket balls, tennis balls, footballs and outdoor sun exposure. Choosing the wrong mesh size or low-grade twine leads to rapid tearing, sagging roofs and runaway balls.',
                 'We supply both raw net material and complete turnkey pole-and-cable installations with high-tensile wire ropes, turnbuckles and reinforced corner gussets.'
@@ -364,12 +364,12 @@ function nivas_services(): array
             'icon' => 'bird',
             'image' => 'assets/images/service-bird-nets.jpg',
             'image_alt' => 'Apartment ventilation shaft cleanly sealed with black UV-treated HDPE bird exclusion netting',
-            'seo_title' => 'Anti-Bird & Sparrow Nets | Invisible Grills & Safety Nets',
+            'seo_title' => 'Anti-Bird & Sparrow Nets India | Invisiline Safety Nets',
             'seo_description' => 'Humane UV-stabilized HDPE bird nets for sparrows, pigeons & crows across ducts, warehouses, solar panels & balconies. Supply & installation in India.',
             'keywords' => 'bird nets, anti bird net, bird netting service, duct bird net, warehouse bird net, sparrow net, solar panel bird netting, bird net installation AP',
             'headline' => 'All-Species Bird Exclusion Netting',
             'tagline' => 'Tailored mesh apertures to block pigeons, sparrows, crows and mynas across residential ducts, roofs, warehouses and commercial spaces.',
-            'summary' => 'While standard pigeon netting uses ~38–50 mm mesh, smaller birds like sparrows or bats require tighter 19–25 mm apertures. Invisible Grills & Safety Nets selects exact bird-net grades matched to the nuisance species and opening size.',
+            'summary' => 'While standard pigeon netting uses ~38–50 mm mesh, smaller birds like sparrows or bats require tighter 19–25 mm apertures. Invisiline Invisible Grills & Safety Nets selects exact bird-net grades matched to the nuisance species and opening size.',
             'overview_paragraphs' => [
                 'Commercial warehouses, food processing bays, hospital courtyards, apartment pipe shafts and attic eaves often face nesting by diverse bird species beyond pigeons alone.',
                 'Selecting the right mesh aperture, colour (black for minimum visual glare against dark shafts, white/stone for light ceilings) and UV treatment ensures clean, humane exclusion over years of outdoor weather.'
@@ -424,7 +424,7 @@ function nivas_services(): array
             'icon' => 'spike',
             'image' => 'assets/images/service-bird-spikes.jpg',
             'image_alt' => 'Clean stainless steel and polycarbonate bird deterrent spikes neatly installed on building ledge',
-            'seo_title' => 'Anti-Bird Spikes for Balconies | Invisible Grills & Safety Nets',
+            'seo_title' => 'Anti-Bird Spikes for Balconies | Invisiline Safety Nets',
             'seo_description' => 'Humane UV polycarbonate & SS 304 pin anti-bird spikes for ledges, parapets, AC tops & signboards across India. Supply & fitting — request a quote.',
             'keywords' => 'bird spikes, pigeon spikes, polycarbonate bird spikes, stainless steel bird spikes, ledge bird deterrent, AC unit bird spikes, bird spikes India',
             'headline' => 'Polycarbonate & Stainless-Steel Bird Spikes',
@@ -482,12 +482,12 @@ function nivas_services(): array
             'icon' => 'shade',
             'image' => 'assets/images/service-shade-nets.jpg',
             'image_alt' => 'Rooftop terrace canopy fitted with taut UV-resistant green HDPE shade netting on steel framing',
-            'seo_title' => 'HDPE Terrace & Shade Nets | Invisible Grills & Safety Nets',
+            'seo_title' => 'HDPE Terrace & Parking Shade Nets | Invisiline Safety Nets',
             'seo_description' => 'Breathable UV-stabilized 50%–90% HDPE shade nets for terraces, car parking bays, gardens & commercial yards. Material supply & installation enquiries.',
             'keywords' => 'shade nets, terrace shade net, car parking shade net, green shade net India, UV shade net Hyderabad, Chennai shade nets, Bengaluru shade net, garden shade net',
             'headline' => 'UV-Resistant Terrace, Parking & Garden Shade Nets',
             'tagline' => 'Cool down sunlit terraces, protect parked vehicles and shield rooftop gardens with breathable UV-stabilized HDPE shade netting.',
-            'summary' => 'Harsh summer sun across India quickly turns open terraces, car porches and terrace gardens unusable by midday. Invisible Grills & Safety Nets supplies and installs breathable UV-treated HDPE shade nets across custom residential and commercial spans.',
+            'summary' => 'Harsh summer sun across India quickly turns open terraces, car porches and terrace gardens unusable by midday. Invisiline Invisible Grills & Safety Nets supplies and installs breathable UV-treated HDPE shade nets across custom residential and commercial spans.',
             'overview_paragraphs' => [
                 'Unlike solid metal or plastic sheets that trap stagnant heat underneath, woven HDPE shade netting blocks intense solar glare while letting hot air rise and escape upward — creating noticeably cooler shaded zones below.',
                 'Depending on your sunlight goal (terrace seating and car parking vs kitchen gardens that need filtered light), we supply multiple shade percentages (typically 50%, 75%, and 90% options) in green, black or beige finishes.'
@@ -550,12 +550,12 @@ function nivas_specialty_services(): array
             'icon' => 'bird',
             'image' => 'assets/images/service-bird-nets.jpg',
             'image_alt' => 'Apartment utility duct and outdoor AC recess enclosed cleanly with black UV-stabilized anti-bird netting',
-            'seo_title' => 'AC & Duct Pigeon Nets | Invisible Grills & Safety Nets',
+            'seo_title' => 'AC & Duct Pigeon Protection Nets | Invisiline Safety Nets',
             'seo_description' => 'Pigeon & bird protection nets for AC outdoor units, utility ducts and ventilation shafts with easy service access. Request a free quote.',
             'keywords' => 'AC outdoor unit pigeon net, duct area pigeon net, AC compressor bird net, ventilation duct bird net, apartment shaft pigeon protection, AC pigeon net Bangalore',
             'headline' => 'AC Outdoor Unit & Utility Duct Pigeon Protection Nets',
             'tagline' => 'Dedicated bird-exclusion barriers for AC compressor alcoves, open service shafts, plumbing ducts and kitchen ventilation cutouts.',
-            'summary' => 'Split AC outdoor ledges and vertical utility ducts are the number-one pigeon nesting zones in Indian apartment buildings — often causing rusted brackets, foul odours entering bathroom/kitchen vents, and blocked drainage. Invisible Grills & Safety Nets engineers dedicated AC & duct protection netting that excludes birds while keeping unit airflow and technician service access intact.',
+            'summary' => 'Split AC outdoor ledges and vertical utility ducts are the number-one pigeon nesting zones in Indian apartment buildings — often causing rusted brackets, foul odours entering bathroom/kitchen vents, and blocked drainage. Invisiline Invisible Grills & Safety Nets engineers dedicated AC & duct protection netting that excludes birds while keeping unit airflow and technician service access intact.',
             'overview_paragraphs' => [
                 'Unlike flat balcony railings, AC pockets and multi-floor OTS (Open-To-Sky) service ducts combine awkward concrete recesses, piping conduits and periodic plumbing/HVAC maintenance access requirements.',
                 'We install tailored Garware UV-stabilized HDPE and knotted nylon nets fitted cleanly around copper refrigerant lines and utility shafts — using detachable clip corners or zipper access panels so AC servicing remains hassle-free.'

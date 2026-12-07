@@ -16,7 +16,7 @@ $allLocations = nivas_locations();
             class="footer-logo-img"
             src="<?= e(nivas_asset('assets/images/brand-logo.png')) ?>"
             alt="<?= e(SITE_NAME) ?> — <?= e(SITE_TAGLINE) ?>"
-            width="577"
+            width="607"
             height="160"
             loading="lazy"
           >

@@ -87,12 +87,12 @@ function nivas_build_schema_graph(array $seo): array
             '@type' => 'Organization',
             '@id' => $orgId,
             'name' => SITE_NAME,
-            'alternateName' => ['Invisible Grills & Safety Nets India', 'Invisible Grills and Safety Nets', 'invisiline.in'],
+            'alternateName' => ['Invisiline', 'Invisiline Safety Nets', 'Invisiline Invisible Grills', 'invisiline.in'],
             'url' => $origin . '/',
             'logo' => [
                 '@type' => 'ImageObject',
                 'url' => $logoUrl,
-                'width' => 577,
+                'width' => 607,
                 'height' => 160,
             ],
             'image' => nivas_abs_url('/assets/images/icon-512x512.png'),
@@ -162,7 +162,7 @@ function nivas_build_schema_graph(array $seo): array
         '@id' => $siteId,
         'url' => $origin . '/',
         'name' => SITE_NAME,
-        'alternateName' => ['Invisible Grills & Safety Nets India', 'invisiline.in'],
+        'alternateName' => ['Invisiline', 'Invisible Grills & Safety Nets', 'invisiline.in'],
         'publisher' => ['@id' => $orgId],
         'inLanguage' => 'en-IN',
     ];
@@ -407,7 +407,7 @@ function nivas_render_seo_head(array $seo): void
     $ogImageWidth = (string) ($seo['og_image_width'] ?? '1280');
     $ogImageHeight = (string) ($seo['og_image_height'] ?? '714');
     $ogImageAlt = $seo['og_image_alt'] ?? (SITE_NAME . ' safety net and invisible grill architectural installation');
-    $keywords = $seo['keywords'] ?? 'Invisible Grills & Safety Nets, safety nets India, pigeon nets India, invisible grills India, safety nets Bengaluru, invisible grills Hyderabad, safety nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala';
+    $keywords = $seo['keywords'] ?? 'Invisiline Invisible Grills & Safety Nets, safety nets India, pigeon nets India, invisible grills India, safety nets Bengaluru, invisible grills Hyderabad, safety nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala';
     $geoRegion = $seo['geo_region'] ?? 'IN';
     $geoPlacename = $seo['geo_placename'] ?? 'Yeshwanthpur, Bengaluru, Karnataka & Pan-India Enquiries';
     $articleMeta = $seo['article'] ?? null;

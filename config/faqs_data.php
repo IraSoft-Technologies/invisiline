@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Comprehensive FAQ & Materials reference data for Invisible Grills & Safety Nets.
+ * Comprehensive FAQ & Materials reference data for Invisiline Invisible Grills & Safety Nets.
  */
 function nivas_faqs(): array
 {

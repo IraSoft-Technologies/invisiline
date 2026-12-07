@@ -2,12 +2,12 @@
 declare(strict_types=1);
 
 /**
- * Core configuration for Invisible Grills & Safety Nets standalone PHP website.
+ * Core configuration for Invisiline Invisible Grills & Safety Nets standalone PHP website.
  * Update PRODUCTION_URL when deploying to your live domain.
  */
 
-define('SITE_NAME', 'Invisible Grills & Safety Nets');
-define('SITE_SHORT_NAME', 'Invisible Grills & Safety Nets');
+define('SITE_NAME', 'Invisiline Invisible Grills & Safety Nets');
+define('SITE_SHORT_NAME', 'Invisiline');
 define('SITE_TAGLINE', 'Safety. Protection. Peace of Mind.');
 define('SITE_MOTTO', 'Complete Protection Solutions Across India');
 define('SITE_PHONE_RAW', '8374718353');

@@ -25,7 +25,7 @@ $servicesList = nivas_services();
         <span><strong>Primary Hub: Bengaluru (Yeshwanthpur)</strong> &bull; Material Supply &amp; Project Enquiries Across India</span>
       </span>
       <span class="utility-sep" aria-hidden="true">|</span>
-      <span class="utility-item">Material Supply &bull; Installation &bull; Complete Turnkey</span>
+      <span class="utility-item">Material Supply &bull; Inspection &bull; Installation &bull; Complete Turnkey</span>
     </div>
     <div class="utility-right">
       <a class="utility-link" href="<?= e(nivas_tel_link()) ?>">

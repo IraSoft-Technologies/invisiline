@@ -38,6 +38,15 @@ foreach ($allServicesForMap as $svc) {
     ];
 }
 
+$urls[] = [
+    'loc' => nivas_abs_url('/services/safety-nets/ahmedabad'),
+    'lastmod' => date('Y-m-d'),
+    'priority' => '0.8',
+    'changefreq' => 'monthly',
+    'image' => nivas_abs_url('/assets/images/service-safety-nets.jpg'),
+    'image_title' => 'Balcony Safety Nets in Ahmedabad',
+];
+
 foreach (nivas_locations() as $loc) {
     $firstPrioritySlug = $loc['priority_services'][0] ?? '';
     $locImagePath = $loc['og_image'] ?? ($allServicesForMap[$firstPrioritySlug]['image'] ?? 'assets/images/hero-invisible-grill.jpg');

@@ -112,77 +112,132 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 5. Accessible Mobile & Tablet Navigation Drawer
-  var toggle = document.querySelector('.menu-toggle');
-  var nav = document.getElementById('primary-nav');
-  var dropdownWrap = nav ? nav.querySelector('.nav-dropdown') : null;
-  var submenuToggle = nav ? nav.querySelector('.nav-submenu-toggle') : null;
-  var siteHeader = document.getElementById('site-header');
+  
+// 5. Accessible Mobile & Tablet Navigation Drawer
+var toggle = document.querySelector('.menu-toggle');
+var nav = document.getElementById('primary-nav');
+var siteHeader = document.getElementById('site-header');
 
-  function setMenuOpen(open) {
+var dropdowns = nav
+    ? Array.from(nav.querySelectorAll('.nav-dropdown'))
+    : [];
+
+function closeAllDropdowns() {
+    dropdowns.forEach(function(dropdown) {
+        dropdown.classList.remove('is-open');
+
+        var button = dropdown.querySelector('.nav-submenu-toggle');
+
+        if (button) {
+            button.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
+
+function setMenuOpen(open) {
     if (!toggle || !nav) return;
+
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+
     document.body.classList.toggle('nav-drawer-open', open);
-    if (!open && dropdownWrap && submenuToggle && window.innerWidth <= 1024) {
-      dropdownWrap.classList.remove('is-open');
-      submenuToggle.setAttribute('aria-expanded', 'false');
+
+    if (!open) {
+        closeAllDropdowns();
     }
-  }
+}
 
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      setMenuOpen(!nav.classList.contains('is-open'));
+if (toggle && nav) {
+
+    // Main hamburger menu
+    toggle.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('is-open');
+        setMenuOpen(!isOpen);
     });
 
-    if (submenuToggle && dropdownWrap) {
-      submenuToggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var subOpen = dropdownWrap.classList.toggle('is-open');
-        submenuToggle.setAttribute('aria-expanded', subOpen ? 'true' : 'false');
-      });
-    }
+    // All dropdown menus
+    dropdowns.forEach(function(dropdown) {
 
-    nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (window.innerWidth <= 1024) {
-          setMenuOpen(false);
+        var submenuToggle = dropdown.querySelector('.nav-submenu-toggle');
+
+        if (!submenuToggle) return;
+
+        submenuToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var shouldOpen = !dropdown.classList.contains('is-open');
+
+            // Close other dropdowns first
+            closeAllDropdowns();
+
+            // Open selected dropdown
+            if (shouldOpen) {
+                dropdown.classList.add('is-open');
+                submenuToggle.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    // Close mobile menu after selecting a link
+    nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 1024) {
+                setMenuOpen(false);
+            }
+        });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+
+        if (
+            nav.classList.contains('is-open') &&
+            siteHeader &&
+            !siteHeader.contains(e.target)
+        ) {
+            setMenuOpen(false);
         }
-      });
-    });
 
-    document.addEventListener('click', function (e) {
-      if (nav.classList.contains('is-open') && siteHeader && !siteHeader.contains(e.target)) {
-        setMenuOpen(false);
-      }
-      if (window.innerWidth > 1024 && dropdownWrap && dropdownWrap.classList.contains('is-open') && !dropdownWrap.contains(e.target)) {
-        dropdownWrap.classList.remove('is-open');
-        if (submenuToggle) submenuToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
+        if (window.innerWidth > 1024) {
+            dropdowns.forEach(function(dropdown) {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove('is-open');
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        if (nav.classList.contains('is-open')) {
-          setMenuOpen(false);
-          toggle.focus();
-        } else if (dropdownWrap && dropdownWrap.classList.contains('is-open')) {
-          dropdownWrap.classList.remove('is-open');
-          if (submenuToggle) {
-            submenuToggle.setAttribute('aria-expanded', 'false');
-            submenuToggle.focus();
-          }
+                    var button = dropdown.querySelector('.nav-submenu-toggle');
+
+                    if (button) {
+                        button.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
         }
-      }
     });
 
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 1024 && nav.classList.contains('is-open')) {
-        setMenuOpen(false);
-      }
+    // Escape key support
+    document.addEventListener('keydown', function(e) {
+
+        if (e.key === 'Escape') {
+
+            if (nav.classList.contains('is-open')) {
+                setMenuOpen(false);
+                toggle.focus();
+            } else {
+                closeAllDropdowns();
+            }
+        }
     });
-  }
+
+    // Resize handling
+    window.addEventListener('resize', function() {
+
+        if (window.innerWidth > 1024 && nav.classList.contains('is-open')) {
+            setMenuOpen(false);
+        }
+
+    });
+}
+
 
   // 6. Smart Quote & Area Estimator + Dynamic Sub-services + WhatsApp Composer
   var quoteCard = document.getElementById('quote-estimator');

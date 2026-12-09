@@ -7,7 +7,13 @@ declare(strict_types=1);
  */
 $seo = $seo ?? [];
 $activeNav = $activeNav ?? '';
-$servicesList = nivas_services();
+$navLocations = nivas_locations();
+unset($navLocations['pan-india']);
+
+$navCityNames = [
+    'bengaluru' => 'Bangalore',
+    'hyderabad' => 'Hyderabad',
+];
 ?>
 <!DOCTYPE html>
 <html lang="en-IN">
@@ -52,58 +58,236 @@ $servicesList = nivas_services();
       >
     </a>
 
-    <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
-      <a href="<?= e(nivas_url('/')) ?>"<?= $activeNav === 'home' ? ' aria-current="page" class="is-active"' : '' ?>>Home</a>
-      <a href="<?= e(nivas_url('/about-us')) ?>"<?= $activeNav === 'about' ? ' aria-current="page" class="is-active"' : '' ?>>About Us</a>
+    
+<?php
+// City list: exclude Pan India from city dropdowns
+$navLocations = nivas_locations();
+unset($navLocations['pan-india']);
 
-      <div class="nav-dropdown">
+$navCityNames = [
+    'bengaluru' => 'Bangalore',
+    'hyderabad' => 'Hyderabad',
+];
+
+// Service dropdown configuration
+$serviceNavItems = [
+    [
+        'title' => 'Balcony Nets',
+        'slug' => 'safety-nets',
+        'id' => 'balcony',
+        'label' => 'Balcony Safety Nets',
+    ],
+    [
+        'title' => 'Invisible Grills',
+        'slug' => 'invisible-grills',
+        'id' => 'grills',
+        'label' => 'Invisible Grills',
+    ],
+    [
+        'title' => 'Duct Nets',
+        'slug' => 'ac-duct-protection',
+        'id' => 'duct',
+        'label' => 'Duct Protection Nets',
+    ],
+    [
+        'title' => 'Sports Nets',
+        'slug' => 'sports-nets',
+        'id' => 'sports',
+        'label' => 'Sports Nets',
+    ],
+];
+?>
+
+<nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
+
+    <!-- HOME -->
+    <div class="nav-dropdown">
         <div class="nav-dropdown-head">
-          <a href="<?= e(nivas_url('/services')) ?>" class="nav-dropdown-trigger<?= $activeNav === 'services' ? ' is-active' : '' ?>"<?= $activeNav === 'services' ? ' aria-current="page"' : '' ?>>
-            Services
-          </a>
-          <button
-            type="button"
-            class="nav-submenu-toggle"
-            aria-label="Toggle services submenu"
-            aria-expanded="false"
-            aria-controls="services-dropdown-menu"
-          >
-            <svg class="chevron-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-        </div>
-        <div class="dropdown-menu" id="services-dropdown-menu" role="menu">
-          <?php foreach ($servicesList as $svc): ?>
-            <a role="menuitem" href="<?= e(nivas_url('/services/' . $svc['slug'])) ?>">
-              <span class="dropdown-icon"><?= nivas_icon($svc['icon'], 'icon-sm') ?></span>
-              <span>
-                <strong><?= e($svc['name']) ?></strong>
-                <small><?= e($svc['short_name'] === 'Invisible Grills' ? 'SS 316 & 304 Cables' : 'Supply & Installation') ?></small>
-              </span>
+            <a href="<?= e(nivas_url('/')) ?>"
+               class="nav-dropdown-trigger<?= $activeNav === 'home' ? ' is-active' : '' ?>">
+                Home
             </a>
-          <?php endforeach; ?>
-          <a role="menuitem" href="<?= e(nivas_url('/services/ac-duct-protection')) ?>">
-            <span class="dropdown-icon"><?= nivas_icon('bird', 'icon-sm') ?></span>
-            <span>
-              <strong>AC &amp; Duct Protection</strong>
-              <small>Compressor &amp; Shaft Nets</small>
-            </span>
-          </a>
-          <a role="menuitem" class="dropdown-all" href="<?= e(nivas_url('/services')) ?>">View All 8 Solutions &rarr;</a>
+
+            <button type="button"
+                    class="nav-submenu-toggle"
+                    aria-label="Toggle Home submenu"
+                    aria-expanded="false"
+                    aria-controls="home-dropdown-menu">
+                <svg class="chevron-icon" viewBox="0 0 24 24"
+                     width="16" height="16" fill="none"
+                     stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </button>
         </div>
-      </div>
 
-      <a href="<?= e(nivas_url('/gallery')) ?>"<?= $activeNav === 'gallery' ? ' aria-current="page" class="is-active"' : '' ?>>Gallery</a>
-      <a href="<?= e(nivas_url('/projects')) ?>"<?= $activeNav === 'projects' ? ' aria-current="page" class="is-active"' : '' ?>>Projects</a>
-      <a href="<?= e(nivas_url('/service-areas')) ?>"<?= $activeNav === 'areas' ? ' aria-current="page" class="is-active"' : '' ?>>Locations</a>
-      <a href="<?= e(nivas_url('/blog')) ?>"<?= $activeNav === 'blog' ? ' aria-current="page" class="is-active"' : '' ?>>Guides</a>
-      <a href="<?= e(nivas_url('/contact-us')) ?>"<?= $activeNav === 'contact' ? ' aria-current="page" class="is-active"' : '' ?>>Contact</a>
+        <div class="dropdown-menu" id="home-dropdown-menu" role="menu">
+            <a role="menuitem" href="<?= e(nivas_url('/about-us')) ?>">
+                <span>
+                    <strong>About Us</strong>
+                    <small>Know our company</small>
+                </span>
+            </a>
 
-      <div class="mobile-nav-ctas">
-        <a class="btn btn-gold" href="<?= e(nivas_url('/contact-us#quote-estimator')) ?>">Get a Free Quote</a>
-        <a class="btn btn-outline-green" href="<?= e(nivas_tel_link()) ?>"><?= nivas_icon('phone', 'icon-sm') ?> Call Now</a>
-        <a class="btn btn-whatsapp" href="<?= e(nivas_whatsapp_link()) ?>" target="_blank" rel="noopener noreferrer"><?= nivas_icon('whatsapp', 'icon-sm') ?> WhatsApp Us</a>
-      </div>
-    </nav>
+            <a role="menuitem" href="<?= e(nivas_url('/gallery')) ?>">
+                <span>
+                    <strong>Gallery</strong>
+                    <small>Explore our work</small>
+                </span>
+            </a>
+
+            <a role="menuitem" href="<?= e(nivas_url('/projects')) ?>">
+                <span>
+                    <strong>Our Projects</strong>
+                    <small>Completed installations</small>
+                </span>
+            </a>
+
+            <a role="menuitem" href="<?= e(nivas_url('/service-areas')) ?>">
+                <span>
+                    <strong>Our Locations</strong>
+                    <small>Explore service areas</small>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <!-- SERVICE DROPDOWNS -->
+    <?php foreach ($serviceNavItems as $service): ?>
+
+        <?php
+            $menuId = $service['id'] . '-dropdown-menu';
+            $serviceUrl = '/services/' . $service['slug'];
+        ?>
+
+        <div class="nav-dropdown">
+
+            <div class="nav-dropdown-head">
+
+                <a href="<?= e(nivas_url($serviceUrl)) ?>"
+                   class="nav-dropdown-trigger">
+                    <?= e($service['title']) ?>
+                </a>
+
+                <button type="button"
+                        class="nav-submenu-toggle"
+                        aria-label="Toggle <?= e($service['title']) ?> submenu"
+                        aria-expanded="false"
+                        aria-controls="<?= e($menuId) ?>">
+
+                    <svg class="chevron-icon"
+                         viewBox="0 0 24 24"
+                         width="16" height="16"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2.2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <div class="dropdown-menu"
+                 id="<?= e($menuId) ?>"
+                 role="menu">
+
+                <div class="dropdown-heading">
+                    <strong><?= e($service['label']) ?></strong>
+                    <small>Choose your city</small>
+                </div>
+
+                <?php foreach ($navLocations as $slug => $loc): ?>
+
+                    <?php
+                        $cityName = $navCityNames[$slug] ?? $loc['name'];
+                        $cityUrl = $serviceUrl . '/' . $slug;
+                    ?>
+
+                    <a role="menuitem"
+                       href="<?= e(nivas_url($cityUrl)) ?>">
+
+                        <span>
+                            <strong>
+                                <?= e($service['label']) ?> in <?= e($cityName) ?>
+                            </strong>
+
+                            <small>
+                                <?= e($loc['state'] ?? '') ?>
+                            </small>
+                        </span>
+
+                        <svg class="dropdown-link-arrow"
+                             viewBox="0 0 24 24"
+                             width="15" height="15"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+
+                    </a>
+
+                <?php endforeach; ?>
+
+                <a role="menuitem"
+                   class="dropdown-all"
+                   href="<?= e(nivas_url($serviceUrl)) ?>">
+                    View All <?= e($service['title']) ?>
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+        </div>
+
+    <?php endforeach; ?>
+
+    <!-- GUIDES -->
+    <a href="<?= e(nivas_url('/blog')) ?>"
+       <?= $activeNav === 'blog' ? 'aria-current="page" class="is-active"' : '' ?>>
+        Guides
+    </a>
+
+    <!-- CONTACT -->
+    <a href="<?= e(nivas_url('/contact-us')) ?>"
+       <?= $activeNav === 'contact' ? 'aria-current="page" class="is-active"' : '' ?>>
+        Contact
+    </a>
+
+    <!-- MOBILE CTA -->
+    <div class="mobile-nav-ctas">
+
+        <a class="btn btn-gold"
+           href="<?= e(nivas_url('/contact-us#quote-estimator')) ?>">
+            Get a Free Quote
+        </a>
+
+        <a class="btn btn-outline-green"
+           href="<?= e(nivas_tel_link()) ?>">
+            <?= nivas_icon('phone', 'icon-sm') ?>
+            Call Now
+        </a>
+
+        <a class="btn btn-whatsapp"
+           href="<?= e(nivas_whatsapp_link()) ?>"
+           target="_blank"
+           rel="noopener noreferrer">
+            <?= nivas_icon('whatsapp', 'icon-sm') ?>
+            WhatsApp Us
+        </a>
+
+    </div>
+
+</nav>
+
 
     <div class="header-controls">
       <div class="header-actions">

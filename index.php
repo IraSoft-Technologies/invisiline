@@ -247,6 +247,47 @@ if ($route === '/') {
             ['label' => 'Services', 'path' => '/services'],
         ],
     ];
+
+
+} elseif ($route === '/services/safety-nets/ahmedabad') {
+
+    $service = nivas_get_service('safety-nets');
+    $location = nivas_get_location('ahmedabad');
+
+    $activeNav = 'services';
+    $pageTemplate = __DIR__ . '/pages/balcony-safety-nets-in-ahmedabad.php';
+
+    $seo = [
+        'page_type' => 'WebPage',
+
+        'title' => 'Balcony Safety Nets in Ahmedabad | ' . SITE_NAME,
+
+        'description' => 'Enquire about balcony safety nets in Ahmedabad. Explore UV-stabilized HDPE and nylon safety net options for apartments, children, windows and terraces. Check availability and request a quote.',
+
+        'keywords' => 'balcony safety nets Ahmedabad, balcony safety net supplier Ahmedabad, children safety nets Ahmedabad, apartment balcony nets Ahmedabad, HDPE safety nets Ahmedabad, nylon safety nets Ahmedabad, terrace safety nets Ahmedabad, Bopal safety nets, SG Highway safety nets, Prahlad Nagar safety nets, Satellite safety nets, Bodakdev safety nets',
+
+        'canonical' => nivas_abs_url('/services/safety-nets/ahmedabad'),
+
+        'og_image' => nivas_abs_url('/assets/images/service-safety-nets.jpg'),
+        'og_image_width' => 800,
+        'og_image_height' => 597,
+        'og_image_alt' => 'Balcony safety nets for residential apartments',
+
+        'geo_region' => 'IN-GJ',
+        'geo_placename' => 'Ahmedabad, Gujarat',
+
+        'service' => $service,
+        'location' => $location,
+
+        'breadcrumbs' => [
+            ['label' => 'Home', 'path' => '/'],
+            ['label' => 'Services', 'path' => '/services'],
+            ['label' => 'Safety Nets', 'path' => '/services/safety-nets'],
+            ['label' => 'Ahmedabad', 'path' => '/services/safety-nets/ahmedabad'],
+        ],
+    ];
+
+
 } elseif (preg_match('#^/services/([a-z0-9-]+)$#', $route, $m)) {
     $service = nivas_get_service($m[1]);
     if ($service !== null) {

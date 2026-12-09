@@ -9,14 +9,6 @@
   },
   "routes": [
     {
-      "src": "^/(\\.git|config|docs|includes|pages|storage)(/.*)?$",
-      "status": 403
-    },
-    {
-      "src": "^/(Caddyfile|Dockerfile|README\\.md|router\\.php|vercel\\.json|sitemap\\.php|robots\\.php|api/php\\.ini|\\.htaccess|\\.gitignore|\\.dockerignore|\\.vercelignore)$",
-      "status": 403
-    },
-    {
       "src": "^/(.*)$",
       "headers": {
         "X-Content-Type-Options": "nosniff",
@@ -27,7 +19,15 @@
       "continue": true
     },
     {
-      "src": "^/index\\.php$",
+      "src": "^/(\\.(?!well-known(/|$))[^/]*|api|config|docs|includes|pages|storage)(/.*)?$",
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "^/(Caddyfile|Dockerfile|README\\.md|router\\.php|vercel\\.json|.*\\.php)$",
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "^/$",
       "dest": "/api/index.php"
     },
     {

@@ -27,6 +27,16 @@ if ($route === '') {
     $route = '/';
 }
 
+// Block direct web access to private PHP internals, dotfiles, docs, storage, and config files
+if (preg_match('#^/(\.(?!well-known(/|$))[^/]*|api|config|docs|includes|pages|storage)(/|$)#i', $rawRoute)
+    || preg_match('#^/(Caddyfile|Dockerfile|README\.md|router\.php|vercel\.json|sitemap\.php|robots\.php)$#i', $rawRoute)
+) {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=UTF-8');
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    exit('403 Forbidden');
+}
+
 // Allow ?route=... fallback if URL rewriting is disabled on a server
 if (isset($_GET['route']) && is_string($_GET['route']) && $_GET['route'] !== '') {
     $route = '/' . trim($_GET['route'], '/');

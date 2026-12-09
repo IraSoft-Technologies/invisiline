@@ -131,10 +131,10 @@ $serviceNavItems = [
                 </span>
             </a>
 
-            <a role="menuitem" href="<?= e(nivas_url('/gallery')) ?>">
+            <a role="menuitem" href="<?= e(nivas_url('/services')) ?>">
                 <span>
-                    <strong>Gallery</strong>
-                    <small>Explore our work</small>
+                    <strong>Service</strong>
+                    <small>Explore our services</small>
                 </span>
             </a>
 
@@ -142,6 +142,13 @@ $serviceNavItems = [
                 <span>
                     <strong>Our Projects</strong>
                     <small>Completed installations</small>
+                </span>
+            </a>
+
+            <a role="menuitem" href="<?= e(nivas_url('/guide')) ?>">
+                <span>
+                    <strong>Guide</strong>
+                    <small>Check in for Guidance</small>
                 </span>
             </a>
 
@@ -250,10 +257,10 @@ $serviceNavItems = [
 
     <?php endforeach; ?>
 
-    <!-- GUIDES -->
-    <a href="<?= e(nivas_url('/blog')) ?>"
-       <?= $activeNav === 'blog' ? 'aria-current="page" class="is-active"' : '' ?>>
-        Guides
+    <!-- Gallery -->
+    <a href="<?= e(nivas_url('/gallery')) ?>"
+       <?= $activeNav === 'gallery' ? 'aria-current="page" class="is-active"' : '' ?>>
+        Gallery
     </a>
 
     <!-- CONTACT -->

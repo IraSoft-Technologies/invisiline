@@ -9,7 +9,7 @@
     encode zstd gzip
 
     # Block direct web access to private PHP internals, docs, storage, and config files
-    @blocked path /config /config/* /docs /docs/* /includes /includes/* /pages /pages/* /storage /storage/* /.git /.git/* /.htaccess /.gitignore /.dockerignore /Caddyfile /Dockerfile /README.md /router.php /vercel.json
+    @blocked path /api /api/* /config /config/* /docs /docs/* /includes /includes/* /pages /pages/* /storage /storage/* /.git /.git/* /.htaccess /.gitignore /.dockerignore /.vercelignore /Caddyfile /Dockerfile /README.md /router.php /vercel.json
     respond @blocked 403
 
     header {

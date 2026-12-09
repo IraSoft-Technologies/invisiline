@@ -4,7 +4,7 @@ Options -Indexes
     RewriteEngine On
 
     # Block direct web access to private PHP internals, docs & storage
-    RewriteRule ^(config|docs|includes|pages|storage)/ - [F,L]
+    RewriteRule ^(api|config|docs|includes|pages|storage)/ - [F,L]
 
     # Dynamic SEO endpoints
     RewriteRule ^sitemap\.xml$ sitemap.php [L]

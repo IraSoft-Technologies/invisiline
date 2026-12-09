@@ -40,7 +40,14 @@ $envGscToken = getenv('GSC_SITE_VERIFICATION');
 define('GSC_SITE_VERIFICATION', is_string($envGscToken) ? trim($envGscToken) : '');
 
 define('ROOT_DIR', dirname(__DIR__));
-define('STORAGE_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'storage');
+$defaultStorageDir = ROOT_DIR . DIRECTORY_SEPARATOR . 'storage';
+$isVercelRuntime = defined('NIVAS_VERCEL_RUNTIME') || getenv('VERCEL') === '1';
+if ($isVercelRuntime || !is_dir($defaultStorageDir) || !is_writable($defaultStorageDir)) {
+    $storageDir = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'invisiline-storage';
+} else {
+    $storageDir = $defaultStorageDir;
+}
+define('STORAGE_DIR', $storageDir);
 define('LEADS_FILE', STORAGE_DIR . DIRECTORY_SEPARATOR . 'leads' . DIRECTORY_SEPARATOR . 'enquiries.jsonl');
 define('UPLOADS_DIR', STORAGE_DIR . DIRECTORY_SEPARATOR . 'uploads');
 define('THEME_COLOR', '#153B32');
@@ -55,7 +62,7 @@ function nivas_base_path(): string
         return $basePath;
     }
 
-    if (PHP_SAPI === 'cli-server') {
+    if (PHP_SAPI === 'cli-server' || defined('NIVAS_VERCEL_RUNTIME')) {
         $basePath = '';
         return $basePath;
     }

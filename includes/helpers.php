@@ -82,18 +82,46 @@ function nivas_csrf_token(): string
 {
     nivas_start_session();
     if (empty($_SESSION['nivas_csrf'])) {
-        $_SESSION['nivas_csrf'] = bin2hex(random_bytes(32));
+        $cookieToken = $_COOKIE['nivas_csrf'] ?? '';
+        if (is_string($cookieToken) && preg_match('/^[a-f0-9]{64}$/', $cookieToken)) {
+            $_SESSION['nivas_csrf'] = $cookieToken;
+        } else {
+            $_SESSION['nivas_csrf'] = bin2hex(random_bytes(32));
+        }
     }
-    return $_SESSION['nivas_csrf'];
+    $token = $_SESSION['nivas_csrf'];
+    if (!headers_sent() && (($_COOKIE['nivas_csrf'] ?? '') !== $token)) {
+        $isHttps = (
+            (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['SERVER_PORT'] ?? '') === '443')
+            || (strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+        );
+        $basePath = nivas_base_path();
+        setcookie('nivas_csrf', $token, [
+            'expires' => 0,
+            'path' => $basePath !== '' ? $basePath . '/' : '/',
+            'secure' => $isHttps,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    }
+    return $token;
 }
 
 function nivas_verify_csrf(?string $token): bool
 {
     nivas_start_session();
-    if (!is_string($token) || empty($_SESSION['nivas_csrf'])) {
+    if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/', $token)) {
         return false;
     }
-    return hash_equals($_SESSION['nivas_csrf'], $token);
+    if (!empty($_SESSION['nivas_csrf'])) {
+        return hash_equals($_SESSION['nivas_csrf'], $token);
+    }
+    $cookieToken = $_COOKIE['nivas_csrf'] ?? '';
+    if (is_string($cookieToken) && preg_match('/^[a-f0-9]{64}$/', $cookieToken)) {
+        return hash_equals($cookieToken, $token);
+    }
+    return false;
 }
 
 /**

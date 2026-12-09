@@ -1,0 +1,20 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+Caddyfile
+README.md
+router.php
+docs
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+storage/leads/*
+storage/sessions/*
+storage/uploads/*
+assets/videos/Video Project 76.mp4
+assets/videos/hero-awareness.mp4

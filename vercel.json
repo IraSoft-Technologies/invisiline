@@ -1,4 +1,48 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "container"
+  "framework": null,
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.8.0",
+      "excludeFiles": "{assets/videos/**,docs/**}"
+    }
+  },
+  "routes": [
+    {
+      "src": "^/(\\.git|config|docs|includes|pages|storage)(/.*)?$",
+      "status": 403
+    },
+    {
+      "src": "^/(Caddyfile|Dockerfile|README\\.md|router\\.php|vercel\\.json|sitemap\\.php|robots\\.php|api/php\\.ini|\\.htaccess|\\.gitignore|\\.dockerignore|\\.vercelignore)$",
+      "status": 403
+    },
+    {
+      "src": "^/(.*)$",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "geolocation=(), microphone=(), camera=()"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/index\\.php$",
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "^/(assets/.*|favicon\\.ico)$",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/(.*)$",
+      "dest": "/api/index.php"
+    }
+  ]
 }

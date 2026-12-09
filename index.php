@@ -508,6 +508,7 @@ if ($route === '/') {
 
 if ($pageTemplate === __DIR__ . '/pages/404.php') {
     http_response_code(404);
+    header('Cache-Control: no-store, no-cache, must-revalidate');
     $seo = [
         'title' => 'Page Not Found (404) | Invisiline Safety Nets',
         'description' => 'The requested page could not be found. Browse ' . SITE_NAME . ' protection services, pigeon nets and invisible grills.',

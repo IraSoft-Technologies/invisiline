@@ -95,10 +95,10 @@ function nivas_process_enquiry(): array
                     $result['errors'][] = 'Only JPG, PNG, or WebP site photos are allowed.';
                 } else {
                     if (!is_dir(UPLOADS_DIR)) {
-                        mkdir(UPLOADS_DIR, 0750, true);
+                        @mkdir(UPLOADS_DIR, 0750, true);
                     }
                     $safeName = 'site_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $allowed[$mime];
-                    if (move_uploaded_file($_FILES['site_photo']['tmp_name'], UPLOADS_DIR . DIRECTORY_SEPARATOR . $safeName)) {
+                    if (is_dir(UPLOADS_DIR) && is_writable(UPLOADS_DIR) && move_uploaded_file($_FILES['site_photo']['tmp_name'], UPLOADS_DIR . DIRECTORY_SEPARATOR . $safeName)) {
                         $uploadedPhoto = $safeName;
                     }
                 }
@@ -136,13 +136,15 @@ function nivas_process_enquiry(): array
 
     $leadsDir = dirname(LEADS_FILE);
     if (!is_dir($leadsDir)) {
-        mkdir($leadsDir, 0750, true);
+        @mkdir($leadsDir, 0750, true);
     }
-    file_put_contents(
-        LEADS_FILE,
-        json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL,
-        FILE_APPEND | LOCK_EX
-    );
+    if (is_dir($leadsDir) && is_writable($leadsDir)) {
+        @file_put_contents(
+            LEADS_FILE,
+            json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL,
+            FILE_APPEND | LOCK_EX
+        );
+    }
 
     // Attempt email notification when server mail is configured
     $subject = '[' . SITE_NAME . '] Enquiry ' . $refId . ' - ' . $old['service'];

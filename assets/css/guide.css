@@ -1,0 +1,1922 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   INVISILINE SAFE INSTALLATION
+=========================================== */
+
+.ivsecure-section {
+    --ivs-dark: #082d26;
+    --ivs-deep: #041e19;
+    --ivs-green: #147d64;
+    --ivs-gold: #d8ae65;
+    --ivs-gold-dark: #90652c;
+    --ivs-cream: #f8f7f2;
+    --ivs-white: #ffffff;
+    --ivs-text: #52665e;
+    --ivs-border: #dce7df;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 95px 24px;
+    background:
+        radial-gradient(circle at 0% 0%, #e1eee5, transparent 28%),
+        radial-gradient(circle at 100% 40%, #f1e9d8, transparent 25%),
+        var(--ivs-cream);
+
+    color: var(--ivs-dark);
+    font-family: 'Manrope', sans-serif;
+}
+
+.ivsecure-section *,
+.ivsecure-section *::before,
+.ivsecure-section *::after {
+    box-sizing: border-box;
+}
+
+.ivsecure-section h1,
+.ivsecure-section h2,
+.ivsecure-section h3 {
+    font-family: 'Outfit', sans-serif;
+}
+
+.ivsecure-section strong {
+    color: var(--ivs-green);
+    font-weight: 800;
+}
+
+.ivsecure-container {
+    position: relative;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* BACKGROUND DECORATION */
+
+.ivsecure-decoration {
+    position: absolute;
+    z-index: -1;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(20, 125, 100, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ivsecure-decoration::before,
+.ivsecure-decoration::after {
+    content: "";
+    position: absolute;
+    border: inherit;
+    border-radius: inherit;
+}
+
+.ivsecure-decoration::before {
+    inset: 35px;
+}
+
+.ivsecure-decoration::after {
+    inset: 75px;
+}
+
+.ivsecure-decoration-one {
+    top: -220px;
+    right: -150px;
+}
+
+.ivsecure-decoration-two {
+    top: 45%;
+    left: -300px;
+}
+
+/* ==========================================
+   HERO SECTION
+=========================================== */
+
+.ivsecure-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 65px;
+}
+
+.ivsecure-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: var(--ivs-green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+}
+
+.ivsecure-pulse {
+    position: relative;
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ivs-green);
+}
+
+.ivsecure-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid var(--ivs-green);
+    border-radius: 50%;
+    animation: ivsecurePulse 2s infinite;
+}
+
+@keyframes ivsecurePulse {
+    0% {
+        transform: scale(0.7);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* BRAND WORDMARK */
+
+.ivsecure-brand {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--ivs-dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(40px, 5vw, 66px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.ivsecure-brand > span {
+    color: #b78030;
+}
+
+.ivsecure-brand > small {
+    display: block;
+    margin-top: 10px;
+    color: var(--ivs-green);
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.ivsecure-hero-content h1 {
+    margin: 0 0 24px;
+    color: var(--ivs-dark);
+    font-size: clamp(36px, 4.5vw, 61px);
+    font-weight: 600;
+    letter-spacing: -1.8px;
+    line-height: 1.12;
+}
+
+.ivsecure-hero-content h1 > span {
+    display: block;
+    margin-top: 7px;
+    color: var(--ivs-green);
+}
+
+.ivsecure-hero-content p {
+    margin: 0 0 16px;
+    color: var(--ivs-text);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.ivsecure-hero-content .ivsecure-lead {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.ivsecure-hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 24px;
+}
+
+.ivsecure-hero-points > span {
+    padding: 10px 13px;
+    border: 1px solid #d1e4d9;
+    border-radius: 6px;
+    background: #e9f4ed;
+    color: #12634e;
+    font-size: 11px;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+.ivsecure-hero-points > span:hover {
+    transform: translateY(-4px);
+    background: var(--ivs-green);
+    color: white;
+}
+
+/* BUTTONS */
+
+.ivsecure-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.ivsecure-btn-primary,
+.ivsecure-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 54px;
+    padding: 15px 20px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.35s ease;
+}
+
+.ivsecure-btn-primary {
+    background: linear-gradient(135deg, #147d64, #082d26);
+    color: white;
+    box-shadow: 0 10px 25px rgba(8, 45, 38, 0.15);
+}
+
+.ivsecure-btn-primary > span {
+    font-size: 19px;
+}
+
+.ivsecure-btn-secondary {
+    border-color: #c5d8ce;
+    background: white;
+    color: var(--ivs-dark);
+}
+
+.ivsecure-btn-primary:hover,
+.ivsecure-btn-secondary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(8, 45, 38, 0.15);
+}
+
+.ivsecure-btn-secondary:hover {
+    background: var(--ivs-dark);
+    color: white;
+}
+
+/* ==========================================
+   HERO IMAGE COMPOSITION
+=========================================== */
+
+.ivsecure-hero-visual {
+    position: relative;
+    min-width: 0;
+    padding: 15px 15px 70px 25px;
+}
+
+.ivsecure-hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 55px 40px;
+    border: 1px solid var(--ivs-gold);
+    border-radius: 100px 15px 15px 15px;
+}
+
+.ivsecure-main-image {
+    position: relative;
+    height: 570px;
+    overflow: hidden;
+    border-radius: 100px 15px 15px 15px;
+    background: var(--ivs-dark);
+    box-shadow: 0 25px 55px rgba(8, 45, 38, 0.18);
+}
+
+.ivsecure-main-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ivsecure-main-image:hover img {
+    transform: scale(1.08);
+}
+
+.ivsecure-image-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 35%,
+        rgba(4, 30, 25, 0.93)
+    );
+    pointer-events: none;
+}
+
+.ivsecure-image-text {
+    position: absolute;
+    left: 30px;
+    right: 25px;
+    bottom: 110px;
+}
+
+.ivsecure-image-text > span {
+    color: #f4ce8e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.ivsecure-image-text h2 {
+    margin: 12px 0 0;
+    color: white;
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.ivsecure-small-image {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 42%;
+    height: 170px;
+    overflow: hidden;
+    border: 6px solid var(--ivs-cream);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(8, 45, 38, 0.15);
+}
+
+.ivsecure-small-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.ivsecure-small-image:hover img {
+    transform: scale(1.12);
+}
+
+.ivsecure-floating-badge {
+    position: absolute;
+    right: 0;
+    bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    max-width: 60%;
+    padding: 17px;
+    border: 1px solid #e2d0af;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 12px 35px rgba(8, 45, 38, 0.18);
+    animation: ivsecureFloat 4s ease-in-out infinite;
+}
+
+@keyframes ivsecureFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.ivsecure-shield {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 9px;
+    background: var(--ivs-dark);
+    color: var(--ivs-gold);
+}
+
+.ivsecure-shield svg {
+    width: 28px;
+    height: 28px;
+}
+
+.ivsecure-floating-badge strong {
+    display: block;
+    color: var(--ivs-dark);
+    font-size: 13px;
+}
+
+.ivsecure-floating-badge small {
+    display: block;
+    margin-top: 5px;
+    color: var(--ivs-text);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   BRAND PHILOSOPHY
+=========================================== */
+
+.ivsecure-philosophy {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 40px;
+    margin-top: 60px;
+    padding: 35px;
+    border: 1px solid #d9c5a3;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #fffdf7, #f2eadb);
+}
+
+.ivsecure-philosophy-brand {
+    padding-right: 30px;
+    border-right: 1px solid #d9c5a3;
+    color: var(--ivs-dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ivsecure-philosophy-brand > span {
+    color: #b78030;
+}
+
+.ivsecure-philosophy-brand > small {
+    display: block;
+    margin-top: 8px;
+    color: var(--ivs-gold-dark);
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.ivsecure-philosophy-copy h2 {
+    margin: 0 0 12px;
+    color: var(--ivs-dark);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.ivsecure-philosophy-copy p {
+    margin: 0;
+    color: var(--ivs-text);
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+/* ==========================================
+   COMMON HEADINGS
+=========================================== */
+
+.ivsecure-journey,
+.ivsecure-protection {
+    margin-top: 95px;
+}
+
+#ivsecure-installation-journey {
+    scroll-margin-top: 100px;
+}
+
+.ivsecure-heading {
+    max-width: 850px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.ivsecure-kicker {
+    display: inline-block;
+    color: var(--ivs-gold-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.ivsecure-heading h2,
+.ivsecure-local h2 {
+    margin: 14px 0 20px;
+    color: var(--ivs-dark);
+    font-size: clamp(32px, 4.2vw, 50px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.ivsecure-heading h2 > span,
+.ivsecure-local h2 > span {
+    display: block;
+    color: var(--ivs-green);
+}
+
+.ivsecure-heading p {
+    margin: 0;
+    color: var(--ivs-text);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+/* ==========================================
+   ALTERNATING INSTALLATION TIMELINE
+=========================================== */
+
+.ivsecure-timeline {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.ivsecure-timeline::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    bottom: 30px;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        180deg,
+        var(--ivs-gold),
+        var(--ivs-green),
+        var(--ivs-gold)
+    );
+}
+
+.ivsecure-timeline-item {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 28px;
+}
+
+.ivsecure-timeline-item:nth-child(even) {
+    justify-content: flex-end;
+}
+
+.ivsecure-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.ivsecure-timeline-number {
+    position: absolute;
+    z-index: 2;
+    top: 32px;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    transform: translateX(-50%);
+    border: 5px solid var(--ivs-cream);
+    border-radius: 50%;
+    background: var(--ivs-dark);
+    color: var(--ivs-gold);
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px var(--ivs-gold);
+    transition: all 0.35s ease;
+}
+
+.ivsecure-timeline-card {
+    position: relative;
+    width: calc(50% - 48px);
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--ivs-border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 7px 30px rgba(8, 45, 38, 0.04);
+    transition: all 0.4s ease;
+}
+
+.ivsecure-timeline-card::before {
+    content: "";
+    position: absolute;
+    top: 57px;
+    right: -48px;
+    width: 48px;
+    height: 1px;
+    background: var(--ivs-gold);
+}
+
+.ivsecure-timeline-item:nth-child(even)
+.ivsecure-timeline-card::before {
+    right: auto;
+    left: -48px;
+}
+
+.ivsecure-timeline-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--ivs-gold);
+    box-shadow: 0 18px 45px rgba(8, 45, 38, 0.1);
+}
+
+.ivsecure-timeline-item:hover .ivsecure-timeline-number {
+    background: var(--ivs-gold);
+    color: var(--ivs-dark);
+}
+
+.ivsecure-step-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 20px;
+    border: 1px solid #cfe2d7;
+    border-radius: 12px;
+    background: #edf5ef;
+    color: var(--ivs-green);
+    transition: all 0.4s ease;
+}
+
+.ivsecure-step-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ivsecure-timeline-card:hover .ivsecure-step-icon {
+    transform: rotate(-6deg);
+    background: var(--ivs-dark);
+    color: var(--ivs-gold);
+}
+
+.ivsecure-step-label {
+    color: var(--ivs-gold-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.ivsecure-timeline-card h3 {
+    margin: 12px 0 16px;
+    color: var(--ivs-dark);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.ivsecure-timeline-card p {
+    margin: 0 0 13px;
+    color: var(--ivs-text);
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+.ivsecure-step-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 7px;
+    background: #edf5ef;
+    color: #17634f;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.ivsecure-step-benefit > span {
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+/* ==========================================
+   DARK INSTALLATION SAFETY PANEL
+=========================================== */
+
+.ivsecure-safety-panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 45px;
+    overflow: hidden;
+    margin-top: 90px;
+    padding: 45px;
+    border: 1px solid #2d594c;
+    border-radius: 20px;
+    background-color: var(--ivs-dark);
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 35px 35px;
+}
+
+.ivsecure-safety-panel::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -150px;
+    right: -150px;
+    width: 450px;
+    height: 450px;
+    border: 50px solid rgba(216, 174, 101, 0.035);
+    border-radius: 50%;
+}
+
+.ivsecure-safety-intro .ivsecure-kicker {
+    color: var(--ivs-gold);
+}
+
+.ivsecure-safety-intro h2 {
+    margin: 15px 0 22px;
+    color: white;
+    font-size: clamp(30px, 3.8vw, 45px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.ivsecure-safety-intro h2 > span {
+    display: block;
+    color: var(--ivs-gold);
+}
+
+.ivsecure-safety-intro p {
+    color: #b9d2c7;
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+.ivsecure-safety-intro p strong {
+    color: #f1ce92;
+}
+
+.ivsecure-safety-brand {
+    margin: 25px 0;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 37px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ivsecure-safety-brand > span {
+    color: var(--ivs-gold);
+}
+
+.ivsecure-safety-brand > small {
+    display: block;
+    margin-top: 6px;
+    color: #b9d2c7;
+    font-family: 'Manrope', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.ivsecure-safety-image {
+    height: 230px;
+    overflow: hidden;
+    border: 1px solid rgba(216, 174, 101, 0.5);
+    border-radius: 10px;
+}
+
+.ivsecure-safety-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.ivsecure-safety-image:hover img {
+    transform: scale(1.08);
+}
+
+.ivsecure-precaution-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.ivsecure-precaution {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.045);
+    transition: all 0.4s ease;
+}
+
+.ivsecure-precaution::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--ivs-gold);
+    transition: width 0.4s ease;
+}
+
+.ivsecure-precaution:hover {
+    transform: translateY(-5px);
+    border-color: rgba(216, 174, 101, 0.6);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.ivsecure-precaution:hover::before {
+    width: 100%;
+}
+
+.ivsecure-precaution-index {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 17px;
+    border: 1px solid rgba(216, 174, 101, 0.4);
+    border-radius: 8px;
+    color: var(--ivs-gold);
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+}
+
+.ivsecure-precaution h3 {
+    margin: 0 0 12px;
+    color: white;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.ivsecure-precaution p {
+    margin: 0;
+    color: #b9d2c7;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ==========================================
+   CUSTOMER PROTECTION CARDS
+=========================================== */
+
+.ivsecure-protection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.ivsecure-protection-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--ivs-border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 8px 30px rgba(8, 45, 38, 0.05);
+    transition: all 0.4s ease;
+}
+
+.ivsecure-protection-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--ivs-gold);
+    box-shadow: 0 20px 45px rgba(8, 45, 38, 0.12);
+}
+
+.ivsecure-protection-image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    background: #dce7df;
+}
+
+.ivsecure-protection-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ivsecure-protection-card:hover .ivsecure-protection-image img {
+    transform: scale(1.1);
+}
+
+.ivsecure-protection-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 45%,
+        rgba(4, 30, 25, 0.88)
+    );
+    pointer-events: none;
+}
+
+.ivsecure-protection-image > span {
+    position: absolute;
+    z-index: 1;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    color: #f5d398;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.ivsecure-protection-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.ivsecure-protection-content h3 {
+    margin: 0 0 16px;
+    color: var(--ivs-dark);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.ivsecure-protection-content p {
+    margin: 0 0 14px;
+    color: var(--ivs-text);
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+.ivsecure-protection-content > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 17px;
+    border-top: 1px solid var(--ivs-border);
+    color: var(--ivs-green);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.ivsecure-protection-content > a span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #cfe2d7;
+    border-radius: 50%;
+    background: #edf5ef;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.ivsecure-protection-content > a:hover span {
+    transform: rotate(10deg);
+    background: var(--ivs-dark);
+    color: var(--ivs-gold);
+}
+
+/* ==========================================
+   QUALITY INSPECTION PANEL
+=========================================== */
+
+.ivsecure-quality-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 45px;
+    margin-top: 80px;
+    padding: 40px;
+    border: 1px solid #e0d1b6;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffffff, #f4eee2);
+}
+
+.ivsecure-quality-content h2 {
+    margin: 15px 0 20px;
+    color: var(--ivs-dark);
+    font-size: clamp(30px, 3.8vw, 43px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.ivsecure-quality-content h2 > span {
+    display: block;
+    color: var(--ivs-green);
+}
+
+.ivsecure-quality-content > p {
+    color: var(--ivs-text);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.ivsecure-quality-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.ivsecure-quality-list > div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    border: 1px solid #e0e9e2;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.75);
+    transition: all 0.3s ease;
+}
+
+.ivsecure-quality-list > div:hover {
+    transform: translateX(5px);
+    border-color: var(--ivs-gold);
+}
+
+.ivsecure-quality-list > div > span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #e2f0e7;
+    color: var(--ivs-green);
+    font-weight: 800;
+}
+
+.ivsecure-quality-list p {
+    margin: 0;
+    color: var(--ivs-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.ivsecure-quality-visual {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 360px;
+    padding: 35px 20px;
+    border: 1px solid var(--ivs-gold);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #082d26, #135443);
+    text-align: center;
+}
+
+.ivsecure-quality-visual::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(216, 174, 101, 0.18);
+    border-radius: 50%;
+}
+
+.ivsecure-quality-emblem {
+    display: grid;
+    place-items: center;
+    width: 125px;
+    height: 125px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(216, 174, 101, 0.5);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ivs-gold);
+    animation: ivsecureEmblem 4s ease-in-out infinite;
+}
+
+.ivsecure-quality-emblem svg {
+    width: 70px;
+    height: 70px;
+}
+
+@keyframes ivsecureEmblem {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(216, 174, 101, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 0 0 14px rgba(216, 174, 101, 0.04);
+    }
+}
+
+.ivsecure-quality-brand {
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ivsecure-quality-brand > span {
+    color: var(--ivs-gold);
+}
+
+.ivsecure-quality-visual h3 {
+    margin: 15px 0 12px;
+    color: #f5d398;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.ivsecure-quality-visual p {
+    margin: 0;
+    color: #bfd5cb;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* ==========================================
+   LOCAL SEO PANEL
+=========================================== */
+
+.ivsecure-local {
+    margin-top: 70px;
+    padding: 40px;
+    border: 1px solid var(--ivs-border);
+    border-radius: 15px;
+    background: white;
+}
+
+.ivsecure-local p {
+    margin: 0 0 16px;
+    color: var(--ivs-text);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.ivsecure-city-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.ivsecure-city-grid > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid #d3e5d9;
+    border-radius: 6px;
+    background: #edf5ef;
+    color: var(--ivs-green);
+    font-size: 12px;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+.ivsecure-city-grid > span::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b78030;
+}
+
+.ivsecure-city-grid > span:hover {
+    transform: translateY(-4px);
+    background: var(--ivs-dark);
+    color: white;
+}
+
+/* CUSTOMER GUIDANCE */
+
+.ivsecure-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 22px;
+    padding: 23px;
+    border: 1px solid #e6d3b3;
+    border-left: 4px solid var(--ivs-gold);
+    border-radius: 9px;
+    background: #fff9ef;
+}
+
+.ivsecure-notice-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #f3e4c8;
+    color: var(--ivs-gold-dark);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.ivsecure-notice h3 {
+    margin: 0 0 8px;
+    color: #805a27;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.ivsecure-notice p {
+    margin: 0;
+    color: #796a53;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ==========================================
+   PREMIUM FINAL CTA
+=========================================== */
+
+.ivsecure-cta {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 45px;
+    overflow: hidden;
+    margin-top: 60px;
+    padding: 45px;
+    border: 1px solid #3e695b;
+    border-radius: 18px;
+    background: linear-gradient(
+        125deg,
+        #041e19,
+        #082d26,
+        #17654e
+    );
+}
+
+.ivsecure-cta::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -180px;
+    right: -120px;
+    width: 450px;
+    height: 450px;
+    border: 55px solid rgba(216, 174, 101, 0.06);
+    border-radius: 50%;
+}
+
+.ivsecure-cta-label {
+    color: var(--ivs-gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.ivsecure-cta-brand {
+    margin: 20px 0;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.ivsecure-cta-brand > span {
+    color: var(--ivs-gold);
+}
+
+.ivsecure-cta-brand > small {
+    display: block;
+    margin-top: 10px;
+    color: #b9d2c7;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.ivsecure-cta-content h2 {
+    margin: 0 0 16px;
+    color: white;
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.ivsecure-cta-content h2 > span {
+    display: block;
+    color: #f2cd8d;
+}
+
+.ivsecure-cta-content p {
+    margin: 0;
+    color: #bfd5cb;
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+.ivsecure-cta-actions {
+    display: grid;
+    gap: 14px;
+}
+
+.ivsecure-cta-call {
+    position: relative;
+    display: block;
+    padding: 23px 20px;
+    border: 1px solid #f0cf96;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #d8ae65, #f2d39d);
+    color: var(--ivs-dark);
+    text-decoration: none;
+    transition: all 0.35s ease;
+}
+
+.ivsecure-cta-call small {
+    display: block;
+    padding-right: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ivsecure-cta-call strong {
+    display: block;
+    margin-top: 7px;
+    color: var(--ivs-dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(21px, 2.5vw, 28px);
+    font-weight: 600;
+}
+
+.ivsecure-cta-call > span {
+    position: absolute;
+    top: 20px;
+    right: 17px;
+    font-size: 22px;
+}
+
+.ivsecure-cta-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 57px;
+    padding: 16px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.35s ease;
+}
+
+.ivsecure-cta-whatsapp > span {
+    font-size: 20px;
+}
+
+.ivsecure-cta-call:hover,
+.ivsecure-cta-whatsapp:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ivsecure-cta-whatsapp:hover {
+    background: white;
+    color: var(--ivs-dark);
+}
+
+/* ==========================================
+   SCROLL ANIMATIONS
+=========================================== */
+
+.ivsecure-section.ivsecure-ready .ivsecure-reveal {
+    opacity: 0;
+    translate: 0 35px;
+    transition:
+        opacity 0.8s ease,
+        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+
+    transition-delay: var(--ivsecure-delay, 0ms);
+}
+
+.ivsecure-section.ivsecure-ready
+.ivsecure-reveal.ivsecure-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.ivsecure-section a:focus-visible {
+    outline: 3px solid var(--ivs-gold);
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   LAPTOP RESPONSIVE
+=========================================== */
+
+@media (max-width: 1200px) {
+
+    .ivsecure-hero {
+        gap: 35px;
+    }
+
+    .ivsecure-main-image {
+        height: 540px;
+    }
+
+    .ivsecure-safety-panel {
+        gap: 30px;
+        padding: 30px;
+    }
+
+    .ivsecure-precaution {
+        padding: 18px;
+    }
+
+    .ivsecure-protection-content {
+        padding: 22px;
+    }
+
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+=========================================== */
+
+@media (max-width: 950px) {
+
+    .ivsecure-section {
+        padding: 65px 20px;
+    }
+
+    .ivsecure-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+    }
+
+    .ivsecure-main-image {
+        height: 500px;
+    }
+
+    .ivsecure-philosophy {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .ivsecure-philosophy-brand {
+        padding: 0 0 20px;
+        border-right: none;
+        border-bottom: 1px solid #d9c5a3;
+    }
+
+    .ivsecure-safety-panel,
+    .ivsecure-quality-panel,
+    .ivsecure-cta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ivsecure-protection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ivsecure-timeline-card {
+        width: calc(50% - 38px);
+        padding: 22px;
+    }
+
+    .ivsecure-timeline-card::before {
+        right: -38px;
+        width: 38px;
+    }
+
+    .ivsecure-timeline-item:nth-child(even)
+    .ivsecure-timeline-card::before {
+        left: -38px;
+    }
+
+    .ivsecure-timeline-card h3 {
+        font-size: 23px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+=========================================== */
+
+@media (max-width: 600px) {
+
+    .ivsecure-section {
+        padding: 45px 14px;
+    }
+
+    .ivsecure-label {
+        font-size: 9px;
+        letter-spacing: 0.8px;
+    }
+
+    .ivsecure-brand {
+        font-size: 43px;
+        margin-bottom: 20px;
+    }
+
+    .ivsecure-brand > small {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+    }
+
+    .ivsecure-hero-content h1 {
+        font-size: 35px;
+        letter-spacing: -0.8px;
+    }
+
+    .ivsecure-hero-content p,
+    .ivsecure-hero-content .ivsecure-lead {
+        font-size: 13px;
+    }
+
+    .ivsecure-hero-points {
+        gap: 7px;
+    }
+
+    .ivsecure-hero-points > span {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .ivsecure-buttons {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ivsecure-hero-visual {
+        padding: 10px 10px 55px 12px;
+    }
+
+    .ivsecure-hero-visual::before {
+        inset: 0 0 45px 22px;
+        border-radius: 60px 12px 12px 12px;
+    }
+
+    .ivsecure-main-image {
+        height: 390px;
+        border-radius: 60px 12px 12px 12px;
+    }
+
+    .ivsecure-image-text {
+        left: 20px;
+        right: 15px;
+        bottom: 80px;
+    }
+
+    .ivsecure-image-text h2 {
+        font-size: 26px;
+    }
+
+    .ivsecure-image-text > span {
+        font-size: 9px;
+    }
+
+    .ivsecure-small-image {
+        height: 120px;
+        width: 40%;
+        border-width: 4px;
+    }
+
+    .ivsecure-floating-badge {
+        gap: 8px;
+        padding: 11px;
+        bottom: 8px;
+    }
+
+    .ivsecure-shield {
+        width: 35px;
+        height: 35px;
+    }
+
+    .ivsecure-shield svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .ivsecure-floating-badge strong {
+        font-size: 11px;
+    }
+
+    .ivsecure-floating-badge small {
+        font-size: 9px;
+    }
+
+    .ivsecure-philosophy {
+        margin-top: 35px;
+        padding: 23px 20px;
+    }
+
+    .ivsecure-philosophy-brand {
+        font-size: 34px;
+    }
+
+    .ivsecure-philosophy-copy h2 {
+        font-size: 25px;
+    }
+
+    .ivsecure-journey,
+    .ivsecure-protection {
+        margin-top: 55px;
+    }
+
+    .ivsecure-heading {
+        margin-bottom: 30px;
+    }
+
+    .ivsecure-heading h2,
+    .ivsecure-local h2 {
+        font-size: 32px;
+        letter-spacing: -0.5px;
+    }
+
+    .ivsecure-heading p {
+        font-size: 13px;
+    }
+
+    .ivsecure-kicker {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    /* Mobile Timeline */
+
+    .ivsecure-timeline::before {
+        left: 20px;
+        transform: none;
+    }
+
+    .ivsecure-timeline-item,
+    .ivsecure-timeline-item:nth-child(even) {
+        justify-content: flex-end;
+        margin-bottom: 20px;
+    }
+
+    .ivsecure-timeline-number {
+        left: 20px;
+        top: 25px;
+        width: 40px;
+        height: 40px;
+        border-width: 4px;
+        font-size: 15px;
+    }
+
+    .ivsecure-timeline-card {
+        width: calc(100% - 51px);
+        padding: 20px 16px;
+        border-radius: 11px;
+    }
+
+    .ivsecure-timeline-card::before,
+    .ivsecure-timeline-item:nth-child(even)
+    .ivsecure-timeline-card::before {
+        top: 45px;
+        right: auto;
+        left: -31px;
+        width: 31px;
+    }
+
+    .ivsecure-timeline-card h3 {
+        font-size: 23px;
+    }
+
+    .ivsecure-timeline-card p {
+        font-size: 12px;
+    }
+
+    .ivsecure-step-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .ivsecure-step-label {
+        font-size: 9px;
+        letter-spacing: 0.8px;
+    }
+
+    .ivsecure-step-benefit {
+        padding: 11px;
+        font-size: 10px;
+    }
+
+    /* Safety Panel */
+
+    .ivsecure-safety-panel {
+        margin-top: 50px;
+        padding: 24px 17px;
+        gap: 25px;
+        border-radius: 14px;
+    }
+
+    .ivsecure-safety-intro h2 {
+        font-size: 32px;
+    }
+
+    .ivsecure-safety-brand {
+        font-size: 34px;
+    }
+
+    .ivsecure-safety-image {
+        height: 210px;
+    }
+
+    .ivsecure-precaution-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .ivsecure-precaution {
+        padding: 20px;
+    }
+
+    .ivsecure-precaution h3 {
+        font-size: 22px;
+    }
+
+    /* Protection Cards */
+
+    .ivsecure-protection-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .ivsecure-protection-image {
+        height: 245px;
+    }
+
+    .ivsecure-protection-content {
+        padding: 22px;
+    }
+
+    .ivsecure-protection-content h3 {
+        font-size: 25px;
+    }
+
+    /* Quality Panel */
+
+    .ivsecure-quality-panel {
+        margin-top: 45px;
+        padding: 23px 17px;
+        gap: 25px;
+    }
+
+    .ivsecure-quality-content h2 {
+        font-size: 31px;
+    }
+
+    .ivsecure-quality-content > p {
+        font-size: 13px;
+    }
+
+    .ivsecure-quality-list > div {
+        padding: 11px;
+        gap: 10px;
+    }
+
+    .ivsecure-quality-visual {
+        min-height: 330px;
+        padding: 25px 15px;
+    }
+
+    .ivsecure-quality-emblem {
+        width: 100px;
+        height: 100px;
+    }
+
+    .ivsecure-quality-emblem svg {
+        width: 58px;
+        height: 58px;
+    }
+
+    /* Local Content */
+
+    .ivsecure-local {
+        margin-top: 45px;
+        padding: 23px 18px;
+    }
+
+    .ivsecure-local p {
+        font-size: 13px;
+    }
+
+    .ivsecure-city-grid {
+        gap: 7px;
+    }
+
+    .ivsecure-city-grid > span {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .ivsecure-notice {
+        padding: 17px 13px;
+        gap: 10px;
+    }
+
+    .ivsecure-notice h3 {
+        font-size: 19px;
+    }
+
+    /* CTA */
+
+    .ivsecure-cta {
+        margin-top: 40px;
+        padding: 28px 20px;
+        gap: 25px;
+    }
+
+    .ivsecure-cta-brand {
+        font-size: 40px;
+    }
+
+    .ivsecure-cta-brand > small {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .ivsecure-cta-content h2 {
+        font-size: 32px;
+    }
+
+}
+
+/* EXTRA SMALL DEVICES */
+
+@media (max-width: 360px) {
+
+    .ivsecure-section {
+        padding-inline: 10px;
+    }
+
+    .ivsecure-brand {
+        font-size: 36px;
+    }
+
+    .ivsecure-hero-content h1 {
+        font-size: 30px;
+    }
+
+    .ivsecure-main-image {
+        height: 340px;
+    }
+
+    .ivsecure-floating-badge {
+        padding: 8px;
+    }
+
+    .ivsecure-floating-badge small {
+        font-size: 8px;
+    }
+
+    .ivsecure-cta-brand {
+        font-size: 34px;
+    }
+
+}
+
+/* REDUCED MOTION SUPPORT */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ivsecure-section *,
+    .ivsecure-section *::before,
+    .ivsecure-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ivsecure-section.ivsecure-ready .ivsecure-reveal {
+        opacity: 1;
+        translate: none;
+    }
+
+}

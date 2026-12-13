@@ -266,6 +266,7 @@ p {
 
 /* Top Utility Bar */
 .top-utility {
+  display: none;
   background: var(--emerald-dark);
   color: #D7E3DC;
   font-size: 0.82rem;

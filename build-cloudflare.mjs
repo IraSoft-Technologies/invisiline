@@ -225,6 +225,12 @@ async function main() {
       console.log(`  - ${s}`);
     }
   }
+  try {
+    await php.exit?.(0);
+  } catch {
+    // Ignore Emscripten exit teardown errors after all outputs are written
+  }
+  process.exit(0);
 }
 
 main().catch((err) => {

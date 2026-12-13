@@ -16,6 +16,7 @@ const IGNORED_ASSET_NAMES = new Set([
   'desktop.ini',
   'video project 76.mp4',
   'hero-awareness.mp4',
+  'video1.mp4',
 ]);
 
 function buildEnvForPhp() {

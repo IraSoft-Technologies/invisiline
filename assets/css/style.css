@@ -605,6 +605,17 @@ p {
   background: #000000;
 }
 
+.live-video-iframe {
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  border: 0;
+}
+
+.live-video-wrap:has(.live-video-iframe) .live-video-control {
+  top: auto;
+  bottom: 3.25rem;
+}
+
 .live-video-control {
   position: absolute;
   right: 0.9rem;

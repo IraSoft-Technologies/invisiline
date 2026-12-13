@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
     onScroll();
   }
 
-  // 2. Hero Awareness Video Controls & Accessibility
+  // 2. Hero Awareness Video Controls & Accessibility (YouTube iframe or native <video>)
   var heroVideo = document.getElementById('hero-awareness-video');
   var videoToggle = document.getElementById('hero-video-toggle');
   if (heroVideo && videoToggle) {
@@ -32,38 +32,96 @@ document.addEventListener('DOMContentLoaded', function () {
       if (labelEl) labelEl.textContent = paused ? 'Play' : 'Pause';
     };
 
-    if (prefersReduced) {
-      heroVideo.pause();
-      syncBtn(true);
-    } else {
-      heroVideo.defaultMuted = true;
-      heroVideo.muted = true;
-      if (heroVideo.paused) {
-        var autoPlayPromise = heroVideo.play();
-        if (autoPlayPromise && typeof autoPlayPromise.catch === 'function') {
-          autoPlayPromise.catch(function () {
-            syncBtn(true);
-          });
+    if (heroVideo.tagName === 'IFRAME') {
+      var ytPaused = prefersReduced;
+      if (prefersReduced) {
+        var reducedSrc = heroVideo.getAttribute('src') || '';
+        if (reducedSrc.indexOf('autoplay=1') !== -1) {
+          heroVideo.setAttribute('src', reducedSrc.replace('autoplay=1', 'autoplay=0'));
         }
       }
-      syncBtn(heroVideo.paused);
-    }
+      syncBtn(ytPaused);
 
-    videoToggle.addEventListener('click', function () {
-      if (heroVideo.paused) {
-        var playPromise = heroVideo.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(function () {});
+      var sendYtCommand = function (funcName) {
+        if (!heroVideo.contentWindow) return;
+        heroVideo.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: funcName, args: '' }),
+          '*'
+        );
+      };
+
+      heroVideo.addEventListener('load', function () {
+        if (heroVideo.contentWindow) {
+          heroVideo.contentWindow.postMessage(
+            JSON.stringify({ event: 'listening', id: 'hero-awareness-video' }),
+            '*'
+          );
         }
-        syncBtn(false);
-      } else {
+      });
+
+      window.addEventListener('message', function (ev) {
+        if (!ev || typeof ev.data !== 'string' || ev.origin.indexOf('youtube') === -1) return;
+        try {
+          var payload = JSON.parse(ev.data);
+          if (payload && payload.event === 'infoDelivery' && payload.info && typeof payload.info.playerState === 'number') {
+            if (payload.info.playerState === 1) {
+              ytPaused = false;
+              syncBtn(false);
+            } else if (payload.info.playerState === 2 || payload.info.playerState === 0) {
+              ytPaused = true;
+              syncBtn(true);
+            }
+          }
+        } catch (err) {
+          // Ignore non-JSON postMessage events
+        }
+      });
+
+      videoToggle.addEventListener('click', function () {
+        if (ytPaused) {
+          sendYtCommand('playVideo');
+          ytPaused = false;
+          syncBtn(false);
+        } else {
+          sendYtCommand('pauseVideo');
+          ytPaused = true;
+          syncBtn(true);
+        }
+      });
+    } else {
+      if (prefersReduced) {
         heroVideo.pause();
         syncBtn(true);
+      } else {
+        heroVideo.defaultMuted = true;
+        heroVideo.muted = true;
+        if (heroVideo.paused) {
+          var autoPlayPromise = heroVideo.play();
+          if (autoPlayPromise && typeof autoPlayPromise.catch === 'function') {
+            autoPlayPromise.catch(function () {
+              syncBtn(true);
+            });
+          }
+        }
+        syncBtn(heroVideo.paused);
       }
-    });
 
-    heroVideo.addEventListener('play', function () { syncBtn(false); });
-    heroVideo.addEventListener('pause', function () { syncBtn(true); });
+      videoToggle.addEventListener('click', function () {
+        if (heroVideo.paused) {
+          var playPromise = heroVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+          syncBtn(false);
+        } else {
+          heroVideo.pause();
+          syncBtn(true);
+        }
+      });
+
+      heroVideo.addEventListener('play', function () { syncBtn(false); });
+      heroVideo.addEventListener('pause', function () { syncBtn(true); });
+    }
   }
 
   // 3. Animated Hero Metric Counters

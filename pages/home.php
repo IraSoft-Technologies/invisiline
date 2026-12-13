@@ -12,26 +12,40 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
 <!-- LIVE VIDEO SECTION -->
 <section class="live-video-section" aria-label="Safety Nets and Invisible Grills Awareness Video">
   <div class="live-video-wrap">
-    <video
-      id="hero-awareness-video"
-      class="live-video-el"
-      autoplay
-      muted
-      loop
-      playsinline
-      webkit-playsinline
-      disablepictureinpicture
-      preload="metadata"
-      poster="<?= e(nivas_asset('assets/images/hero-invisible-grill.jpg')) ?>"
-      width="1920"
-      height="1080"
-    >
-      <?php $heroVideoSrc = nivas_video_url(); ?>
-      <?php if ($heroVideoSrc !== ''): ?>
-      <source src="<?= e($heroVideoSrc) ?>" type="video/mp4">
-      <?php endif; ?>
-      Your browser does not support the video tag.
-    </video>
+    <?php
+      $heroYtId = nivas_video_youtube_id();
+      $heroVideoSrc = nivas_video_url();
+    ?>
+    <?php if ($heroYtId !== ''): ?>
+      <iframe
+        id="hero-awareness-video"
+        class="live-video-el live-video-iframe"
+        src="<?= e($heroVideoSrc) ?>"
+        title="<?= e(SITE_NAME) ?> — Safety Nets, Pigeon Nets &amp; Invisible Grills Showcase"
+        loading="eager"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    <?php elseif ($heroVideoSrc !== ''): ?>
+      <video
+        id="hero-awareness-video"
+        class="live-video-el"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        preload="metadata"
+        poster="<?= e(nivas_asset('assets/images/hero-invisible-grill.jpg')) ?>"
+        width="1920"
+        height="1080"
+      >
+        <source src="<?= e($heroVideoSrc) ?>" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    <?php endif; ?>
     <button type="button" class="video-toggle-btn live-video-control" id="hero-video-toggle" aria-label="Pause awareness video" aria-pressed="false">
       <span class="vt-icon-pause" aria-hidden="true">&#10074;&#10074;</span>
       <span class="vt-icon-play" aria-hidden="true">&#9654;</span>

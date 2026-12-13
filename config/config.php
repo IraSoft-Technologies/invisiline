@@ -40,6 +40,7 @@ $envGscToken = getenv('GSC_SITE_VERIFICATION');
 define('GSC_SITE_VERIFICATION', is_string($envGscToken) ? trim($envGscToken) : '');
 
 define('CF_MAX_ASSET_BYTES', 26000000);
+define('SITE_HERO_YOUTUBE_ID', 'e_7Co19A0-Q');
 
 if (!defined('NIVAS_STATIC_EXPORT') && getenv('NIVAS_STATIC_EXPORT') === '1') {
     define('NIVAS_STATIC_EXPORT', true);
@@ -154,29 +155,52 @@ function nivas_asset(string $relativePath): string
 }
 
 /**
- * Return the homepage showcase video URL (or empty string if omitted from a size-limited static build).
+ * Return the homepage showcase YouTube video ID when no direct VIDEO_URL override is set.
  */
-function nivas_video_url(): string
+function nivas_video_youtube_id(): string
 {
     if (VIDEO_URL !== '') {
-        return VIDEO_URL;
-    }
-    if (defined('NIVAS_STATIC_EXPORT')) {
-        $videoDiskPath = ROOT_DIR . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'videos' . DIRECTORY_SEPARATOR . 'video1.mp4';
-        if (!is_file($videoDiskPath) || filesize($videoDiskPath) > CF_MAX_ASSET_BYTES) {
-            return '';
+        if (preg_match('~(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})~', VIDEO_URL, $m)) {
+            return $m[1];
         }
+        return '';
     }
-    return nivas_asset('assets/videos/video1.mp4');
+    return SITE_HERO_YOUTUBE_ID;
 }
 
 /**
- * Return the absolute video URL for Schema.org VideoObject metadata.
+ * Return the homepage showcase video URL (YouTube embed URL by default, or direct VIDEO_URL override).
+ */
+function nivas_video_url(): string
+{
+    $ytId = nivas_video_youtube_id();
+    if ($ytId !== '') {
+        return 'https://www.youtube-nocookie.com/embed/' . $ytId
+            . '?autoplay=1&mute=1&loop=1&playlist=' . $ytId . '&playsinline=1&rel=0&enablejsapi=1';
+    }
+    return VIDEO_URL;
+}
+
+/**
+ * Return the canonical watch/content URL for Schema.org VideoObject metadata.
  */
 function nivas_abs_video_url(): string
 {
-    if (VIDEO_URL !== '') {
-        return VIDEO_URL;
+    $ytId = nivas_video_youtube_id();
+    if ($ytId !== '') {
+        return 'https://www.youtube.com/watch?v=' . $ytId;
     }
-    return nivas_abs_url('/assets/videos/video1.mp4');
+    return VIDEO_URL;
+}
+
+/**
+ * Return the embed URL for Schema.org VideoObject metadata when using YouTube.
+ */
+function nivas_video_embed_url(): string
+{
+    $ytId = nivas_video_youtube_id();
+    if ($ytId !== '') {
+        return 'https://www.youtube-nocookie.com/embed/' . $ytId;
+    }
+    return '';
 }

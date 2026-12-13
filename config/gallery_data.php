@@ -45,8 +45,8 @@ function nivas_gallery_items(): array
     $baseMedia = [
         // [
         //     'id' => 'video-brand-showcase',
-        //     'media_type' => 'video',
-        //     'src' => 'assets/videos/video1.mp4',
+        //     'media_type' => 'youtube',
+        //     'src' => 'e_7Co19A0-Q',
         //     'poster' => 'assets/images/hero-invisible-grill.jpg',
         //     'category' => 'invisible-grills',
         //     'category_label' => 'Invisible Grills',

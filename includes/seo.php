@@ -383,6 +383,9 @@ function nivas_build_schema_graph(array $seo): array
             'inLanguage' => 'en-IN',
             'publisher' => ['@id' => $orgId],
         ];
+        if (!empty($vid['embed_url'])) {
+            $videoObj['embedUrl'] = $vid['embed_url'];
+        }
         if (!empty($vid['duration'])) {
             $videoObj['duration'] = $vid['duration'];
         }

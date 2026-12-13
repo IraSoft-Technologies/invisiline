@@ -214,6 +214,7 @@ if ($route === '/') {
             'description' => 'Visual awareness video showcasing balcony safety nets, UV-stabilized Garware pigeon nets, stainless steel invisible grills, cloth hangers, sports nets and shade nets across India from ' . SITE_NAME . '.',
             'thumbnail' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
             'content_url' => nivas_abs_video_url(),
+            'embed_url' => nivas_video_embed_url(),
             'upload_date' => '2026-12-04T00:00:00+05:30',
         ];
     }

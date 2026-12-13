@@ -172,7 +172,7 @@ if (is_file($distDir . DIRECTORY_SEPARATOR . 'apple-touch-icon.png')) {
 }
 
 // 5. Copy static assets/ while respecting Cloudflare's 25 MiB per-file asset limit
-$ignoredAssetNames = ['.ds_store', 'thumbs.db', 'desktop.ini', 'video project 76.mp4', 'hero-awareness.mp4'];
+$ignoredAssetNames = ['.ds_store', 'thumbs.db', 'desktop.ini', 'video project 76.mp4', 'hero-awareness.mp4', 'video1.mp4'];
 $assetsSrcRoot = __DIR__ . DIRECTORY_SEPARATOR . 'assets';
 $assetsDestRoot = $distDir . DIRECTORY_SEPARATOR . 'assets';
 $copiedAssets = 0;

@@ -162,11 +162,11 @@ $serviceNavItems = [
     </div>
 
     <!-- SERVICE DROPDOWNS -->
-    <?php foreach ($serviceNavItems as $service): ?>
+    <?php foreach ($serviceNavItems as $navServiceItem): ?>
 
         <?php
-            $menuId = $service['id'] . '-dropdown-menu';
-            $serviceUrl = '/services/' . $service['slug'];
+            $menuId = $navServiceItem['id'] . '-dropdown-menu';
+            $serviceUrl = '/services/' . $navServiceItem['slug'];
         ?>
 
         <div class="nav-dropdown">
@@ -175,12 +175,12 @@ $serviceNavItems = [
 
                 <a href="<?= e(nivas_url($serviceUrl)) ?>"
                    class="nav-dropdown-trigger">
-                    <?= e($service['title']) ?>
+                    <?= e($navServiceItem['title']) ?>
                 </a>
 
                 <button type="button"
                         class="nav-submenu-toggle"
-                        aria-label="Toggle <?= e($service['title']) ?> submenu"
+                        aria-label="Toggle <?= e($navServiceItem['title']) ?> submenu"
                         aria-expanded="false"
                         aria-controls="<?= e($menuId) ?>">
 
@@ -205,15 +205,15 @@ $serviceNavItems = [
                  role="menu">
 
                 <div class="dropdown-heading">
-                    <strong><?= e($service['label']) ?></strong>
+                    <strong><?= e($navServiceItem['label']) ?></strong>
                     <small>Choose your city</small>
                 </div>
 
-                <?php foreach ($navLocations as $slug => $loc): ?>
+                <?php foreach ($navLocations as $navLocSlug => $navLoc): ?>
 
                     <?php
-                        $cityName = $navCityNames[$slug] ?? $loc['name'];
-                        $cityUrl = $serviceUrl . '/' . $slug;
+                        $cityName = $navCityNames[$navLocSlug] ?? $navLoc['name'];
+                        $cityUrl = $serviceUrl . '/' . $navLocSlug;
                     ?>
 
                     <a role="menuitem"
@@ -221,11 +221,11 @@ $serviceNavItems = [
 
                         <span>
                             <strong>
-                                <?= e($service['label']) ?> in <?= e($cityName) ?>
+                                <?= e($navServiceItem['label']) ?> in <?= e($cityName) ?>
                             </strong>
 
                             <small>
-                                <?= e($loc['state'] ?? '') ?>
+                                <?= e($navLoc['state'] ?? '') ?>
                             </small>
                         </span>
 
@@ -248,7 +248,7 @@ $serviceNavItems = [
                 <a role="menuitem"
                    class="dropdown-all"
                    href="<?= e(nivas_url($serviceUrl)) ?>">
-                    View All <?= e($service['title']) ?>
+                    View All <?= e($navServiceItem['title']) ?>
                     <span aria-hidden="true">→</span>
                 </a>
 

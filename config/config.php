@@ -41,6 +41,10 @@ define('GSC_SITE_VERIFICATION', is_string($envGscToken) ? trim($envGscToken) : '
 
 define('CF_MAX_ASSET_BYTES', 26000000);
 
+if (!defined('NIVAS_STATIC_EXPORT') && getenv('NIVAS_STATIC_EXPORT') === '1') {
+    define('NIVAS_STATIC_EXPORT', true);
+}
+
 $envVideoUrl = getenv('CF_VIDEO_URL');
 if (!is_string($envVideoUrl) || trim($envVideoUrl) === '') {
     $envVideoUrl = getenv('VIDEO_URL');

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "php build-cloudflare.php",
+    "build": "node build-cloudflare.mjs",
     "deploy": "wrangler deploy",
     "dev": "wrangler dev"
   },

@@ -176,8 +176,7 @@ function nivas_video_url(): string
     $ytId = nivas_video_youtube_id();
     if ($ytId !== '') {
         return 'https://www.youtube-nocookie.com/embed/' . $ytId
-            . '?autoplay=1&mute=1&loop=1&playlist=' . $ytId
-            . '&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&enablejsapi=1';
+            . '?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&enablejsapi=1';
     }
     return VIDEO_URL;
 }

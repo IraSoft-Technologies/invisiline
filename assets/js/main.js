@@ -23,29 +23,19 @@ document.addEventListener('DOMContentLoaded', function () {
   // 2. Hero Awareness Video Controls & Accessibility (YouTube iframe or native <video>)
   var heroVideo = document.getElementById('hero-awareness-video');
   var videoToggle = document.getElementById('hero-video-toggle');
-  if (heroVideo && videoToggle) {
-    var labelEl = videoToggle.querySelector('.vt-label');
-    var syncBtn = function (paused) {
-      videoToggle.classList.toggle('is-paused', paused);
-      videoToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      videoToggle.setAttribute('aria-label', paused ? 'Play awareness video' : 'Pause awareness video');
-      if (labelEl) labelEl.textContent = paused ? 'Play' : 'Pause';
-    };
-
+  if (heroVideo) {
     if (heroVideo.tagName === 'IFRAME') {
-      var ytPaused = prefersReduced;
       if (prefersReduced) {
         var reducedSrc = heroVideo.getAttribute('src') || '';
         if (reducedSrc.indexOf('autoplay=1') !== -1) {
           heroVideo.setAttribute('src', reducedSrc.replace('autoplay=1', 'autoplay=0'));
         }
       }
-      syncBtn(ytPaused);
 
-      var sendYtCommand = function (funcName) {
+      var sendYtCommand = function (funcName, args) {
         if (!heroVideo.contentWindow) return;
         heroVideo.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: funcName, args: '' }),
+          JSON.stringify({ event: 'command', func: funcName, args: args || '' }),
           '*'
         );
       };
@@ -63,32 +53,23 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!ev || typeof ev.data !== 'string' || ev.origin.indexOf('youtube') === -1) return;
         try {
           var payload = JSON.parse(ev.data);
-          if (payload && payload.event === 'infoDelivery' && payload.info && typeof payload.info.playerState === 'number') {
-            if (payload.info.playerState === 1) {
-              ytPaused = false;
-              syncBtn(false);
-            } else if (payload.info.playerState === 2 || payload.info.playerState === 0) {
-              ytPaused = true;
-              syncBtn(true);
-            }
+          if (payload && payload.event === 'infoDelivery' && payload.info && payload.info.playerState === 0 && !prefersReduced) {
+            sendYtCommand('seekTo', [0, true]);
+            sendYtCommand('playVideo');
           }
         } catch (err) {
           // Ignore non-JSON postMessage events
         }
       });
+    } else if (videoToggle) {
+      var labelEl = videoToggle.querySelector('.vt-label');
+      var syncBtn = function (paused) {
+        videoToggle.classList.toggle('is-paused', paused);
+        videoToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        videoToggle.setAttribute('aria-label', paused ? 'Play awareness video' : 'Pause awareness video');
+        if (labelEl) labelEl.textContent = paused ? 'Play' : 'Pause';
+      };
 
-      videoToggle.addEventListener('click', function () {
-        if (ytPaused) {
-          sendYtCommand('playVideo');
-          ytPaused = false;
-          syncBtn(false);
-        } else {
-          sendYtCommand('pauseVideo');
-          ytPaused = true;
-          syncBtn(true);
-        }
-      });
-    } else {
       if (prefersReduced) {
         heroVideo.pause();
         syncBtn(true);
@@ -121,6 +102,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       heroVideo.addEventListener('play', function () { syncBtn(false); });
       heroVideo.addEventListener('pause', function () { syncBtn(true); });
+    } else if (prefersReduced) {
+      heroVideo.pause();
     }
   }
 

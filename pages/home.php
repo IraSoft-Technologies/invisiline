@@ -25,8 +25,8 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
         loading="eager"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
       ></iframe>
+      <div class="live-video-shield" aria-hidden="true"></div>
     <?php elseif ($heroVideoSrc !== ''): ?>
       <video
         id="hero-awareness-video"
@@ -46,11 +46,6 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
         Your browser does not support the video tag.
       </video>
     <?php endif; ?>
-    <button type="button" class="video-toggle-btn live-video-control" id="hero-video-toggle" aria-label="Pause awareness video" aria-pressed="false">
-      <span class="vt-icon-pause" aria-hidden="true">&#10074;&#10074;</span>
-      <span class="vt-icon-play" aria-hidden="true">&#9654;</span>
-      <span class="vt-label">Pause</span>
-    </button>
   </div>
 </section>
 

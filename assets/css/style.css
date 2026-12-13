@@ -617,6 +617,13 @@ p {
   pointer-events: none;
 }
 
+.live-video-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+}
+
 .live-video-control {
   position: absolute;
   right: 0.9rem;

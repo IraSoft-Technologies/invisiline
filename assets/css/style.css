@@ -590,8 +590,10 @@ p {
 }
 
 .live-video-wrap {
+  --live-video-h: clamp(220px, min(56.25vw, 76vh), 740px);
   position: relative;
   width: 100%;
+  height: var(--live-video-h);
   background: #000000;
   overflow: hidden;
 }
@@ -599,21 +601,20 @@ p {
 .live-video-el {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: clamp(220px, 76vh, 740px);
+  height: 100%;
   object-fit: cover;
   background: #000000;
 }
 
 .live-video-iframe {
-  aspect-ratio: 16 / 9;
-  min-height: 220px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(var(--live-video-h) * 16 / 9));
+  height: max(var(--live-video-h), 56.25vw);
+  transform: translate(-50%, -50%);
   border: 0;
-}
-
-.live-video-wrap:has(.live-video-iframe) .live-video-control {
-  top: auto;
-  bottom: 3.25rem;
+  pointer-events: none;
 }
 
 .live-video-control {

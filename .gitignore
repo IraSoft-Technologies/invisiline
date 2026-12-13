@@ -3,6 +3,11 @@ storage/leads/
 storage/sessions/
 storage/uploads/
 
+# Cloudflare Workers build output & local Wrangler state
+dist/
+node_modules/
+.wrangler/
+
 # Unused / oversized raw video assets (active homepage video is assets/videos/video1.mp4)
 assets/videos/Video Project 76.mp4
 assets/videos/hero-awareness.mp4

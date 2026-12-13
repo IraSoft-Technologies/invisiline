@@ -26,7 +26,10 @@ $homeFaqs = array_slice(nivas_faqs(), 0, 6);
       width="1920"
       height="1080"
     >
-      <source src="<?= e(nivas_asset('assets/videos/video1.mp4')) ?>" type="video/mp4">
+      <?php $heroVideoSrc = nivas_video_url(); ?>
+      <?php if ($heroVideoSrc !== ''): ?>
+      <source src="<?= e($heroVideoSrc) ?>" type="video/mp4">
+      <?php endif; ?>
       Your browser does not support the video tag.
     </video>
     <button type="button" class="video-toggle-btn live-video-control" id="hero-video-toggle" aria-label="Pause awareness video" aria-pressed="false">

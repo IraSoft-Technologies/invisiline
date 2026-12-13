@@ -39,6 +39,14 @@ define('GA4_MEASUREMENT_ID', is_string($envGa4Id) ? trim($envGa4Id) : '');
 $envGscToken = getenv('GSC_SITE_VERIFICATION');
 define('GSC_SITE_VERIFICATION', is_string($envGscToken) ? trim($envGscToken) : '');
 
+define('CF_MAX_ASSET_BYTES', 26000000);
+
+$envVideoUrl = getenv('CF_VIDEO_URL');
+if (!is_string($envVideoUrl) || trim($envVideoUrl) === '') {
+    $envVideoUrl = getenv('VIDEO_URL');
+}
+define('VIDEO_URL', is_string($envVideoUrl) ? trim($envVideoUrl) : '');
+
 define('ROOT_DIR', dirname(__DIR__));
 $defaultStorageDir = ROOT_DIR . DIRECTORY_SEPARATOR . 'storage';
 $isVercelRuntime = defined('NIVAS_VERCEL_RUNTIME') || getenv('VERCEL') === '1';
@@ -62,7 +70,7 @@ function nivas_base_path(): string
         return $basePath;
     }
 
-    if (PHP_SAPI === 'cli-server' || defined('NIVAS_VERCEL_RUNTIME')) {
+    if (PHP_SAPI === 'cli-server' || PHP_SAPI === 'cli' || defined('NIVAS_VERCEL_RUNTIME') || defined('NIVAS_STATIC_EXPORT')) {
         $basePath = '';
         return $basePath;
     }
@@ -139,4 +147,32 @@ function nivas_asset(string $relativePath): string
     $diskPath = ROOT_DIR . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
     $version = is_file($diskPath) ? (string) filemtime($diskPath) : '1';
     return nivas_url('/' . $relative) . '?v=' . $version;
+}
+
+/**
+ * Return the homepage showcase video URL (or empty string if omitted from a size-limited static build).
+ */
+function nivas_video_url(): string
+{
+    if (VIDEO_URL !== '') {
+        return VIDEO_URL;
+    }
+    if (defined('NIVAS_STATIC_EXPORT')) {
+        $videoDiskPath = ROOT_DIR . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'videos' . DIRECTORY_SEPARATOR . 'video1.mp4';
+        if (!is_file($videoDiskPath) || filesize($videoDiskPath) > CF_MAX_ASSET_BYTES) {
+            return '';
+        }
+    }
+    return nivas_asset('assets/videos/video1.mp4');
+}
+
+/**
+ * Return the absolute video URL for Schema.org VideoObject metadata.
+ */
+function nivas_abs_video_url(): string
+{
+    if (VIDEO_URL !== '') {
+        return VIDEO_URL;
+    }
+    return nivas_abs_url('/assets/videos/video1.mp4');
 }

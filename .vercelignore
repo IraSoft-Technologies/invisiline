@@ -6,6 +6,14 @@ Caddyfile
 README.md
 router.php
 docs
+dist
+node_modules
+.wrangler
+src
+build-cloudflare.php
+package.json
+package-lock.json
+wrangler.jsonc
 .env
 .env.*
 *.log

@@ -28,8 +28,8 @@ if ($route === '') {
 }
 
 // Block direct web access to private PHP internals, dotfiles, docs, storage, and config files
-if (preg_match('#^/(\.(?!well-known(/|$))[^/]*|api|config|docs|includes|pages|storage)(/|$)#i', $rawRoute)
-    || preg_match('#^/(Caddyfile|Dockerfile|README\.md|router\.php|vercel\.json|sitemap\.php|robots\.php)$#i', $rawRoute)
+if (preg_match('#^/(\.(?!well-known(/|$))[^/]*|api|config|dist|docs|includes|node_modules|pages|src|storage)(/|$)#i', $rawRoute)
+    || preg_match('#^/(Caddyfile|Dockerfile|README\.md|build-cloudflare\.php|package(-lock)?\.json|router\.php|vercel\.json|wrangler\.(jsonc|toml)|sitemap\.php|robots\.php)$#i', $rawRoute)
 ) {
     http_response_code(403);
     header('Content-Type: text/plain; charset=UTF-8');
@@ -207,14 +207,16 @@ if ($route === '/') {
         'canonical' => nivas_abs_url('/'),
         'preload_hero' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
         'faqs' => $homeFaqs,
-        'video' => [
+    ];
+    if (nivas_video_url() !== '') {
+        $seo['video'] = [
             'name' => SITE_NAME . ' — Safety Nets, Pigeon Nets & Invisible Grills Showcase',
             'description' => 'Visual awareness video showcasing balcony safety nets, UV-stabilized Garware pigeon nets, stainless steel invisible grills, cloth hangers, sports nets and shade nets across India from ' . SITE_NAME . '.',
             'thumbnail' => nivas_abs_url('/assets/images/hero-invisible-grill.jpg'),
-            'content_url' => nivas_abs_url('/assets/videos/video1.mp4'),
+            'content_url' => nivas_abs_video_url(),
             'upload_date' => '2026-12-04T00:00:00+05:30',
-        ],
-    ];
+        ];
+    }
 } elseif ($route === '/about-us') {
     $activeNav = 'about';
     $pageTemplate = __DIR__ . '/pages/about.php';

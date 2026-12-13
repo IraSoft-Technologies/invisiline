@@ -19,11 +19,11 @@
       "continue": true
     },
     {
-      "src": "^/(\\.(?!well-known(/|$))[^/]*|api|config|docs|includes|pages|storage)(/.*)?$",
+      "src": "^/(\\.(?!well-known(/|$))[^/]*|api|config|dist|docs|includes|node_modules|pages|src|storage)(/.*)?$",
       "dest": "/api/index.php"
     },
     {
-      "src": "^/(Caddyfile|Dockerfile|README\\.md|router\\.php|vercel\\.json|.*\\.php)$",
+      "src": "^/(Caddyfile|Dockerfile|README\\.md|package(-lock)?\\.json|router\\.php|vercel\\.json|wrangler\\.(jsonc|toml)|.*\\.php)$",
       "dest": "/api/index.php"
     },
     {

@@ -1,0 +1,13 @@
+{
+  "name": "invisiline-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "php build-cloudflare.php",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

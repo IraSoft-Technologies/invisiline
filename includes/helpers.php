@@ -48,7 +48,7 @@ function nivas_render_email_links(string $separator = '<br>'): string
 
 function nivas_start_session(): void
 {
-    if (session_status() === PHP_SESSION_ACTIVE || headers_sent()) {
+    if (PHP_SAPI === 'cli' || defined('NIVAS_STATIC_EXPORT') || session_status() === PHP_SESSION_ACTIVE || headers_sent()) {
         return;
     }
 
@@ -80,6 +80,9 @@ function nivas_start_session(): void
 
 function nivas_csrf_token(): string
 {
+    if (PHP_SAPI === 'cli' || defined('NIVAS_STATIC_EXPORT')) {
+        return '';
+    }
     nivas_start_session();
     if (empty($_SESSION['nivas_csrf'])) {
         $cookieToken = $_COOKIE['nivas_csrf'] ?? '';

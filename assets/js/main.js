@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
     onScroll();
   }
 
-  // 2. Hero Awareness Video Controls & Accessibility (YouTube iframe or native <video>)
+  // 2. Hero Awareness Video Controls & Accessibility (YouTube IFrame API or native <video>)
   var heroVideo = document.getElementById('hero-awareness-video');
   var videoToggle = document.getElementById('hero-video-toggle');
   if (heroVideo) {
@@ -30,37 +30,45 @@ document.addEventListener('DOMContentLoaded', function () {
         if (reducedSrc.indexOf('autoplay=1') !== -1) {
           heroVideo.setAttribute('src', reducedSrc.replace('autoplay=1', 'autoplay=0'));
         }
-      }
+      } else {
+        var initHeroYtPlayer = function () {
+          if (!window.YT || !window.YT.Player) return;
+          new window.YT.Player('hero-awareness-video', {
+            events: {
+              onReady: function (ev) {
+                try {
+                  ev.target.mute();
+                  ev.target.playVideo();
+                } catch (err) {}
+              },
+              onStateChange: function (ev) {
+                if (ev && ev.data === 0) {
+                  try {
+                    ev.target.seekTo(0, true);
+                    ev.target.playVideo();
+                  } catch (err) {}
+                }
+              },
+            },
+          });
+        };
 
-      var sendYtCommand = function (funcName, args) {
-        if (!heroVideo.contentWindow) return;
-        heroVideo.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: funcName, args: args || '' }),
-          '*'
-        );
-      };
-
-      heroVideo.addEventListener('load', function () {
-        if (heroVideo.contentWindow) {
-          heroVideo.contentWindow.postMessage(
-            JSON.stringify({ event: 'listening', id: 'hero-awareness-video' }),
-            '*'
-          );
-        }
-      });
-
-      window.addEventListener('message', function (ev) {
-        if (!ev || typeof ev.data !== 'string' || ev.origin.indexOf('youtube') === -1) return;
-        try {
-          var payload = JSON.parse(ev.data);
-          if (payload && payload.event === 'infoDelivery' && payload.info && payload.info.playerState === 0 && !prefersReduced) {
-            sendYtCommand('seekTo', [0, true]);
-            sendYtCommand('playVideo');
+        if (window.YT && window.YT.Player) {
+          initHeroYtPlayer();
+        } else {
+          var prevYtReady = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = function () {
+            if (typeof prevYtReady === 'function') prevYtReady();
+            initHeroYtPlayer();
+          };
+          if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+            var ytApiScript = document.createElement('script');
+            ytApiScript.src = 'https://www.youtube.com/iframe_api';
+            ytApiScript.async = true;
+            document.head.appendChild(ytApiScript);
           }
-        } catch (err) {
-          // Ignore non-JSON postMessage events
         }
-      });
+      }
     } else if (videoToggle) {
       var labelEl = videoToggle.querySelector('.vt-label');
       var syncBtn = function (paused) {

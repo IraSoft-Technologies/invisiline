@@ -1,0 +1,1259 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   INVISILINE - PREMIUM ABOUT US DESIGN
+========================================= */
+
+.inva-about {
+    --inva-green: #073d35;
+    --inva-dark: #102d27;
+    --inva-gold: #e99b16;
+    --inva-gold-light: #ffce68;
+    --inva-text: #56665f;
+    --inva-cream: #f8f7f2;
+    --inva-white: #ffffff;
+    --inva-border: #dce5df;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 100px 24px;
+    background:
+        radial-gradient(circle at 0% 10%, #e6efe6 0%, transparent 25%),
+        radial-gradient(circle at 100% 50%, #fff1d7 0%, transparent 22%),
+        var(--inva-cream);
+    font-family: 'Manrope', sans-serif;
+    color: var(--inva-text);
+}
+
+.inva-about *,
+.inva-about *::before,
+.inva-about *::after {
+    box-sizing: border-box;
+}
+
+.inva-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.inva-about h2,
+.inva-about h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.inva-about strong {
+    color: var(--inva-green);
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: rgba(233, 155, 22, 0.35);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+}
+
+/* Premium Header */
+
+.inva-header {
+    max-width: 950px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.inva-eyebrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #93600b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.inva-eyebrow span {
+    width: 38px;
+    height: 2px;
+    background: var(--inva-gold);
+}
+
+.inva-header h2 {
+    margin: 24px 0 20px;
+    font-size: clamp(32px, 4.5vw, 60px);
+    line-height: 1.18;
+    letter-spacing: -2px;
+    color: var(--inva-green);
+    font-weight: 800;
+}
+
+.inva-header h2 span {
+    display: block;
+    color: #a96a08;
+}
+
+.inva-header p {
+    max-width: 720px;
+    margin: auto;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Introduction Grid */
+
+.inva-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 65px;
+    align-items: center;
+}
+
+.inva-visual {
+    position: relative;
+    min-width: 0;
+    padding: 15px 20px 35px 0;
+    isolation: isolate;
+}
+
+.inva-image-frame {
+    position: relative;
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px 95px 12px 12px;
+    background: #e7eee8;
+    border: 7px solid white;
+    box-shadow: 0 25px 60px rgba(7, 61, 53, 0.14);
+}
+
+.inva-image-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.8s ease;
+}
+
+.inva-image-frame:hover img {
+    transform: scale(1.025);
+}
+
+.inva-image-corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 15px;
+    left: 20px;
+    border: 2px solid var(--inva-gold);
+    border-radius: 12px 95px 12px 12px;
+    z-index: -1;
+}
+
+.inva-image-label {
+    position: absolute;
+    top: 38px;
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 16px;
+    border-radius: 5px;
+    background: var(--inva-green);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(7, 61, 53, 0.15);
+}
+
+.inva-image-label i {
+    color: var(--inva-gold-light);
+}
+
+.inva-floating-brand {
+    position: absolute;
+    bottom: 0;
+    left: 35px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    background: white;
+    border-left: 5px solid var(--inva-gold);
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(7, 61, 53, 0.15);
+}
+
+.inva-floating-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--inva-green);
+    color: var(--inva-gold-light);
+    font-size: 28px;
+}
+
+.inva-floating-brand h3 {
+    color: var(--inva-green);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 5px;
+}
+
+.inva-floating-brand h3 span {
+    color: var(--inva-gold);
+}
+
+.inva-floating-brand p {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Main Content */
+
+.inva-content {
+    min-width: 0;
+}
+
+.inva-small-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #98610b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    line-height: 1.7;
+}
+
+.inva-small-heading i {
+    color: var(--inva-gold);
+    font-size: 16px;
+}
+
+.inva-content > h3 {
+    margin: 17px 0 24px;
+    color: var(--inva-green);
+    font-size: clamp(27px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.inva-content > h3 span {
+    display: block;
+    color: #a96a08;
+}
+
+.inva-content > p {
+    font-size: 15px;
+    line-height: 1.95;
+    margin: 0 0 18px;
+}
+
+/* Product Highlights */
+
+.inva-product-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 15px;
+    margin: 27px 0;
+    padding: 22px 0;
+    border-top: 1px solid var(--inva-border);
+    border-bottom: 1px solid var(--inva-border);
+}
+
+.inva-product-points > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12px;
+    line-height: 1.7;
+    font-weight: 800;
+    color: var(--inva-green);
+}
+
+.inva-product-points i {
+    color: #b77b17;
+    font-size: 15px;
+    margin-top: 3px;
+}
+
+/* CTA Buttons */
+
+.inva-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    align-items: stretch;
+}
+
+.inva-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 15px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.inva-primary {
+    background: var(--inva-green);
+    color: white;
+    border: 1px solid var(--inva-green);
+    box-shadow: 0 10px 25px rgba(7, 61, 53, 0.15);
+}
+
+.inva-primary > i:first-child {
+    font-size: 21px;
+    color: var(--inva-gold-light);
+}
+
+.inva-primary span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inva-primary small {
+    color: #d0dfd7;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.inva-primary:hover {
+    background: var(--inva-dark);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.inva-secondary {
+    color: var(--inva-green);
+    background: transparent;
+    border: 1px solid var(--inva-green);
+}
+
+.inva-secondary i {
+    font-size: 22px;
+}
+
+.inva-secondary:hover {
+    background: var(--inva-green);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* Brand Strip */
+
+.inva-brand-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 70px 0 55px;
+    background: var(--inva-green);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(7, 61, 53, 0.12);
+}
+
+.inva-brand-strip > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px 16px;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    border-right: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.inva-brand-strip > div:last-child {
+    border-right: none;
+}
+
+.inva-brand-strip i {
+    font-size: 25px;
+    color: var(--inva-gold-light);
+}
+
+/* Mission, Vision and Promise */
+
+.inva-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.inva-value-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 35px 30px;
+    border: 1px solid var(--inva-border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 8px 30px rgba(7, 61, 53, 0.04);
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.inva-value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(7, 61, 53, 0.12);
+}
+
+.inva-value-number {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 95px;
+    font-weight: 800;
+    line-height: 1;
+    color: #edf2ee;
+    z-index: -1;
+}
+
+.inva-value-icon {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+    background: #edf4ee;
+    color: var(--inva-green);
+    border-radius: 14px;
+    font-size: 29px;
+}
+
+.inva-card-label {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 800;
+    color: #98610b;
+}
+
+.inva-value-card h3 {
+    font-size: 28px;
+    color: var(--inva-green);
+    margin: 10px 0 16px;
+    font-weight: 800;
+}
+
+.inva-value-card p {
+    font-size: 14px;
+    line-height: 1.95;
+    margin: 0 0 25px;
+}
+
+.inva-card-line {
+    width: 45px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--inva-gold);
+    transition: width 0.5s ease;
+}
+
+.inva-value-card:hover .inva-card-line {
+    width: 100%;
+}
+
+.inva-value-featured {
+    background: linear-gradient(145deg, #073d35, #125c4c);
+    border-color: transparent;
+    color: #d6e4dc;
+}
+
+.inva-value-featured h3 {
+    color: white;
+}
+
+.inva-value-featured strong,
+.inva-value-featured .inva-card-label {
+    color: var(--inva-gold-light);
+}
+
+.inva-value-featured .inva-value-number {
+    color: rgba(255, 255, 255, 0.06);
+}
+
+.inva-value-featured .inva-value-icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--inva-gold-light);
+}
+
+/* Section Headings */
+
+.inva-section-heading {
+    max-width: 760px;
+    text-align: center;
+    margin: 85px auto 40px;
+}
+
+.inva-section-heading h2,
+.inva-material-intro h2 {
+    color: var(--inva-green);
+    font-size: clamp(28px, 3.5vw, 43px);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 15px 0;
+}
+
+.inva-section-heading h2 span,
+.inva-material-intro h2 span {
+    color: #a96a08;
+}
+
+.inva-section-heading p,
+.inva-material-intro p {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Advantages Grid */
+
+.inva-advantages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.inva-feature {
+    position: relative;
+    padding: 28px 23px;
+    background: white;
+    border: 1px solid var(--inva-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.inva-feature::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    top: 0;
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        var(--inva-green),
+        var(--inva-gold)
+    );
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.inva-feature:hover::before {
+    transform: scaleX(1);
+}
+
+.inva-feature:hover {
+    transform: translateY(-7px);
+    border-color: #b7cfc0;
+    box-shadow: 0 15px 35px rgba(7, 61, 53, 0.09);
+}
+
+.inva-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 57px;
+    height: 57px;
+    background: #edf4ee;
+    border-radius: 12px;
+    color: var(--inva-green);
+    font-size: 24px;
+    transition: all 0.4s ease;
+}
+
+.inva-feature:hover .inva-feature-icon {
+    color: var(--inva-gold-light);
+    background: var(--inva-green);
+    transform: rotate(-6deg);
+}
+
+.inva-feature h3 {
+    color: var(--inva-green);
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 800;
+    margin: 20px 0 12px;
+}
+
+.inva-feature p {
+    font-size: 13px;
+    line-height: 1.95;
+    margin: 0;
+}
+
+/* Technical Product Section */
+
+.inva-materials {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 45px;
+    align-items: center;
+    margin-top: 75px;
+    padding: 45px;
+    border: 1px solid #e5d8bb;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fffdf6, #f1f4eb);
+}
+
+.inva-material-intro h2 span {
+    display: block;
+}
+
+.inva-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--inva-green);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    padding-bottom: 8px;
+    margin-top: 15px;
+    border-bottom: 2px solid var(--inva-gold);
+}
+
+.inva-text-link i {
+    transition: transform 0.3s ease;
+}
+
+.inva-text-link:hover i {
+    transform: translateX(5px);
+}
+
+.inva-material-list {
+    display: grid;
+    gap: 15px;
+}
+
+.inva-material-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid var(--inva-border);
+    transition: transform 0.35s ease;
+}
+
+.inva-material-row:hover {
+    transform: translateX(5px);
+}
+
+.inva-material-tag {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--inva-green);
+    color: var(--inva-gold-light);
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.inva-material-row h3 {
+    color: var(--inva-green);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.inva-material-row p {
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* Installation Process */
+
+.inva-process {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.inva-step {
+    position: relative;
+    padding: 32px 24px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid var(--inva-border);
+    text-align: center;
+    transition: transform 0.35s ease;
+}
+
+.inva-step:hover {
+    transform: translateY(-6px);
+}
+
+.inva-step-number {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    color: #dce6dd;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.inva-step-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    background: #edf4ee;
+    color: var(--inva-green);
+    border: 1px solid #d5e5d8;
+    border-radius: 50%;
+    font-size: 28px;
+    transition: all 0.35s ease;
+}
+
+.inva-step:hover .inva-step-icon {
+    background: var(--inva-green);
+    color: var(--inva-gold-light);
+}
+
+.inva-step h3 {
+    color: var(--inva-green);
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.inva-step p {
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* Brand Statement */
+
+.inva-statement {
+    position: relative;
+    margin-top: 65px;
+    padding: 45px 35px;
+    text-align: center;
+    background: #e8efe6;
+    border-radius: 16px;
+    border-top: 3px solid var(--inva-gold);
+}
+
+.inva-statement > i {
+    font-size: 42px;
+    color: #b97d16;
+}
+
+.inva-statement blockquote {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0;
+    border: none;
+    color: var(--inva-green);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(19px, 2.5vw, 29px);
+    line-height: 1.65;
+    font-weight: 700;
+}
+
+.inva-statement > span {
+    color: #93600b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Service Network */
+
+.inva-network {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 45px;
+    margin-top: 65px;
+    padding: 50px;
+    background: linear-gradient(135deg, #052f29, #0d5143);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(7, 61, 53, 0.15);
+}
+
+.inva-network::before {
+    content: "";
+    position: absolute;
+    top: -160px;
+    right: -100px;
+    width: 450px;
+    height: 450px;
+    border: 65px solid rgba(255, 255, 255, 0.035);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.inva-network-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--inva-gold-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.inva-network-content h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.25;
+    font-weight: 800;
+    color: white;
+    margin: 20px 0;
+}
+
+.inva-network-content h2 span {
+    display: block;
+    color: var(--inva-gold-light);
+}
+
+.inva-network-content p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #d1e2d8;
+}
+
+.inva-network strong {
+    color: var(--inva-gold-light);
+}
+
+.inva-location-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.inva-location-grid span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #e3eee7;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.inva-location-grid span i {
+    color: var(--inva-gold-light);
+}
+
+.inva-location-grid span:hover {
+    background: rgba(255, 255, 255, 0.13);
+    transform: translateY(-3px);
+}
+
+/* Contact Card */
+
+.inva-contact {
+    padding: 32px 25px;
+    border-radius: 16px;
+    background: #fffdf7;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.inva-contact-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--inva-green);
+    color: var(--inva-gold-light);
+    font-size: 27px;
+    animation: invaPulse 3s infinite;
+}
+
+@keyframes invaPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(7, 61, 53, 0.18);
+    }
+
+    50% {
+        box-shadow: 0 0 0 13px rgba(7, 61, 53, 0);
+    }
+}
+
+.inva-contact > span {
+    color: #98610b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.inva-contact h3 {
+    color: var(--inva-green);
+    font-size: 26px;
+    line-height: 1.4;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.inva-contact p {
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0 0 20px;
+}
+
+.inva-contact-phone {
+    display: block;
+    color: var(--inva-green);
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-weight: 800;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.inva-contact-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 14px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ffd675, #e99b16);
+    color: var(--inva-dark);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: all 0.35s ease;
+}
+
+.inva-contact-btn:hover {
+    background: var(--inva-green);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.inva-contact > small {
+    display: block;
+    margin-top: 18px;
+    color: var(--inva-text);
+    font-size: 10px;
+    line-height: 1.6;
+    font-weight: 700;
+}
+
+/* Smooth Reveal Animation */
+
+.inva-about.inva-animation-ready .inva-reveal {
+    opacity: 0;
+    translate: 0 30px;
+    transition:
+        opacity 0.8s ease,
+        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+    transition-delay: var(--inva-delay, 0ms);
+}
+
+.inva-about.inva-animation-ready .inva-reveal.inva-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.inva-about a:focus-visible {
+    outline: 3px solid var(--inva-gold);
+    outline-offset: 5px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .inva-about {
+        padding: 75px 20px;
+    }
+
+    .inva-intro {
+        gap: 35px;
+    }
+
+    .inva-image-frame {
+        min-height: 480px;
+    }
+
+    .inva-advantages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inva-brand-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inva-brand-strip > div {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .inva-materials {
+        padding: 30px;
+        gap: 25px;
+    }
+
+    .inva-network {
+        padding: 35px;
+        gap: 25px;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .inva-about {
+        padding: 55px 16px;
+    }
+
+    .inva-header {
+        margin-bottom: 35px;
+    }
+
+    .inva-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        gap: 8px;
+    }
+
+    .inva-eyebrow span {
+        width: 20px;
+    }
+
+    .inva-header h2 {
+        letter-spacing: -0.8px;
+    }
+
+    .inva-header p {
+        font-size: 14px;
+    }
+
+    .inva-intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .inva-visual {
+        padding: 10px 12px 30px 0;
+    }
+
+    .inva-image-frame {
+        min-height: 0;
+        border-width: 4px;
+        border-radius: 10px 55px 10px 10px;
+    }
+
+    .inva-image-corner {
+        left: 12px;
+        border-radius: 10px 55px 10px 10px;
+    }
+
+    .inva-image-label {
+        top: 20px;
+        left: 10px;
+        font-size: 8px;
+        padding: 9px 11px;
+    }
+
+    .inva-floating-brand {
+        left: 15px;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .inva-floating-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 21px;
+    }
+
+    .inva-floating-brand h3 {
+        font-size: 23px;
+    }
+
+    .inva-floating-brand p {
+        font-size: 9px;
+    }
+
+    .inva-content > p {
+        font-size: 14px;
+    }
+
+    .inva-values {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .inva-brand-strip {
+        margin: 40px 0 35px;
+    }
+
+    .inva-brand-strip > div {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 12px;
+        font-size: 11px;
+    }
+
+    .inva-value-card {
+        padding: 28px 23px;
+    }
+
+    .inva-section-heading {
+        margin: 55px auto 28px;
+    }
+
+    .inva-materials {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 45px;
+        padding: 25px 18px;
+    }
+
+    .inva-process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .inva-step {
+        padding: 25px 15px;
+    }
+
+    .inva-network {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 40px;
+        padding: 28px 20px;
+    }
+
+    .inva-statement {
+        margin-top: 40px;
+        padding: 30px 20px;
+    }
+
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 480px) {
+
+    .inva-about {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .inva-product-points {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+    }
+
+    .inva-actions {
+        flex-direction: column;
+    }
+
+    .inva-button {
+        width: 100%;
+    }
+
+    .inva-advantages {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .inva-feature {
+        padding: 25px 22px;
+    }
+
+    .inva-material-row {
+        gap: 13px;
+        padding: 17px 13px;
+    }
+
+    .inva-material-tag {
+        width: 48px;
+        height: 48px;
+        font-size: 19px;
+    }
+
+    .inva-material-row h3 {
+        font-size: 15px;
+    }
+
+    .inva-material-row p {
+        font-size: 12px;
+    }
+
+    .inva-process {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inva-contact {
+        padding: 25px 15px;
+    }
+
+    .inva-location-grid span {
+        font-size: 11px;
+        padding: 9px 10px;
+    }
+
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .inva-about *,
+    .inva-about *::before,
+    .inva-about *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .inva-about.inva-animation-ready .inva-reveal {
+        opacity: 1;
+        translate: none;
+    }
+
+}

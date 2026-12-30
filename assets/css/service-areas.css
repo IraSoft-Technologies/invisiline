@@ -1,0 +1,931 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ================= LOCATIONS SECTION ================= */
+
+.ivloc-section {
+    --ivloc-navy: #10263e;
+    --ivloc-teal: #008b83;
+    --ivloc-green: #10b981;
+    --ivloc-text: #536477;
+    --ivloc-border: #e0e9ef;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 100px 20px;
+    background: linear-gradient(
+        145deg, #f4f8fc 0%, #ffffff 45%, #edf8f5 100%
+    );
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--ivloc-navy);
+}
+
+.ivloc-section *,
+.ivloc-section *::before,
+.ivloc-section *::after {
+    box-sizing: border-box;
+}
+
+.ivloc-section [hidden] {
+    display: none !important;
+}
+
+.ivloc-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ================= BACKGROUND EFFECTS ================= */
+
+.ivloc-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    opacity: .35;
+    z-index: -1;
+}
+
+.ivloc-glow-one {
+    background: #b9dfff;
+    top: -180px;
+    left: -160px;
+}
+
+.ivloc-glow-two {
+    background: #a7f3d0;
+    right: -180px;
+    bottom: 100px;
+}
+
+/* ================= SECTION HEADING ================= */
+
+.ivloc-heading {
+    max-width: 880px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.ivloc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: #e6f5f1;
+    border: 1px solid #c9e9df;
+    border-radius: 50px;
+    color: #087e70;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ivloc-live-dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+}
+
+.ivloc-live-dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 1px solid #10b981;
+    border-radius: 50%;
+    animation: ivlocPulse 2s infinite;
+}
+
+@keyframes ivlocPulse {
+    0% {
+        transform: scale(.7);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+.ivloc-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -2px;
+    margin: 22px 0 18px;
+    color: var(--ivloc-navy);
+}
+
+.ivloc-heading h2 span {
+    background: linear-gradient(110deg, #007b83, #10b981);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ivloc-heading p {
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--ivloc-text);
+    margin: 0;
+}
+
+.ivloc-heading p strong,
+.ivloc-card-body p strong,
+.ivloc-answer-panel p strong {
+    color: #087c76;
+    font-weight: 700;
+}
+
+/* ================= COVERAGE STATS ================= */
+
+.ivloc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: rgba(255, 255, 255, .85);
+    border: 1px solid var(--ivloc-border);
+    border-radius: 22px;
+    padding: 25px 15px;
+    margin-bottom: 38px;
+    box-shadow: 0 12px 40px rgba(16, 38, 62, .045);
+}
+
+.ivloc-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px;
+    text-align: center;
+}
+
+.ivloc-stat:not(:last-child) {
+    border-right: 1px solid #e2e9ef;
+}
+
+.ivloc-stat strong {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(22px, 3vw, 35px);
+    color: #087f78;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.ivloc-stat span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* ================= CITY GRID ================= */
+
+.ivloc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.ivloc-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--ivloc-border);
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 15px 45px rgba(16, 38, 62, .06);
+    transition: transform .4s ease,
+                box-shadow .4s ease,
+                border-color .4s ease;
+}
+
+.ivloc-card:hover {
+    transform: translateY(-8px);
+    border-color: #80c9bc;
+    box-shadow: 0 25px 65px rgba(16, 38, 62, .12);
+}
+
+/* ================= CITY CARD HEADER ================= */
+
+.ivloc-card-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 28px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #102a43, #175b79);
+}
+
+.ivloc-header-teal {
+    background: linear-gradient(135deg, #064e55, #08968b);
+}
+
+.ivloc-header-green {
+    background: linear-gradient(135deg, #064e3b, #15956e);
+}
+
+.ivloc-card-header::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: radial-gradient(
+        rgba(255, 255, 255, .13) 1px,
+        transparent 1px
+    );
+    background-size: 19px 19px;
+    opacity: .65;
+    mask-image: linear-gradient(to left, #000, transparent);
+}
+
+.ivloc-card-header::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 50%;
+    right: -70px;
+    bottom: -110px;
+    box-shadow:
+        0 0 0 25px rgba(255, 255, 255, .035),
+        0 0 0 50px rgba(255, 255, 255, .025);
+}
+
+.ivloc-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.ivloc-pin {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, .12);
+    backdrop-filter: blur(10px);
+}
+
+.ivloc-pin svg {
+    width: 27px;
+    height: 27px;
+    animation: ivlocFloat 3s ease-in-out infinite;
+}
+
+@keyframes ivlocFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.ivloc-city-number {
+    font-family: 'Manrope', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(255, 255, 255, .18);
+}
+
+.ivloc-state {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #d2f6ef;
+}
+
+.ivloc-card-header h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin: 8px 0;
+    line-height: 1.2;
+}
+
+.ivloc-city-alias {
+    display: block;
+    font-size: 11px;
+    color: #e2f3f4;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* ================= CARD CONTENT ================= */
+
+.ivloc-card-body {
+    padding: 25px;
+}
+
+.ivloc-card-body > p {
+    min-height: 150px;
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--ivloc-text);
+    margin: 0 0 22px;
+}
+
+.ivloc-area-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 20px;
+    margin-bottom: 18px;
+    border-top: 1px solid #e8eef2;
+}
+
+.ivloc-area-heading h4 {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--ivloc-navy);
+}
+
+.ivloc-area-heading > span {
+    font-size: 10px;
+    font-weight: 700;
+    color: #087f78;
+    white-space: nowrap;
+}
+
+/* ================= LOCAL AREA LIST ================= */
+
+.ivloc-area-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.ivloc-area-list li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 10px 9px;
+    border: 1px solid #e5edf2;
+    border-radius: 8px;
+    background: #f7fafc;
+    font-size: 11px;
+    font-weight: 600;
+    color: #43566b;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    transition: background .3s ease,
+                border-color .3s ease,
+                color .3s ease,
+                transform .3s ease;
+}
+
+.ivloc-area-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    background: #14b8a6;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #e1f5ef;
+}
+
+.ivloc-area-list li:hover {
+    transform: translateY(-2px);
+    color: #087f78;
+    border-color: #99d7ca;
+    background: #eaf8f3;
+}
+
+.ivloc-extra:not([hidden]) {
+    animation: ivlocAreaEnter .4s ease both;
+}
+
+@keyframes ivlocAreaEnter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= EXPAND BUTTON ================= */
+
+.ivloc-expand {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    margin: 10px 0 16px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px dashed #dce6ec;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    color: #087f78;
+    cursor: pointer;
+}
+
+.ivloc-expand-icon {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #e8f6f2;
+    font-size: 19px;
+    line-height: 1;
+    transition: transform .3s ease;
+}
+
+.ivloc-expand[aria-expanded="true"] .ivloc-expand-icon {
+    transform: rotate(45deg);
+}
+
+/* ================= CITY CTA ================= */
+
+.ivloc-city-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 17px;
+    border-radius: 11px;
+    background: #10263e;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background .3s ease,
+                box-shadow .3s ease;
+}
+
+.ivloc-city-cta:hover {
+    background: #087f78;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(8, 127, 120, .2);
+}
+
+.ivloc-city-cta span {
+    font-size: 19px;
+    transition: transform .3s ease;
+}
+
+.ivloc-city-cta:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* ================= AEO ANSWER PANEL ================= */
+
+.ivloc-answer-panel {
+    margin-top: 45px;
+    padding: 38px;
+    background: #ffffff;
+    border: 1px solid var(--ivloc-border);
+    border-left: 4px solid #0d9488;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(16, 38, 62, .045);
+}
+
+.ivloc-answer-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #0d9488;
+}
+
+.ivloc-answer-panel h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(21px, 3vw, 29px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 12px 0 15px;
+    color: var(--ivloc-navy);
+}
+
+.ivloc-answer-panel p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: var(--ivloc-text);
+    margin: 0;
+}
+
+.ivloc-service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.ivloc-service-tags span {
+    padding: 9px 13px;
+    border: 1px solid #d5ebe5;
+    border-radius: 50px;
+    background: #edf8f4;
+    color: #087f78;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ================= FAQ ================= */
+
+.ivloc-faq {
+    max-width: 950px;
+    margin: 60px auto;
+}
+
+.ivloc-faq-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.ivloc-faq-heading > span {
+    color: #0d9488;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.ivloc-faq-heading h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 800;
+    color: var(--ivloc-navy);
+    margin: 10px 0;
+}
+
+.ivloc-faq-item {
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid var(--ivloc-border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: border-color .3s ease;
+}
+
+.ivloc-faq-item[open] {
+    border-color: #91cfc2;
+}
+
+.ivloc-faq-item summary {
+    position: relative;
+    list-style: none;
+    padding: 20px 55px 20px 22px;
+    cursor: pointer;
+    color: var(--ivloc-navy);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.ivloc-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.ivloc-faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0d9488;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.ivloc-faq-item[open] summary::after {
+    content: '−';
+}
+
+.ivloc-faq-item p {
+    margin: 0;
+    padding: 0 22px 22px;
+    color: var(--ivloc-text);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* ================= BOTTOM CTA ================= */
+
+.ivloc-bottom-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 42px;
+    border-radius: 24px;
+    background: linear-gradient(
+        120deg, #10263e, #075c61, #087f78
+    );
+    color: #ffffff;
+}
+
+.ivloc-bottom-cta::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 280px;
+    height: 280px;
+    right: -50px;
+    top: -120px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, .035),
+        0 0 0 70px rgba(255, 255, 255, .025);
+}
+
+.ivloc-cta-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #a7f3d0;
+}
+
+.ivloc-cta-content h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 800;
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+.ivloc-cta-content p {
+    max-width: 650px;
+    font-size: 13px;
+    line-height: 1.85;
+    color: #d5e9ed;
+    margin: 0;
+}
+
+.ivloc-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-shrink: 0;
+    padding: 17px 23px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #075c61;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .3s ease,
+                transform .3s ease;
+}
+
+.ivloc-contact-btn:hover {
+    background: #a7f3d0;
+    color: #064e3b;
+    transform: translateY(-3px);
+}
+
+.ivloc-contact-btn span {
+    font-size: 19px;
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+.ivloc-section a:focus-visible,
+.ivloc-section button:focus-visible,
+.ivloc-section summary:focus-visible {
+    outline: 3px solid #0d9488;
+    outline-offset: 4px;
+}
+
+/* ================= SCROLL ANIMATION ================= */
+
+.ivloc-section.ivloc-js .ivloc-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .75s ease,
+                transform .75s cubic-bezier(.2, .65, .3, 1);
+}
+
+.ivloc-section.ivloc-js .ivloc-reveal.ivloc-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ivloc-section.ivloc-js .ivloc-card.ivloc-visible:hover {
+    transform: translateY(-8px);
+}
+
+.ivloc-section.ivloc-js .ivloc-card:nth-child(2) {
+    transition-delay: .1s;
+}
+
+.ivloc-section.ivloc-js .ivloc-card:nth-child(3) {
+    transition-delay: .2s;
+}
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+    .ivloc-grid {
+        gap: 16px;
+    }
+
+    .ivloc-card-body {
+        padding: 18px;
+    }
+
+    .ivloc-card-header {
+        padding: 23px;
+    }
+
+    .ivloc-card-body > p {
+        min-height: 180px;
+    }
+
+    .ivloc-area-list {
+        gap: 6px;
+    }
+
+    .ivloc-area-list li {
+        padding: 9px 7px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .ivloc-section {
+        padding: 75px 18px;
+    }
+
+    .ivloc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .ivloc-card-body > p {
+        min-height: auto;
+    }
+
+    .ivloc-bottom-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+
+    .ivloc-section {
+        padding: 60px 14px;
+    }
+
+    .ivloc-heading {
+        margin-bottom: 30px;
+    }
+
+    .ivloc-heading h2 {
+        font-size: 34px;
+        letter-spacing: -1.3px;
+    }
+
+    .ivloc-heading p {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .ivloc-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .ivloc-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 10px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .ivloc-stat {
+        padding: 17px 5px;
+    }
+
+    .ivloc-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .ivloc-stat:nth-child(-n+2) {
+        border-bottom: 1px solid #e2e9ef;
+    }
+
+    .ivloc-stat span {
+        font-size: 10px;
+    }
+
+    .ivloc-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 23px;
+    }
+
+    .ivloc-card {
+        border-radius: 19px;
+    }
+
+    .ivloc-card-header {
+        padding: 24px;
+    }
+
+    .ivloc-card-body {
+        padding: 20px;
+    }
+
+    .ivloc-card-body > p {
+        font-size: 13px;
+    }
+
+    .ivloc-area-list {
+        gap: 8px;
+    }
+
+    .ivloc-area-list li {
+        font-size: 11px;
+        padding: 11px 8px;
+    }
+
+    .ivloc-answer-panel {
+        margin-top: 30px;
+        padding: 24px 19px;
+    }
+
+    .ivloc-answer-panel p {
+        font-size: 13px;
+    }
+
+    .ivloc-faq {
+        margin: 40px auto;
+    }
+
+    .ivloc-faq-item summary {
+        font-size: 13px;
+    }
+
+    .ivloc-bottom-cta {
+        padding: 28px 22px;
+        border-radius: 18px;
+        gap: 22px;
+    }
+
+    .ivloc-contact-btn {
+        width: 100%;
+        flex-shrink: 1;
+        text-align: center;
+    }
+
+    .ivloc-section.ivloc-js .ivloc-card {
+        transition-delay: 0s;
+    }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ivloc-section *,
+    .ivloc-section *::before,
+    .ivloc-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ivloc-section.ivloc-js .ivloc-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

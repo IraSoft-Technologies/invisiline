@@ -1,0 +1,875 @@
+/* =========================================
+   INVISILINE PREMIUM CONTACT SECTION
+========================================= */
+
+.ivconnect-section {
+    --ivc-dark: #081e2c;
+    --ivc-navy: #102f40;
+    --ivc-teal: #008b83;
+    --ivc-gold: #e8bd76;
+    --ivc-text: #526573;
+    --ivc-white: #ffffff;
+
+    position: relative;
+    isolation: isolate;
+    padding: 100px 0;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #f4faf9 0%,
+        #ffffff 45%,
+        #edf5f7 100%
+    );
+    font-family: 'Manrope', sans-serif;
+}
+
+.ivconnect-section *,
+.ivconnect-section *::before,
+.ivconnect-section *::after {
+    box-sizing: border-box;
+}
+
+.ivconnect-section a {
+    text-decoration: none;
+}
+
+.ivconnect-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Background Decoration */
+
+.ivconnect-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+.ivconnect-orb-one {
+    width: 380px;
+    height: 380px;
+    top: -160px;
+    right: -100px;
+    background: rgba(0, 139, 131, 0.07);
+}
+
+.ivconnect-orb-two {
+    width: 350px;
+    height: 350px;
+    bottom: 15%;
+    left: -200px;
+    background: rgba(232, 189, 118, 0.12);
+}
+
+/* Section Heading */
+
+.ivconnect-heading {
+    max-width: 850px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.ivconnect-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 9px 18px;
+    background: #e4f4f0;
+    border: 1px solid #cce8e2;
+    border-radius: 50px;
+    color: #00786f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.ivconnect-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #009e87;
+    animation: ivconnect-pulse 2s infinite;
+}
+
+.ivconnect-heading h1 {
+    margin: 22px 0;
+    color: var(--ivc-dark);
+    font-size: clamp(34px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -2px;
+}
+
+.ivconnect-heading h1 span {
+    display: block;
+    background: linear-gradient(100deg, #00796f, #159d91);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ivconnect-heading p,
+.ivconnect-subheading p {
+    color: var(--ivc-text);
+    font-size: 15px;
+    line-height: 1.95;
+    margin: 0;
+}
+
+.ivconnect-heading strong,
+.ivconnect-subheading strong {
+    color: #087a73;
+    font-weight: 750;
+}
+
+/* Main Layout */
+
+.ivconnect-main {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* Dark Introduction Panel */
+
+.ivconnect-intro {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px 38px;
+    border-radius: 28px;
+    color: #ffffff;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(27, 161, 147, 0.28),
+            transparent 50%
+        ),
+        linear-gradient(145deg, #081e2c, #123b47);
+    box-shadow: 0 20px 50px rgba(8, 30, 44, 0.15);
+}
+
+.ivconnect-intro::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    bottom: -140px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.ivconnect-mini-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--ivc-gold);
+}
+
+.ivconnect-intro h2 {
+    font-size: clamp(30px, 3.5vw, 45px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 20px 0;
+    color: #ffffff;
+}
+
+.ivconnect-intro h2 span {
+    display: block;
+    color: var(--ivc-gold);
+}
+
+.ivconnect-intro p {
+    color: #c5d6dc;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.ivconnect-intro p strong {
+    color: #ffffff;
+}
+
+.ivconnect-benefits {
+    display: grid;
+    gap: 17px;
+    margin: 32px 0;
+}
+
+.ivconnect-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e4edef;
+}
+
+.ivconnect-benefits i {
+    color: #62d9b8;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.ivconnect-primary-btn {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 12px;
+    padding: 16px 22px;
+    border-radius: 12px;
+    background: var(--ivc-gold);
+    color: #102f40;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.35s ease;
+}
+
+.ivconnect-primary-btn:hover {
+    transform: translateY(-4px);
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Contact Method Cards */
+
+.ivconnect-methods {
+    display: grid;
+    gap: 18px;
+}
+
+.ivconnect-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e0eae9;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(15, 54, 65, 0.04);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.ivconnect-card:hover {
+    transform: translateY(-5px);
+    border-color: #83c8bd;
+    box-shadow: 0 18px 40px rgba(15, 54, 65, 0.1);
+}
+
+.ivconnect-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 19px;
+    font-size: 26px;
+    transition: transform 0.35s ease;
+}
+
+.ivconnect-card:hover .ivconnect-icon {
+    transform: rotate(-8deg) scale(1.07);
+}
+
+.ivconnect-phone {
+    background: #e5f1ff;
+    color: #2464b4;
+}
+
+.ivconnect-whatsapp {
+    background: #e2f8eb;
+    color: #169b55;
+}
+
+.ivconnect-email {
+    background: #fff2dc;
+    color: #b17a25;
+}
+
+.ivconnect-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ivconnect-card-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    color: #788c96;
+}
+
+.ivconnect-card h3 {
+    color: var(--ivc-dark);
+    font-size: 21px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.ivconnect-card p {
+    color: var(--ivc-text);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.ivconnect-contact-value {
+    display: block;
+    color: var(--ivc-dark);
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+.ivconnect-contact-value:hover {
+    color: var(--ivc-teal);
+}
+
+.ivconnect-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #007e74;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ivconnect-link i {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+.ivconnect-link:hover i {
+    transform: translate(3px, -3px);
+}
+
+/* Contact Process */
+
+.ivconnect-process {
+    margin-top: 90px;
+}
+
+.ivconnect-subheading {
+    max-width: 740px;
+    text-align: center;
+    margin: 0 auto 45px;
+}
+
+.ivconnect-subheading h2 {
+    color: var(--ivc-dark);
+    font-size: clamp(27px, 4vw, 42px);
+    letter-spacing: -1px;
+    margin: 18px 0 15px;
+    font-weight: 800;
+}
+
+.ivconnect-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ivconnect-step {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    padding: 30px 24px;
+    border-radius: 22px;
+    border: 1px solid #dfe9e8;
+    transition: 0.35s ease;
+}
+
+.ivconnect-step::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #008b83, #e8bd76);
+    transition: width 0.4s ease;
+}
+
+.ivconnect-step:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(8, 30, 44, 0.08);
+}
+
+.ivconnect-step:hover::after {
+    width: 100%;
+}
+
+.ivconnect-step-number {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    font-size: 46px;
+    line-height: 1;
+    font-weight: 800;
+    color: #e7efef;
+}
+
+.ivconnect-step-icon {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: #e7f5f1;
+    color: #008b83;
+    font-size: 23px;
+    margin-bottom: 24px;
+}
+
+.ivconnect-step h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--ivc-dark);
+    margin: 0 0 12px;
+    font-weight: 800;
+}
+
+.ivconnect-step p {
+    color: var(--ivc-text);
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* Service Locations */
+
+.ivconnect-locations {
+    margin-top: 75px;
+    padding: 40px;
+    border-radius: 26px;
+    background: #ffffff;
+    border: 1px solid #dce9e7;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.ivconnect-location-copy .ivconnect-mini-label {
+    color: #008b83;
+}
+
+.ivconnect-location-copy h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    color: var(--ivc-dark);
+    line-height: 1.25;
+    margin: 15px 0;
+    letter-spacing: -1px;
+}
+
+.ivconnect-location-copy h2 span {
+    display: block;
+    color: #008b83;
+}
+
+.ivconnect-location-copy p {
+    color: var(--ivc-text);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.ivconnect-location-copy strong {
+    color: #007e74;
+}
+
+.ivconnect-city-list {
+    display: grid;
+    gap: 12px;
+}
+
+.ivconnect-city {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 15px;
+    background: #f3f8f8;
+    border: 1px solid #e4eeee;
+    transition: 0.3s ease;
+}
+
+.ivconnect-city:hover {
+    background: #e5f5f0;
+    transform: translateX(5px);
+    border-color: #9bd2c7;
+}
+
+.ivconnect-city > i:first-child {
+    color: #008b83;
+    font-size: 23px;
+}
+
+.ivconnect-city > i:last-child {
+    margin-left: auto;
+    color: #008b83;
+    font-size: 14px;
+}
+
+.ivconnect-city h3 {
+    color: var(--ivc-dark);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.ivconnect-city span {
+    color: #71848e;
+    font-size: 12px;
+}
+
+/* AEO Direct Answer */
+
+.ivconnect-answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 30px;
+    margin-top: 30px;
+    background: #eaf5f2;
+    border: 1px solid #d1e7e0;
+    border-left: 4px solid #008b83;
+    border-radius: 18px;
+}
+
+.ivconnect-answer-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: #ffffff;
+    color: #008b83;
+    font-size: 24px;
+}
+
+.ivconnect-answer h2 {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ivc-dark);
+    margin: 0 0 10px;
+}
+
+.ivconnect-answer p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ivc-text);
+    margin: 0;
+}
+
+.ivconnect-answer strong,
+.ivconnect-answer a {
+    color: #007b71;
+}
+
+/* Bottom CTA */
+
+.ivconnect-cta {
+    position: relative;
+    overflow: hidden;
+    margin-top: 45px;
+    padding: 42px;
+    border-radius: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: linear-gradient(
+        120deg,
+        #081e2c,
+        #104a50,
+        #087d75
+    );
+    color: #ffffff;
+}
+
+.ivconnect-cta span {
+    color: var(--ivc-gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.ivconnect-cta h2 {
+    font-size: clamp(25px, 3vw, 35px);
+    color: #ffffff;
+    margin: 12px 0;
+    line-height: 1.3;
+}
+
+.ivconnect-cta p {
+    font-size: 14px;
+    color: #d3e5e5;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.ivconnect-cta-buttons {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.ivconnect-cta-buttons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.35s ease;
+}
+
+.ivconnect-cta-call {
+    background: var(--ivc-gold);
+    color: #102f40;
+}
+
+.ivconnect-cta-whatsapp {
+    background: #ffffff;
+    color: #00875e;
+}
+
+.ivconnect-cta-buttons a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Keyboard Accessibility */
+
+.ivconnect-section a:focus-visible {
+    outline: 3px solid #d6a64c;
+    outline-offset: 5px;
+}
+
+/* Scroll Reveal Animations */
+
+.ivconnect-section.ivconnect-js .ivconnect-reveal {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+        opacity 0.75s ease,
+        translate 0.75s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    transition-delay: var(--ivconnect-delay, 0ms);
+}
+
+.ivconnect-section.ivconnect-js .ivconnect-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@keyframes ivconnect-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 158, 135, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(0, 158, 135, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 158, 135, 0);
+    }
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 1024px) {
+
+    .ivconnect-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ivconnect-intro {
+        padding: 35px 28px;
+    }
+
+    .ivconnect-card {
+        padding: 22px;
+        gap: 16px;
+    }
+
+    .ivconnect-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ivconnect-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 767px) {
+
+    .ivconnect-section {
+        padding: 60px 0;
+    }
+
+    .ivconnect-container {
+        width: 92%;
+    }
+
+    .ivconnect-heading {
+        margin-bottom: 35px;
+    }
+
+    .ivconnect-heading h1 {
+        letter-spacing: -1px;
+    }
+
+    .ivconnect-heading p {
+        font-size: 14px;
+    }
+
+    .ivconnect-main,
+    .ivconnect-locations {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ivconnect-main {
+        gap: 20px;
+    }
+
+    .ivconnect-intro {
+        padding: 32px 24px;
+        border-radius: 22px;
+    }
+
+    .ivconnect-card {
+        padding: 22px 18px;
+        gap: 15px;
+        border-radius: 18px;
+    }
+
+    .ivconnect-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 21px;
+    }
+
+    .ivconnect-card h3 {
+        font-size: 18px;
+    }
+
+    .ivconnect-contact-value {
+        font-size: 16px;
+    }
+
+    .ivconnect-process {
+        margin-top: 55px;
+    }
+
+    .ivconnect-steps {
+        gap: 14px;
+    }
+
+    .ivconnect-step {
+        padding: 23px 18px;
+    }
+
+    .ivconnect-locations {
+        padding: 25px;
+        gap: 25px;
+        margin-top: 45px;
+    }
+
+    .ivconnect-answer {
+        flex-direction: column;
+        padding: 24px;
+    }
+
+    .ivconnect-answer h2 {
+        font-size: 18px;
+    }
+
+    .ivconnect-cta {
+        padding: 28px 24px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .ivconnect-cta-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ivconnect-cta-buttons a {
+        flex: 1;
+        padding: 14px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .ivconnect-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ivconnect-primary-btn {
+        width: 100%;
+        padding: 15px 12px;
+        font-size: 13px;
+    }
+
+    .ivconnect-label {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+    }
+
+    .ivconnect-card-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ivconnect-section *,
+    .ivconnect-section *::before,
+    .ivconnect-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ivconnect-section.ivconnect-js .ivconnect-reveal {
+        opacity: 1;
+        translate: none;
+    }
+}

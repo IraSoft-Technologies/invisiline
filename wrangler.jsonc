@@ -10,7 +10,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": [
       "/contact-us",
-      "/api/enquiry"
+      "/api/enquiry",
+      "/google1e83b5cc51e35c53.html"
     ]
   }
 }

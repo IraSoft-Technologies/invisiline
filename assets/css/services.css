@@ -79,7 +79,7 @@
     background: var(--ivs-gold);
 }
 
-.ivs-heading h2 {
+.ivs-heading h2 , .ivs-heading h1 {
     margin: 22px 0 20px;
     color: var(--ivs-primary);
     font-size: clamp(35px, 5vw, 65px);
@@ -88,7 +88,7 @@
     letter-spacing: -2px;
 }
 
-.ivs-heading h2 > span {
+.ivs-heading h2 > span , .ivs-heading h1 > span {
     display: block;
     color: #ac6d08;
 }
@@ -902,7 +902,7 @@
         margin-bottom: 25px;
     }
 
-    .ivs-heading h2 {
+    .ivs-heading h2 , .ivs-heading h1 {
         font-size: 35px;
         letter-spacing: -1px;
     }

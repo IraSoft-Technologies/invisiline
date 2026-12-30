@@ -102,11 +102,13 @@ async function main() {
       require '/app/config/locations_data.php';
       require '/app/config/blog_data.php';
       require '/app/config/seo_keywords_data.php';
+      require '/app/includes/converted_pages.php';
 
       $routes = [
         '/' => 'index.html',
         '/about-us' => 'about-us.html',
         '/services' => 'services.html',
+        '/guide' => 'guide.html',
         '/services/safety-nets/ahmedabad' => 'services/safety-nets/ahmedabad.html',
         '/materials' => 'materials.html',
         '/gallery' => 'gallery.html',
@@ -126,6 +128,23 @@ async function main() {
       foreach (nivas_all_services() as $svc) {
         $routes['/services/' . $svc['slug']] = 'services/' . $svc['slug'] . '.html';
       }
+      foreach (['safety-nets', 'invisible-grills', 'ac-duct-protection', 'sports-nets'] as $navSvcSlug) {
+        foreach (nivas_locations() as $loc) {
+          if ($loc['slug'] === 'pan-india') {
+            continue;
+          }
+          $r = '/services/' . $navSvcSlug . '/' . $loc['slug'];
+          if (!isset($routes[$r])) {
+            $routes[$r] = 'services/' . $navSvcSlug . '/' . $loc['slug'] . '.html';
+          }
+        }
+      }
+      foreach (nivas_all_converted_routes() as $convRoute) {
+        if ($convRoute === '/' || $convRoute === '') {
+          continue;
+        }
+        $routes[$convRoute] = ltrim($convRoute, '/') . '.html';
+      }
       foreach (nivas_locations() as $loc) {
         $routes['/locations/' . $loc['slug']] = 'locations/' . $loc['slug'] . '.html';
       }
@@ -134,6 +153,9 @@ async function main() {
       }
       $redirects = nivas_workbook_redirects();
       $redirects['/galleries'] = '/gallery';
+      $redirects['/balcony-safety-nets'] = '/services/balcony-safety-nets';
+      $redirects['/balcony-safety-nets.html'] = '/services/balcony-safety-nets';
+      $redirects['/contact.html'] = '/contact-us';
       $redirects['/index.php'] = '/';
 
       echo json_encode(['routes' => $routes, 'redirects' => $redirects], JSON_UNESCAPED_SLASHES);

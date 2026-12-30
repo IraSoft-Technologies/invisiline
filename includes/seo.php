@@ -503,6 +503,17 @@ function nivas_render_seo_head(array $seo): void
 <!-- Styles & Motion Progressive Class -->
 <script>document.documentElement.classList.add('js-anim-ready');</script>
 <link rel="stylesheet" href="<?= e(nivas_asset('assets/css/style.css')) ?>">
+<?php if (!empty($seo['extra_stylesheets']) && is_array($seo['extra_stylesheets'])): ?>
+<?php foreach ($seo['extra_stylesheets'] as $extraCss): ?>
+<?php $extraCssStr = (string) $extraCss; $extraCssHref = preg_match('#^https?://#i', $extraCssStr) ? $extraCssStr : nivas_asset($extraCssStr); ?>
+<link rel="stylesheet" href="<?= e($extraCssHref) ?>">
+<?php endforeach; ?>
+<?php endif; ?>
+<?php if (!empty($seo['extra_scripts']) && is_array($seo['extra_scripts'])): ?>
+<?php foreach ($seo['extra_scripts'] as $extraJs): ?>
+<script src="<?= e(nivas_asset((string) $extraJs)) ?>" defer></script>
+<?php endforeach; ?>
+<?php endif; ?>
 
 <!-- Structured Data JSON-LD -->
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>

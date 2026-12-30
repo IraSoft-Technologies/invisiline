@@ -12,6 +12,7 @@ require_once __DIR__ . '/config/gallery_data.php';
 require_once __DIR__ . '/includes/seo.php';
 require_once __DIR__ . '/includes/breadcrumbs.php';
 require_once __DIR__ . '/includes/enquiry_handler.php';
+require_once __DIR__ . '/includes/converted_pages.php';
 
 /**
  * Determine clean requested route path relative to application base path.
@@ -47,11 +48,40 @@ if ($route === '/index.php') {
     $route = '/';
 }
 
-// Permanent 301 canonical redirects for short paths, workbook URLs, and trailing slashes (GET/HEAD only)
+// Permanent 301 canonical redirects for short paths, workbook URLs, legacy .html URLs, and trailing slashes (GET/HEAD only)
 $httpMethod = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if (in_array($httpMethod, ['GET', 'HEAD'], true)) {
     $redirects = nivas_workbook_redirects();
     $redirects['/galleries'] = '/gallery';
+    $redirects['/balcony-safety-nets'] = '/services/balcony-safety-nets';
+    if (preg_match('/\.html$/i', $route)) {
+        $normHtml = preg_replace('/\.html$/i', '', $route);
+        if ($normHtml === '/index') {
+            $normHtml = '/';
+        } elseif ($normHtml === '/contact') {
+            $normHtml = '/contact-us';
+        } elseif ($normHtml === '/balcony-safety-nets') {
+            $normHtml = '/services/balcony-safety-nets';
+        } elseif (preg_match('#^/services/([a-z0-9-]+)/(.+)$#i', $normHtml, $hm)) {
+            $locSlugNorm = strtolower(trim(rawurldecode($hm[2])));
+            $locTypos = [
+                'anna nagar' => 'anna-nagar',
+                'banara hills' => 'banjara-hills',
+                'banjara hills' => 'banjara-hills',
+                'besent nagar' => 'besant-nagar',
+                'besant nagar' => 'besant-nagar',
+                'chrompet' => 'chromepet',
+                'mahadavapura' => 'mahadevapura',
+                'kengari' => 'kengeri',
+                'tellapura' => 'tellapur',
+                'bachapally' => 'bachupally',
+            ];
+            $locSlugNorm = $locTypos[$locSlugNorm] ?? str_replace(' ', '-', $locSlugNorm);
+            $normHtml = '/services/' . strtolower($hm[1]) . '/' . $locSlugNorm;
+        }
+        header('Location: ' . nivas_abs_url($normHtml), true, 301);
+        exit;
+    }
     if (isset($redirects[$route])) {
         header('Location: ' . nivas_abs_url($redirects[$route]), true, 301);
         exit;
@@ -155,10 +185,12 @@ if ($route === '/browserconfig.xml') {
 }
 
 // Start PHP session only on POST or routes rendering the enquiry form so informational pages remain edge-cacheable
+$convertedPage = nivas_get_converted_page($route);
 $hasQuoteForm = (
     $httpMethod === 'POST'
     || $route === '/'
     || $route === '/contact-us'
+    || $convertedPage !== null
     || str_starts_with($route, '/services/')
     || str_starts_with($route, '/locations/')
     || str_starts_with($route, '/blog/')
@@ -218,50 +250,6 @@ if ($route === '/') {
             'upload_date' => '2026-12-04T00:00:00+05:30',
         ];
     }
-} elseif ($route === '/about-us') {
-    $activeNav = 'about';
-    $pageTemplate = __DIR__ . '/pages/about.php';
-    $seo = [
-        'page_type' => 'AboutPage',
-        'title' => 'About ' . SITE_NAME . ' | Bengaluru',
-        'description' => 'About ' . SITE_NAME . ' in Yeshwanthpur, Bengaluru — Garware safety nets, SS 316/304 invisible grills & material supply.',
-        'keywords' => 'about Invisiline Invisible Grills & Safety Nets, about Invisiline, safety and protection products India, safety net supplier Bengaluru, Garware netting company India',
-        'geo_region' => 'IN-KA',
-        'geo_placename' => 'Yeshwanthpur, Bengaluru, Karnataka',
-        'og_image' => nivas_abs_url('/assets/images/service-invisible-grills.jpg'),
-        'og_image_width' => 800,
-        'og_image_height' => 597,
-        'og_image_alt' => SITE_NAME . ' stainless steel invisible grill detail',
-        'canonical' => nivas_abs_url('/about-us'),
-        'breadcrumbs' => [
-            ['label' => 'Home', 'path' => '/'],
-            ['label' => 'About Us', 'path' => '/about-us'],
-        ],
-    ];
-} elseif ($route === '/services') {
-    $activeNav = 'services';
-    $pageTemplate = __DIR__ . '/pages/services.php';
-    $serviceItemList = array_map(
-        static fn(array $s): array => [
-            'name' => $s['name'],
-            'url' => nivas_abs_url('/services/' . $s['slug']),
-        ],
-        array_values(nivas_all_services())
-    );
-    $seo = [
-        'page_type' => 'CollectionPage',
-        'title' => 'All 8 Protection Services | Invisiline Safety Nets',
-        'description' => 'Discover balcony safety nets, pigeon nets, invisible grills, bird nets, sports nets, shade nets and more from ' . SITE_NAME . '.',
-        'keywords' => 'Invisiline Invisible Grills & Safety Nets services, Invisiline services, balcony safety nets, pigeon nets, invisible grills, ceiling cloth hangers, sports nets, bird nets, bird spikes, shade nets, AC duct protection',
-        'item_list' => $serviceItemList,
-        'canonical' => nivas_abs_url('/services'),
-        'breadcrumbs' => [
-            ['label' => 'Home', 'path' => '/'],
-            ['label' => 'Services', 'path' => '/services'],
-        ],
-    ];
-
-
 } elseif ($route === '/services/safety-nets/ahmedabad') {
 
     $service = nivas_get_service('safety-nets');
@@ -301,6 +289,77 @@ if ($route === '/') {
     ];
 
 
+} elseif ($convertedPage !== null) {
+    $activeNav = (string) ($convertedPage['active_nav'] ?? '');
+    $pageTemplate = __DIR__ . '/pages/converted-page.php';
+    $ogImg = (string) ($convertedPage['og_image'] ?? 'assets/images/hero-invisible-grill.jpg');
+    $seo = [
+        'page_type' => (string) ($convertedPage['page_type'] ?? 'WebPage'),
+        'title' => (string) ($convertedPage['title'] ?? (SITE_NAME . ' | ' . SITE_TAGLINE)),
+        'description' => (string) ($convertedPage['description'] ?? ''),
+        'keywords' => (string) ($convertedPage['keywords'] ?? ''),
+        'geo_region' => (string) ($convertedPage['geo_region'] ?? 'IN'),
+        'geo_placename' => (string) ($convertedPage['geo_placename'] ?? 'Yeshwanthpur, Bengaluru, Karnataka & Pan-India Enquiries'),
+        'og_image' => nivas_abs_url('/' . ltrim($ogImg, '/')),
+        'og_image_alt' => (string) ($convertedPage['og_image_alt'] ?? SITE_NAME),
+        'canonical' => nivas_abs_url($route),
+        'breadcrumbs' => $convertedPage['breadcrumbs'] ?? [],
+        'faqs' => $convertedPage['faqs'] ?? [],
+        'extra_stylesheets' => $convertedPage['extra_stylesheets'] ?? [],
+        'extra_scripts' => $convertedPage['extra_scripts'] ?? [],
+    ];
+    if ($route === '/services') {
+        $seo['item_list'] = array_map(
+            static fn(array $s): array => [
+                'name' => $s['name'],
+                'url' => nivas_abs_url('/services/' . $s['slug']),
+            ],
+            array_values(nivas_all_services())
+        );
+    } elseif ($route === '/service-areas') {
+        $seo['item_list'] = array_map(
+            static fn(array $l): array => [
+                'name' => $l['name'],
+                'url' => nivas_abs_url('/locations/' . $l['slug']),
+            ],
+            array_values(nivas_locations())
+        );
+    } elseif (preg_match('#^/services/([a-z0-9-]+)$#', $route, $svcM)) {
+        $svcObj = nivas_get_service($svcM[1]);
+        if ($svcObj !== null) {
+            $seo['service'] = $svcObj;
+        }
+    }
+} elseif (preg_match('#^/services/([a-z0-9-]+)/([a-z0-9-]+)$#', $route, $m)) {
+    $service = nivas_get_service($m[1]);
+    $location = nivas_get_location($m[2]);
+    if ($service !== null && $location !== null) {
+        $activeNav = 'services';
+        $pageTemplate = __DIR__ . '/pages/service-city.php';
+        $svcCityTitle = $service['name'] . ' in ' . $location['name'] . ' | Invisiline';
+        $svcCityDesc = $service['name'] . ' in ' . $location['name'] . ($location['state'] !== $location['name'] ? ', ' . $location['state'] : '') . '. ' . ($service['tagline'] ?? '') . ' Request a quote or check service availability.';
+        $seo = [
+            'title' => $svcCityTitle,
+            'description' => $svcCityDesc,
+            'keywords' => nivas_keywords_for_route('/locations/' . $location['slug'], $service['name'] . ' ' . $location['name'] . ', ' . ($service['keywords'] ?? '') . ', ' . ($location['keywords'] ?? '')),
+            'geo_region' => $location['geo_region'] ?? 'IN',
+            'geo_placename' => $location['geo_placename'] ?? ($location['name'] . ', ' . $location['state']),
+            'og_image' => nivas_abs_url('/' . ltrim((string) ($service['image'] ?? 'assets/images/hero-invisible-grill.jpg'), '/')),
+            'og_image_width' => 800,
+            'og_image_height' => 597,
+            'og_image_alt' => ($service['image_alt'] ?? $service['name']) . ' in ' . $location['name'],
+            'service' => $service,
+            'location' => $location,
+            'faqs' => array_values(array_slice(array_merge($location['local_faqs'] ?? [], $service['faqs'] ?? []), 0, 6)),
+            'canonical' => nivas_abs_url('/services/' . $service['slug'] . '/' . $location['slug']),
+            'breadcrumbs' => [
+                ['label' => 'Home', 'path' => '/'],
+                ['label' => 'Services', 'path' => '/services'],
+                ['label' => $service['name'], 'path' => '/services/' . $service['slug']],
+                ['label' => $service['name'] . ' in ' . $location['name'], 'path' => '/services/' . $service['slug'] . '/' . $location['slug']],
+            ],
+        ];
+    }
 } elseif (preg_match('#^/services/([a-z0-9-]+)$#', $route, $m)) {
     $service = nivas_get_service($m[1]);
     if ($service !== null) {
@@ -324,69 +383,6 @@ if ($route === '/') {
             ],
         ];
     }
-} elseif ($route === '/materials') {
-    $activeNav = 'materials';
-    $pageTemplate = __DIR__ . '/pages/materials.php';
-    $seo = [
-        'title' => 'Net & SS Grill Materials | Invisiline Safety Nets',
-        'description' => 'Compare HDPE, nylon and stainless-steel materials, product specifications and suitable applications for protection solutions.',
-        'keywords' => 'safety net materials, HDPE vs nylon safety net, Garware HDPE net, SS 316 invisible grill cable, SS 304 grill, polycarbonate bird spikes, Invisiline warranty',
-        'canonical' => nivas_abs_url('/materials'),
-        'breadcrumbs' => [
-            ['label' => 'Home', 'path' => '/'],
-            ['label' => 'Materials & Specifications', 'path' => '/materials'],
-        ],
-    ];
-} elseif ($route === '/gallery') {
-    $activeNav = 'gallery';
-    $pageTemplate = __DIR__ . '/pages/gallery.php';
-    $seo = [
-        'page_type' => 'CollectionPage',
-        'title' => 'Photos & Installation Gallery | Invisiline Safety Nets',
-        'description' => 'Browse photos and videos of balcony safety nets, Garware pigeon nets, SS 316/304 invisible grills, cloth hangers, sports nets & shade nets.',
-        'keywords' => 'Invisiline gallery, Invisiline Invisible Grills & Safety Nets gallery, safety net photos, invisible grill videos, balcony pigeon net images, sports net photos',
-        'canonical' => nivas_abs_url('/gallery'),
-        'breadcrumbs' => [
-            ['label' => 'Home', 'path' => '/'],
-            ['label' => 'Photos & Videos Gallery', 'path' => '/gallery'],
-        ],
-    ];
-} elseif ($route === '/projects') {
-    $activeNav = 'projects';
-    $pageTemplate = __DIR__ . '/pages/projects.php';
-    $seo = [
-        'page_type' => 'CollectionPage',
-        'title' => 'Installation Projects | Invisiline Safety Nets',
-        'description' => 'Explore the safety net, pigeon net and invisible grill project portfolio and installation solutions from ' . SITE_NAME . '.',
-        'keywords' => 'safety net installation projects, Invisiline gallery, invisible grill installation photos, balcony pigeon net solutions, box cricket net setup',
-        'canonical' => nivas_abs_url('/projects'),
-        'breadcrumbs' => [
-            ['label' => 'Home', 'path' => '/'],
-            ['label' => 'Projects & Gallery', 'path' => '/projects'],
-        ],
-    ];
-} elseif ($route === '/service-areas') {
-    $activeNav = 'areas';
-    $pageTemplate = __DIR__ . '/pages/service-areas.php';
-    $locItemList = array_map(
-        static fn(array $l): array => [
-            'name' => $l['name'],
-            'url' => nivas_abs_url('/locations/' . $l['slug']),
-        ],
-        array_values(nivas_locations())
-    );
-    $seo = [
-        'page_type' => 'CollectionPage',
-        'title' => 'Service Areas Across India | Invisiline Safety Nets',
-        'description' => 'Bengaluru is the primary hub for ' . SITE_NAME . '. Check Hyderabad & Guntur coverage or material supply across India.',
-        'keywords' => 'safety nets across India, invisible grills Bengaluru, safety nets Hyderabad, pigeon nets Chennai, invisible grills Pune, safety nets Mumbai, safety nets Kerala, Invisiline India',
-        'item_list' => $locItemList,
-        'canonical' => nivas_abs_url('/service-areas'),
-        'breadcrumbs' => [
-            ['label' => 'Home', 'path' => '/'],
-            ['label' => 'Service Areas', 'path' => '/service-areas'],
-        ],
-    ];
 } elseif (preg_match('#^/locations/([a-z0-9-]+)$#', $route, $m)) {
     $location = nivas_get_location($m[1]);
     if ($location !== null) {
@@ -475,22 +471,6 @@ if ($route === '/') {
         'breadcrumbs' => [
             ['label' => 'Home', 'path' => '/'],
             ['label' => 'FAQs', 'path' => '/faqs'],
-        ],
-    ];
-} elseif ($route === '/contact-us') {
-    $activeNav = 'contact';
-    $pageTemplate = __DIR__ . '/pages/contact.php';
-    $seo = [
-        'page_type' => 'ContactPage',
-        'title' => 'Contact ' . SITE_NAME . ' | Quote',
-        'description' => 'Contact ' . SITE_NAME . ' in Yeshwanthpur, Bengaluru for a site visit & quote or pan-India material supply.',
-        'keywords' => 'contact Invisiline Invisible Grills & Safety Nets, contact Invisiline, request safety net quotation, +91 83747 18353, safety net area calculator, Bengaluru Yeshwanthpur, Hyderabad, Guntur',
-        'geo_region' => 'IN-KA',
-        'geo_placename' => 'Yeshwanthpur, Bengaluru, Karnataka & India Enquiries',
-        'canonical' => nivas_abs_url('/contact-us'),
-        'breadcrumbs' => [
-            ['label' => 'Home', 'path' => '/'],
-            ['label' => 'Contact Us', 'path' => '/contact-us'],
         ],
     ];
 } elseif ($route === '/privacy-policy') {

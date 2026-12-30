@@ -115,7 +115,7 @@
     }
 }
 
-.ivloc-heading h2 {
+.ivloc-heading h2 , .ivloc-heading h1 {
     font-family: 'Manrope', sans-serif;
     font-size: clamp(32px, 5vw, 58px);
     font-weight: 800;
@@ -125,7 +125,7 @@
     color: var(--ivloc-navy);
 }
 
-.ivloc-heading h2 span {
+.ivloc-heading h2 span , .ivloc-heading h1 span {
     background: linear-gradient(110deg, #007b83, #10b981);
     -webkit-background-clip: text;
     background-clip: text;
@@ -811,7 +811,7 @@
         margin-bottom: 30px;
     }
 
-    .ivloc-heading h2 {
+    .ivloc-heading h2 , .ivloc-heading h1 {
         font-size: 34px;
         letter-spacing: -1.3px;
     }

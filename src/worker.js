@@ -379,6 +379,28 @@ export default {
       });
     }
 
+    if (url.pathname === '/google1e83b5cc51e35c53.html' && (method === 'GET' || method === 'HEAD')) {
+      const verifyReq = new Request(new URL('/google1e83b5cc51e35c53', url.origin).toString(), { method });
+      const verifyRes = await env.ASSETS.fetch(verifyReq);
+      if (verifyRes.status === 200) {
+        return withSecurityHeaders(verifyRes, {
+          'Content-Type': 'text/html; charset=UTF-8',
+          'Cache-Control': 'public, max-age=300',
+        });
+      }
+      return new Response(
+        method === 'HEAD' ? null : 'google-site-verification: google1e83b5cc51e35c53.html',
+        {
+          status: 200,
+          headers: {
+            ...SECURITY_HEADERS,
+            'Content-Type': 'text/html; charset=UTF-8',
+            'Cache-Control': 'public, max-age=300',
+          },
+        }
+      );
+    }
+
     const assetRes = await env.ASSETS.fetch(request);
     return withSecurityHeaders(assetRes, {
       'Cache-Control': assetRes.headers.get('Cache-Control') || 'public, max-age=300',
